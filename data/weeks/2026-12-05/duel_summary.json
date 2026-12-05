@@ -3,14 +3,140 @@
     "name": "Бароны",
     "serverId": "117",
     "tag": "Bigg",
-    "todayScore": 369563735,
-    "unionId": "31818"
+    "todayScore": 371524174,
+    "unionId": "31818",
+    "unionScore": 9
   },
   "bridge_opponent": {
     "name": "MPower",
     "serverId": "116",
     "tag": "Mlll",
-    "todayScore": 324215727,
-    "unionId": "31928"
-  }
+    "todayScore": 324412992,
+    "unionId": "31928",
+    "unionScore": 0
+  },
+  "bridge_daily_stages": [
+    {
+      "activityId": 580010101,
+      "day": 1,
+      "loserScore": 466121630,
+      "mvpPlayer": "Karakhan",
+      "mvpPlayerId": "127322620021",
+      "mvpScore": 27669658,
+      "mvpUnionId": "31818",
+      "opponentScore": 466121630,
+      "ownScore": 487442185,
+      "winner": "own",
+      "winnerScore": 487442185,
+      "winnerTag": "Bigg",
+      "winnerUnionId": "31818"
+    },
+    {
+      "activityId": 580010201,
+      "day": 2,
+      "loserScore": 313486738,
+      "mvpPlayer": "Karakhan",
+      "mvpPlayerId": "127322620021",
+      "mvpScore": 14211886,
+      "mvpUnionId": "31818",
+      "opponentScore": 313486738,
+      "ownScore": 320353649,
+      "winner": "own",
+      "winnerScore": 320353649,
+      "winnerTag": "Bigg",
+      "winnerUnionId": "31818"
+    },
+    {
+      "activityId": 580010301,
+      "day": 3,
+      "loserScore": 359339534,
+      "mvpPlayer": "Karakhan",
+      "mvpPlayerId": "127322620021",
+      "mvpScore": 22598510,
+      "mvpUnionId": "31818",
+      "opponentScore": 359339534,
+      "ownScore": 405872598,
+      "winner": "own",
+      "winnerScore": 405872598,
+      "winnerTag": "Bigg",
+      "winnerUnionId": "31818"
+    },
+    {
+      "activityId": 580010401,
+      "day": 4,
+      "loserScore": 479340245,
+      "mvpPlayer": "Karakhan",
+      "mvpPlayerId": "127322620021",
+      "mvpScore": 47751344,
+      "mvpUnionId": "31818",
+      "opponentScore": 479340245,
+      "ownScore": 731667615,
+      "winner": "own",
+      "winnerScore": 731667615,
+      "winnerTag": "Bigg",
+      "winnerUnionId": "31818"
+    },
+    {
+      "activityId": 580010501,
+      "day": 5,
+      "loserScore": 362312690,
+      "mvpPlayer": "Badhead",
+      "mvpPlayerId": "127975268469",
+      "mvpScore": 24365402,
+      "mvpUnionId": "31818",
+      "opponentScore": 362312690,
+      "ownScore": 441104161,
+      "winner": "own",
+      "winnerScore": 441104161,
+      "winnerTag": "Bigg",
+      "winnerUnionId": "31818"
+    }
+  ],
+  "daily_stages": [
+    {
+      "day": "mon",
+      "stage_num": 1,
+      "wins_awarded": 1,
+      "home_points": 487442185,
+      "opp_points": 466121630,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "tue",
+      "stage_num": 2,
+      "wins_awarded": 2,
+      "home_points": 320353649,
+      "opp_points": 313486738,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "wed",
+      "stage_num": 3,
+      "wins_awarded": 2,
+      "home_points": 405872598,
+      "opp_points": 359339534,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "thu",
+      "stage_num": 4,
+      "wins_awarded": 2,
+      "home_points": 731667615,
+      "opp_points": 479340245,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "fri",
+      "stage_num": 5,
+      "wins_awarded": 2,
+      "home_points": 441104161,
+      "opp_points": 362312690,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    }
+  ]
 }

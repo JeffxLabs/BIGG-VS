@@ -13,21 +13,21 @@ window.VS_MANIFEST = [
     },
     "status": "in_progress",
     "score": {
-      "home": 6,
-      "opp": 3
+      "home": 9,
+      "opp": 0
     },
-    "decided": null,
+    "decided": "home",
     "weekly_points": {
       "home": 2259074000,
       "opp": 1944508850
     },
     "members": 97,
-    "captured_at_server": "2026-12-05T19:02:16-02:00",
+    "captured_at_server": "2026-12-05T19:18:56-02:00",
     "capture_window_server": [
       "2026-12-05T19:02:16-02:00",
-      "2026-12-05T19:02:16-02:00"
+      "2026-12-05T19:18:56-02:00"
     ],
     "captured_at_approximate": false,
-    "data_version": "17a93bcabc"
+    "data_version": "3fb2cd7daf"
   }
 ];
