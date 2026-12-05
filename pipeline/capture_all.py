@@ -790,7 +790,7 @@ def capture_tab(dev, tab, live, profile):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--profile", default="p1mp")
+    ap.add_argument("--profile", default="bigg")
     ap.add_argument("--device")
     ap.add_argument("--week", help="week id (its Saturday, YYYY-MM-DD); default: this week")
     ap.add_argument("--tabs", default="mon,tue,wed,thu,fri,sat,week")

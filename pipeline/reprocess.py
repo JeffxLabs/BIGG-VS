@@ -28,7 +28,7 @@ def main():
     ap.add_argument("week")
     ap.add_argument("tab")
     ap.add_argument("dirs", nargs="+")
-    ap.add_argument("--profile", default="p1mp")
+    ap.add_argument("--profile", default="bigg")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--archive-only", action="store_true",
                     help="only (re)build the screenshot archive for this tab (works for live tabs too)")

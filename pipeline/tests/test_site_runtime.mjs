@@ -243,7 +243,7 @@ assert.ok(node('#profileHistory').innerHTML.includes(T.date(original.summary.id)
 T.closeProfile();
 assert.equal(T.state.player, ''); assert.equal(node('#profile').open, false);
 
-const deep = harness({ query: `?week=${original.summary.id}&view=leaderboards&tab=thu&player=${encodeURIComponent(h.absent.key)}&lang=fr&theme=light`, storage: { 'p1mp.lang': 'de', 'p1mp.theme': 'dark' } });
+const deep = harness({ query: `?week=${original.summary.id}&view=leaderboards&tab=thu&player=${encodeURIComponent(h.absent.key)}&lang=fr&theme=light`, storage: { 'bigg.lang': 'de', 'bigg.theme': 'dark' } });
 assert.equal(deep.T.state.week, original.summary.id);
 assert.equal(deep.T.state.view, 'leaderboards'); assert.equal(deep.T.state.tab, 'thu');
 assert.equal(deep.T.state.player, h.absent.key); assert.equal(deep.T.getLang(), 'fr');
@@ -257,9 +257,9 @@ deep.T.state.view = 'overview';
 await deep.T.render();
 assert.ok(deep.node('#eventBar').innerHTML.includes('Instantané') && deep.node('#eventBar').innerHTML.includes('(UTC-2)'), 'French week snapshot stays labeled and compact');
 deep.node('#themeToggle').events.get('click')();
-assert.equal(deep.store.get('p1mp.theme'), 'dark');
+assert.equal(deep.store.get('bigg.theme'), 'dark');
 assert.equal(new URL(deep.location.href).searchParams.get('theme'), 'dark');
-const stored = harness({ storage: { 'p1mp.lang': 'ko', 'p1mp.theme': 'light' } });
+const stored = harness({ storage: { 'bigg.lang': 'ko', 'bigg.theme': 'light' } });
 assert.equal(stored.T.getLang(), 'ko'); assert.equal(stored.document.documentElement.dataset.theme, 'light');
 assert.equal(stored.T.state.week, synthetic.summary.id, 'Newest week is default');
 const one = harness({ twoWeeks: false });

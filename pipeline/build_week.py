@@ -565,7 +565,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("week", nargs="?")
     ap.add_argument("--all", action="store_true")
-    ap.add_argument("--profile", default="p1mp")
+    ap.add_argument("--profile", default="bigg")
     ap.add_argument("--opp-server")
     args = ap.parse_args()
     profile = load(os.path.join(PIPELINE_DIR, "profiles", f"{args.profile}.json"))
