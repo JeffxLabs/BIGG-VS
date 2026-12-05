@@ -1,0 +1,17 @@
+{
+  "id": "bigg",
+  "home_tag": "Bigg",
+  "home_name": "Бароны",
+  "home_server": "S117",
+  "account": "Apparatchik",
+  "device": "127.0.0.1:5555",
+  "apparatchik": true,
+  "tag_variants": [
+    "Bigg",
+    "B1gg",
+    "Bigq",
+    "Blgg"
+  ],
+  "return_to_city": true,
+  "repo": "JeffxLabs/BIGG-VS"
+}
