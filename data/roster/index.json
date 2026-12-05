@@ -2,12 +2,14 @@
   "schema_version": 1,
   "alliance_tag": "Bigg",
   "alliance_name": "Бароны",
-  "alliance_id": "",
+  "alliance_id": "31818",
   "server_id": "117",
-  "latest": null,
-  "latest_csv": null,
-  "updated_at_server": null,
-  "member_count": 0,
-  "total_battle_power": 0,
-  "history": []
+  "latest": "data/roster/latest.json",
+  "latest_csv": "data/roster/latest.csv",
+  "updated_at_server": "2026-12-05T19:02:16-02:00",
+  "member_count": 97,
+  "total_battle_power": 4777875429,
+  "history": [
+    "2026-12-05"
+  ]
 }

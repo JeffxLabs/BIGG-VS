@@ -1,0 +1,296 @@
+{
+  "id": "2026-12-05",
+  "home": {
+    "tag": "Bigg",
+    "name": "Бароны",
+    "server": "S117"
+  },
+  "opponent": {
+    "tag": "Mlll",
+    "name": "MPower",
+    "server": "S116"
+  },
+  "status": "in_progress",
+  "live_tabs": [],
+  "captured_at_server": "2026-12-05T19:02:16-02:00",
+  "capture_window_server": [
+    "2026-12-05T19:02:16-02:00",
+    "2026-12-05T19:02:16-02:00"
+  ],
+  "captured_at_approximate": false,
+  "snapshots": {
+    "mon": {
+      "at": "2026-12-05T19:02:16-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "tue": {
+      "at": "2026-12-05T19:02:16-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "wed": {
+      "at": "2026-12-05T19:02:16-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "thu": {
+      "at": "2026-12-05T19:02:16-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "fri": {
+      "at": "2026-12-05T19:02:16-02:00",
+      "source": "capture log",
+      "approximate": false
+    }
+  },
+  "score": {
+    "home": 6,
+    "opp": 3
+  },
+  "wins_remaining": 4,
+  "decided": null,
+  "leading_live": {},
+  "total_wins": 13,
+  "wins_to_clinch": 7,
+  "weekly_points": {
+    "home": 2259074000,
+    "opp": 1944508850
+  },
+  "official_points": null,
+  "quota": 11400000,
+  "home_quota": {
+    "met": 51,
+    "near": 0,
+    "below": 46,
+    "members": 97,
+    "left": 0,
+    "zero_points": 38,
+    "new_members": 36
+  },
+  "roster": {
+    "members": 97,
+    "source": "query_public_info+memberDic",
+    "captured_at_server": "2026-12-05T19:02:16-02:00",
+    "snapshot_days": [
+      "sat"
+    ]
+  },
+  "stages": [
+    {
+      "day": "mon",
+      "stage": 1,
+      "wins": 1,
+      "status": "final",
+      "home_points": 450604030,
+      "opp_points": 455213832,
+      "home_players": 58,
+      "opp_players": 77,
+      "winner": "opp",
+      "margin": 4609802,
+      "home_share": 49.75,
+      "home_top10_share": 41.0,
+      "home_median": 6120028,
+      "mvp_home": {
+        "player": "Karakhan",
+        "points": 27669658,
+        "rank": 1
+      },
+      "mvp_opp": {
+        "player": "Winass",
+        "points": 21424234,
+        "rank": 3
+      }
+    },
+    {
+      "day": "tue",
+      "stage": 2,
+      "wins": 2,
+      "status": "final",
+      "home_points": 309577898,
+      "opp_points": 310060860,
+      "home_players": 58,
+      "opp_players": 74,
+      "winner": "opp",
+      "margin": 482962,
+      "home_share": 49.96,
+      "home_top10_share": 33.9,
+      "home_median": 4318709,
+      "mvp_home": {
+        "player": "Karakhan",
+        "points": 14211886,
+        "rank": 1
+      },
+      "mvp_opp": {
+        "player": "Влад797rus",
+        "points": 12946261,
+        "rank": 3
+      }
+    },
+    {
+      "day": "wed",
+      "stage": 3,
+      "wins": 2,
+      "status": "final",
+      "home_points": 383840400,
+      "opp_points": 355291620,
+      "home_players": 57,
+      "opp_players": 73,
+      "winner": "home",
+      "margin": 28548780,
+      "home_share": 51.93,
+      "home_top10_share": 41.2,
+      "home_median": 5124932,
+      "mvp_home": {
+        "player": "Karakhan",
+        "points": 22598510,
+        "rank": 1
+      },
+      "mvp_opp": {
+        "player": "Lampudel",
+        "points": 20970516,
+        "rank": 3
+      }
+    },
+    {
+      "day": "thu",
+      "stage": 4,
+      "wins": 2,
+      "status": "final",
+      "home_points": 705337755,
+      "opp_points": 469985455,
+      "home_players": 58,
+      "opp_players": 74,
+      "winner": "home",
+      "margin": 235352300,
+      "home_share": 60.01,
+      "home_top10_share": 37.0,
+      "home_median": 11271494,
+      "mvp_home": {
+        "player": "Karakhan",
+        "points": 47751344,
+        "rank": 1
+      },
+      "mvp_opp": {
+        "player": "Winass",
+        "points": 25142520,
+        "rank": 5
+      }
+    },
+    {
+      "day": "fri",
+      "stage": 5,
+      "wins": 2,
+      "status": "final",
+      "home_points": 409713917,
+      "opp_points": 353957083,
+      "home_players": 58,
+      "opp_players": 76,
+      "winner": "home",
+      "margin": 55756834,
+      "home_share": 53.65,
+      "home_top10_share": 34.4,
+      "home_median": 7202917,
+      "mvp_home": {
+        "player": "Badhead",
+        "points": 24365402,
+        "rank": 1
+      },
+      "mvp_opp": {
+        "player": "Commander7b3f8kf",
+        "points": 18238294,
+        "rank": 2
+      }
+    },
+    {
+      "day": "sat",
+      "stage": 6,
+      "wins": 4,
+      "status": "pending",
+      "home_points": 0,
+      "opp_points": 0,
+      "home_players": 0,
+      "opp_players": 0,
+      "winner": null,
+      "margin": 0,
+      "home_share": null,
+      "home_top10_share": null,
+      "home_median": 0,
+      "mvp_home": null,
+      "mvp_opp": null
+    }
+  ],
+  "integrity": {
+    "tabs": {
+      "mon": {
+        "rows": 135,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "tue": {
+        "rows": 132,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "wed": {
+        "rows": 130,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "thu": {
+        "rows": 132,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "fri": {
+        "rows": 134,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "sat": {
+        "rows": 0,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "week": {
+        "rows": 139,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      }
+    },
+    "checksum": {
+      "exact": 177
+    },
+    "checksum_issues": []
+  },
+  "notes": []
+}

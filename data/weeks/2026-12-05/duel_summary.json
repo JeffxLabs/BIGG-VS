@@ -1,0 +1,16 @@
+{
+  "bridge_own": {
+    "name": "Бароны",
+    "serverId": "117",
+    "tag": "Bigg",
+    "todayScore": 369563735,
+    "unionId": "31818"
+  },
+  "bridge_opponent": {
+    "name": "MPower",
+    "serverId": "116",
+    "tag": "Mlll",
+    "todayScore": 324215727,
+    "unionId": "31928"
+  }
+}
