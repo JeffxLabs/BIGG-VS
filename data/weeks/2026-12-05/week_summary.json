@@ -10,12 +10,12 @@
     "name": "MPower",
     "server": "S116"
   },
-  "status": "in_progress",
+  "status": "final",
   "live_tabs": [],
-  "captured_at_server": "2026-12-05T19:18:56-02:00",
+  "captured_at_server": "2026-12-05T23:00:08-02:00",
   "capture_window_server": [
     "2026-12-05T19:02:16-02:00",
-    "2026-12-05T19:18:56-02:00"
+    "2026-12-05T23:00:08-02:00"
   ],
   "captured_at_approximate": false,
   "snapshots": {
@@ -43,36 +43,46 @@
       "at": "2026-12-05T19:18:56-02:00",
       "source": "capture log",
       "approximate": false
+    },
+    "sat": {
+      "at": "2026-12-05T23:00:08-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "week": {
+      "at": "2026-12-05T23:00:08-02:00",
+      "source": "capture log",
+      "approximate": false
     }
   },
   "score": {
-    "home": 9,
+    "home": 13,
     "opp": 0
   },
-  "wins_remaining": 4,
+  "wins_remaining": 0,
   "decided": "home",
   "leading_live": {},
   "total_wins": 13,
   "wins_to_clinch": 7,
   "weekly_points": {
-    "home": 2259074000,
-    "opp": 1944508850
+    "home": 2630001227,
+    "opp": 2270022321
   },
   "official_points": null,
   "quota": 11400000,
   "home_quota": {
-    "met": 51,
+    "met": 54,
     "near": 0,
     "below": 46,
-    "members": 97,
+    "members": 100,
     "left": 0,
-    "zero_points": 38,
-    "new_members": 36
+    "zero_points": 37,
+    "new_members": 40
   },
   "roster": {
-    "members": 97,
+    "members": 100,
     "source": "query_public_info+memberDic",
-    "captured_at_server": "2026-12-05T19:18:56-02:00",
+    "captured_at_server": "2026-12-05T23:00:08-02:00",
     "snapshot_days": [
       "sat"
     ]
@@ -207,18 +217,26 @@
       "day": "sat",
       "stage": 6,
       "wins": 4,
-      "status": "pending",
-      "home_points": 0,
-      "opp_points": 0,
-      "home_players": 0,
-      "opp_players": 0,
-      "winner": null,
-      "margin": 0,
-      "home_share": null,
-      "home_top10_share": null,
-      "home_median": 0,
-      "mvp_home": null,
-      "mvp_opp": null
+      "status": "final",
+      "home_points": 382331413,
+      "opp_points": 328788234,
+      "home_players": 62,
+      "opp_players": 81,
+      "winner": "home",
+      "margin": 53543179,
+      "home_share": 53.76,
+      "home_top10_share": 48.3,
+      "home_median": 3733833,
+      "mvp_home": {
+        "player": "UsamaBogdanLaden",
+        "points": 37041252,
+        "rank": 1
+      },
+      "mvp_opp": {
+        "player": "Commander7b3f8kf",
+        "points": 33339989,
+        "rank": 2
+      }
     }
   ],
   "integrity": {
@@ -269,7 +287,7 @@
         "live": false
       },
       "sat": {
-        "rows": 0,
+        "rows": 143,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -278,7 +296,7 @@
         "live": false
       },
       "week": {
-        "rows": 139,
+        "rows": 144,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -288,9 +306,36 @@
       }
     },
     "checksum": {
-      "exact": 177
+      "exact": 177,
+      "mismatch": 3,
+      "joined": 1
     },
-    "checksum_issues": []
+    "checksum_issues": [
+      {
+        "player": "DนôNนℭ",
+        "tag": "Bigg",
+        "weekly": 2099116,
+        "sum_days": 5829693,
+        "diff": -3730577,
+        "status": "mismatch"
+      },
+      {
+        "player": "JoboL",
+        "tag": "Bigg",
+        "weekly": 900844,
+        "sum_days": 3456613,
+        "diff": -2555769,
+        "status": "mismatch"
+      },
+      {
+        "player": "s7r3s",
+        "tag": "Bigg",
+        "weekly": 111519,
+        "sum_days": 1781175,
+        "diff": -1669656,
+        "status": "mismatch"
+      }
+    ]
   },
   "notes": []
 }

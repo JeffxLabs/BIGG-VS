@@ -11,23 +11,23 @@ window.VS_MANIFEST = [
       "name": "MPower",
       "server": "S116"
     },
-    "status": "in_progress",
+    "status": "final",
     "score": {
-      "home": 9,
+      "home": 13,
       "opp": 0
     },
     "decided": "home",
     "weekly_points": {
-      "home": 2259074000,
-      "opp": 1944508850
+      "home": 2630001227,
+      "opp": 2270022321
     },
-    "members": 97,
-    "captured_at_server": "2026-12-05T19:18:56-02:00",
+    "members": 100,
+    "captured_at_server": "2026-12-05T23:00:08-02:00",
     "capture_window_server": [
       "2026-12-05T19:02:16-02:00",
-      "2026-12-05T19:18:56-02:00"
+      "2026-12-05T23:00:08-02:00"
     ],
     "captured_at_approximate": false,
-    "data_version": "3fb2cd7daf"
+    "data_version": "e2d0e8fa51"
   }
 ];

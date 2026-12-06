@@ -3,7 +3,7 @@
     "name": "Бароны",
     "serverId": "117",
     "tag": "Bigg",
-    "todayScore": 371524174,
+    "todayScore": 382331413,
     "unionId": "31818",
     "unionScore": 9
   },
@@ -11,7 +11,7 @@
     "name": "MPower",
     "serverId": "116",
     "tag": "Mlll",
-    "todayScore": 324412992,
+    "todayScore": 328788234,
     "unionId": "31928",
     "unionScore": 0
   },
@@ -137,6 +137,15 @@
       "opp_points": 362312690,
       "winner": "home",
       "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "sat",
+      "stage_num": 6,
+      "wins_awarded": 4,
+      "home_points": 382331413,
+      "opp_points": 328788234,
+      "winner": "home",
+      "source": "bridge_today_score"
     }
   ]
 }

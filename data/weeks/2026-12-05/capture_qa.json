@@ -34,6 +34,20 @@
       "rows": 134,
       "unresolved": {},
       "captured_at": "2026-12-05T19:18:56-02:00"
+    },
+    "sat": {
+      "tab": "sat",
+      "capture_mode": "bridge",
+      "rows": 143,
+      "unresolved": {},
+      "captured_at": "2026-12-05T23:00:08-02:00"
+    },
+    "week": {
+      "tab": "week",
+      "capture_mode": "bridge",
+      "rows": 144,
+      "unresolved": {},
+      "captured_at": "2026-12-05T23:00:08-02:00"
     }
   },
   "week": "2026-12-05",
@@ -42,10 +56,10 @@
   "capture_mode": "bridge",
   "ok": true,
   "roster": {
-    "count": 97,
+    "count": 100,
     "source": "query_public_info+memberDic",
-    "captured_at": "2026-12-05T19:18:56-02:00",
+    "captured_at": "2026-12-05T23:00:08-02:00",
     "snapshot_day": "sat",
-    "with_join_time": 97
+    "with_join_time": 100
   }
 }

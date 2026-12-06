@@ -1,25 +1,42 @@
 {
   "accepted": true,
   "account": "bigg",
-  "archive_commit": "5a1a586c47827e40b503204d5b6a2c566fd05cc1",
-  "archive_path": "runs/2026-12-05/0A6C9D57-9C61-4625-AD1F-03A6DD62092B/bigg",
+  "archive_commit": "42a7d3ce7aad76669c2c73758738a78756604edf",
+  "archive_path": "runs/2026-12-05/EA02D25B-6D20-48D7-878F-75AE9FD0ECE1/bigg",
   "capture": {
     "account": "bigg",
     "capture_mode": "bridge",
-    "captured_tabs": [
-      "fri"
-    ],
     "ocr_backend": "bridge-direct",
-    "partial_week": true,
-    "sealed_at": "2026-12-05T21:18:56.188891+00:00",
-    "site_source_commit": "35c84cb25ac63c722397e2336dc9244c622b2c78",
-    "verified_tabs": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri"
-    ],
+    "sealed_at": "2026-12-06T01:00:08.891456+00:00",
+    "site_source_commit": "f7b5a2bf841af71a1b786032c777215000553cd0",
+    "warnings": {
+      "checksum_issues": [
+        {
+          "diff": -3730577,
+          "player": "D\u0e19\u00f4N\u0e19\u212d",
+          "status": "mismatch",
+          "sum_days": 5829693,
+          "tag": "Bigg",
+          "weekly": 2099116
+        },
+        {
+          "diff": -2555769,
+          "player": "JoboL",
+          "status": "mismatch",
+          "sum_days": 3456613,
+          "tag": "Bigg",
+          "weekly": 900844
+        },
+        {
+          "diff": -1669656,
+          "player": "s7r3s",
+          "status": "mismatch",
+          "sum_days": 1781175,
+          "tag": "Bigg",
+          "weekly": 111519
+        }
+      ]
+    },
     "week": "2026-12-05",
     "worker_sha256": "4020b05ad959e7ff10ceb01673cf1feb60e63933d153bacd363e43df44b8b2cf",
     "worker_version": 1
@@ -28,11 +45,12 @@
   "capture_mode": "bridge",
   "chunks": [],
   "evidence_file": "bridge-evidence.json",
-  "job_id": "0A6C9D57-9C61-4625-AD1F-03A6DD62092B",
+  "job_id": "EA02D25B-6D20-48D7-878F-75AE9FD0ECE1",
   "purpose": "capture",
   "repository": "git@github.com:JeffxLabs/BIGG-VS.git",
   "requested_accounts": [
-    "bigg"
+    "bigg",
+    "p1mp"
   ],
   "schema_version": 1,
   "week": "2026-12-05"
