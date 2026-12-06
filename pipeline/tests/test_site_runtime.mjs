@@ -314,6 +314,13 @@ const recHtml = recH.node('#view').innerHTML;
 assert.ok(recHtml.includes('prior-col') && recHtml.includes('[P2MP]'), 'Record view must include prior P2MP columns by default');
 assert.ok(recHtml.includes('+7 prior [P2MP] weeks'), 'Weeks tracked subtext must report carried-forward P2MP weeks');
 assert.match(recHtml, /<strong>1<\/strong>/, 'Weeks tracked KPI must keep Bigg actual week count');
+assert.match(recHtml, /<span class="tile-label">Below quota · Dec 5<\/span><strong>6<\/strong>/, 'Below quota KPI must exclude 40 exempt newcomers');
+for (const mkey of ['jsp', 'llnk', 'jobol']) {
+  const rowMatch = recHtml.match(new RegExp(`data-player="${mkey}"[\\s\\S]*?<\\/tr>`))?.[0];
+  assert.ok(rowMatch, `Missing ${mkey} row in Record table`);
+  const selCell = rowMatch.match(/<td class="sel">([\s\S]*?)<\/td>/)?.[1] || '';
+  assert.ok(selCell.includes('class="wk joined"') && !selCell.includes('class="wk below"'), `${mkey} Bigg Dec 5 cell must show joined (+), not red X (below)`);
+}
 recH.T.state.includePrior = false;
 await recH.T.render();
 assert.doesNotMatch(recH.node('#view').innerHTML, /class="prior-col"/, 'Turning off prior history must hide P2MP columns');
@@ -322,9 +329,12 @@ assert.doesNotMatch(recH.node('#view').innerHTML, /class="prior-col"/, 'Turning 
 await recH.T.openProfile('jsp');
 assert.equal(recH.node('#profile').open, true);
 assert.ok(recH.node('#profileBody').innerHTML.includes('From [P2MP]'));
+assert.ok(recH.node('#profileBody').innerHTML.includes('class="st joined"'), 'JSP header must show joined status instead of red X');
+assert.doesNotMatch(recH.node('#profileBody').innerHTML.split('id="profileHistory"')[0], /class="st below"/, 'JSP header must not show red X below');
 assert.ok(recH.node('#profileInsights').innerHTML.includes('Carried forward from [P2MP]: met quota in 7 of 7 weeks'));
 assert.ok(recH.node('#profileHistory').innerHTML.includes('[P2MP]') && recH.node('#profileHistory').innerHTML.includes('[Bigg]'));
 assert.ok(recH.node('#profileHistory').innerHTML.includes('72,566,092'), 'JSP P2MP history must include prior weeks');
+assert.ok(recH.node('#profileHistory').innerHTML.includes('class="st joined"') && !recH.node('#profileHistory').innerHTML.includes('class="st below"'), 'JSP Bigg Dec 5 profile row must show joined instead of red X');
 recH.T.closeProfile();
 
 await recH.T.openProfile('llnk');
@@ -335,7 +345,15 @@ recH.T.closeProfile();
 await recH.T.openProfile('jobol');
 assert.ok(recH.node('#profileInsights').innerHTML.includes('24.1M') || recH.node('#profileInsights').innerHTML.includes('24,129,618'));
 assert.ok(recH.node('#profileHistory').innerHTML.includes('900,844'), 'JoboL Bigg Dec 5 actual score must remain unchanged');
+assert.ok(recH.node('#profileHistory').innerHTML.includes('class="st joined"') && !recH.node('#profileHistory').innerHTML.includes('class="st below"'), 'JoboL Bigg Dec 5 profile row must show joined instead of red X');
 recH.T.closeProfile();
+
+// Members view renders joined status without red X or deficit for JSP.
+recH.T.state.view = 'members'; recH.T.state.query = 'JSP';
+await recH.T.render();
+const jspMem = recH.node('#view').innerHTML.match(/data-player="jsp"[\s\S]*?<\/tr>/)?.[0] || '';
+assert.ok(jspMem.includes('class="st joined"') && !jspMem.includes('class="st below"') && !jspMem.includes('−11.4M'), 'Members table must show joined without red X or deficit for merged newcomers');
+recH.T.state.query = '';
 
 // Standalone live logs page (/logs/index.html)
 const logsHtml = read('logs/index.html');
