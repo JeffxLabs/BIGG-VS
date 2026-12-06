@@ -387,7 +387,15 @@ window.I18N = {
     "insights": "Insights",
     "daily_performance": "Daily performance",
     "alliance_median": "Alliance median",
-    "streak_weeks": "{n}-week streak"
+    "streak_weeks": "{n}-week streak",
+    "prior_alliance": "Prior alliance",
+    "prior_from": "From [{tag}]",
+    "include_prior": "Include carried-forward [{tag}] records",
+    "prior_weeks_sub": "+{n} prior [{tag}] weeks",
+    "prior_note": "Carried-forward [{tag}] records reflect past performance only; [{home}] weekly results are unchanged.",
+    "pi_prior_record": "Carried forward from [{tag}]: met quota in {met} of {weeks} weeks (avg {avg}).",
+    "pi_prior_same_week": "Scored {pts} in [{tag}] during the week of {date} before merging into [{home}].",
+    "alliance_col": "Alliance"
   },
   "fr": {
     "overview": "Aperçu",
@@ -776,7 +784,15 @@ window.I18N = {
     "insights": "Analyse",
     "daily_performance": "Performance quotidienne",
     "alliance_median": "Médiane de l'alliance",
-    "streak_weeks": "Série de {n} semaines"
+    "streak_weeks": "Série de {n} semaines",
+    "prior_alliance": "Alliance précédente",
+    "prior_from": "Venant de [{tag}]",
+    "include_prior": "Inclure les archives transférées de [{tag}]",
+    "prior_weeks_sub": "+{n} sem. [{tag}] précédentes",
+    "prior_note": "Les résultats transférés de [{tag}] ne reflètent que le passé ; les totaux de [{home}] restent inchangés.",
+    "pi_prior_record": "Transféré de [{tag}] : objectif atteint {met} sur {weeks} semaines (moy. {avg}).",
+    "pi_prior_same_week": "A marqué {pts} chez [{tag}] la semaine du {date} avant de rejoindre [{home}].",
+    "alliance_col": "Alliance"
   },
   "ru": {
     "overview": "Обзор",
@@ -1165,7 +1181,15 @@ window.I18N = {
     "insights": "Выводы",
     "daily_performance": "Результаты по дням",
     "alliance_median": "Медиана альянса",
-    "streak_weeks": "Серия: {n} нед."
+    "streak_weeks": "Серия: {n} нед.",
+    "prior_alliance": "Предыдущий альянс",
+    "prior_from": "Из [{tag}]",
+    "include_prior": "Учитывать перенесённые записи [{tag}]",
+    "prior_weeks_sub": "+{n} нед. из [{tag}]",
+    "prior_note": "Перенесённые данные [{tag}] показывают прошлую статистику; итоги [{home}] не изменены.",
+    "pi_prior_record": "Перенесено из [{tag}]: норма выполнена в {met} из {weeks} нед. (средн. {avg}).",
+    "pi_prior_same_week": "Набрал(а) {pts} в [{tag}] за неделю {date} перед переходом в [{home}].",
+    "alliance_col": "Альянс"
   },
   "tr": {
     "overview": "Genel bakış",
@@ -1554,7 +1578,15 @@ window.I18N = {
     "insights": "İçgörüler",
     "daily_performance": "Günlük performans",
     "alliance_median": "İttifak medyanı",
-    "streak_weeks": "{n} haftalık seri"
+    "streak_weeks": "{n} haftalık seri",
+    "prior_alliance": "Önceki ittifak",
+    "prior_from": "[{tag}] ittifakından",
+    "include_prior": "Aktarılan [{tag}] kayıtlarını dahil et",
+    "prior_weeks_sub": "+{n} önceki [{tag}] haftası",
+    "prior_note": "Aktarılan [{tag}] kayıtları yalnızca geçmiş performansı gösterir; [{home}] haftalık sonuçları değişmez.",
+    "pi_prior_record": "[{tag}] geçmişi: {weeks} haftanın {met} haftasında hedefe ulaştı (ort. {avg}).",
+    "pi_prior_same_week": "[{home}] ittifakına katılmadan önce {date} haftasında [{tag}] için {pts} puan aldı.",
+    "alliance_col": "İttifak"
   },
   "pl": {
     "overview": "Przegląd",
@@ -1943,7 +1975,15 @@ window.I18N = {
     "insights": "Wnioski",
     "daily_performance": "Wyniki dzienne",
     "alliance_median": "Mediana sojuszu",
-    "streak_weeks": "Seria {n} tyg."
+    "streak_weeks": "Seria {n} tyg.",
+    "prior_alliance": "Poprzedni sojusz",
+    "prior_from": "Z [{tag}]",
+    "include_prior": "Uwzględnij przeniesione wyniki [{tag}]",
+    "prior_weeks_sub": "+{n} poprz. tyg. [{tag}]",
+    "prior_note": "Przeniesione wyniki [{tag}] pokazują dawną formę; wyniki tygodnia [{home}] są bez zmian.",
+    "pi_prior_record": "Przeniesione z [{tag}]: cel w {met} z {weeks} tyg. (śr. {avg}).",
+    "pi_prior_same_week": "Zdobył(a) {pts} w [{tag}] w tygodniu {date} przed przejściem do [{home}].",
+    "alliance_col": "Sojusz"
   },
   "es": {
     "overview": "Resumen",
@@ -2332,7 +2372,15 @@ window.I18N = {
     "insights": "Claves",
     "daily_performance": "Rendimiento diario",
     "alliance_median": "Mediana de la alianza",
-    "streak_weeks": "Racha de {n} semanas"
+    "streak_weeks": "Racha de {n} semanas",
+    "prior_alliance": "Alianza anterior",
+    "prior_from": "Desde [{tag}]",
+    "include_prior": "Incluir historial transferido de [{tag}]",
+    "prior_weeks_sub": "+{n} sem. previas [{tag}]",
+    "prior_note": "Los registros de [{tag}] muestran solo el rendimiento previo; los resultados de [{home}] no cambian.",
+    "pi_prior_record": "Transferido desde [{tag}]: cumplió en {met} de {weeks} semanas (prom. {avg}).",
+    "pi_prior_same_week": "Consiguió {pts} en [{tag}] la semana del {date} antes de unirse a [{home}].",
+    "alliance_col": "Alianza"
   },
   "pt": {
     "overview": "Visão geral",
@@ -2721,7 +2769,15 @@ window.I18N = {
     "insights": "Destaques",
     "daily_performance": "Desempenho diário",
     "alliance_median": "Mediana da aliança",
-    "streak_weeks": "Sequência de {n} semanas"
+    "streak_weeks": "Sequência de {n} semanas",
+    "prior_alliance": "Aliança anterior",
+    "prior_from": "De [{tag}]",
+    "include_prior": "Incluir registos transferidos de [{tag}]",
+    "prior_weeks_sub": "+{n} sem. anteriores [{tag}]",
+    "prior_note": "Os registos de [{tag}] refletem apenas o histórico; os resultados de [{home}] mantêm-se.",
+    "pi_prior_record": "Transferido de [{tag}]: meta em {met} de {weeks} semanas (méd. {avg}).",
+    "pi_prior_same_week": "Pontuou {pts} em [{tag}] na semana de {date} antes de se juntar a [{home}].",
+    "alliance_col": "Aliança"
   },
   "de": {
     "overview": "Übersicht",
@@ -3110,7 +3166,15 @@ window.I18N = {
     "insights": "Erkenntnisse",
     "daily_performance": "Tagesleistung",
     "alliance_median": "Allianz-Median",
-    "streak_weeks": "{n} Wochen in Serie"
+    "streak_weeks": "{n} Wochen in Serie",
+    "prior_alliance": "Vorherige Allianz",
+    "prior_from": "Aus [{tag}]",
+    "include_prior": "Übertragene [{tag}]-Werte einbeziehen",
+    "prior_weeks_sub": "+{n} frühere [{tag}]-Wochen",
+    "prior_note": "Übertragene [{tag}]-Daten zeigen nur frühere Leistungen; [{home}]-Wochenergebnisse sind unverändert.",
+    "pi_prior_record": "Aus [{tag}] übertragen: Soll in {met} von {weeks} Wochen erfüllt (Ø {avg}).",
+    "pi_prior_same_week": "Erzielte in der Woche {date} {pts} bei [{tag}] vor dem Wechsel zu [{home}].",
+    "alliance_col": "Allianz"
   },
   "ko": {
     "overview": "개요",
@@ -3499,7 +3563,15 @@ window.I18N = {
     "insights": "인사이트",
     "daily_performance": "일별 성과",
     "alliance_median": "연맹 중앙값",
-    "streak_weeks": "{n}주 연속"
+    "streak_weeks": "{n}주 연속",
+    "prior_alliance": "이전 연맹",
+    "prior_from": "[{tag}] 출신",
+    "include_prior": "이관된 [{tag}] 기록 포함",
+    "prior_weeks_sub": "+이전 [{tag}] {n}주",
+    "prior_note": "이관된 [{tag}] 기록은 과거 성과 참고용이며 [{home}] 주간 결과에는 영향이 없습니다.",
+    "pi_prior_record": "[{tag}] 이전 기록: {weeks}주 중 {met}주 목표 달성(평균 {avg}).",
+    "pi_prior_same_week": "[{home}] 합류 전 {date} 주차 [{tag}]에서 {pts}점을 기록했습니다.",
+    "alliance_col": "연맹"
   },
   "zh": {
     "overview": "概览",
@@ -3888,7 +3960,15 @@ window.I18N = {
     "insights": "洞察",
     "daily_performance": "每日表现",
     "alliance_median": "联盟中位数",
-    "streak_weeks": "连续 {n} 周"
+    "streak_weeks": "连续 {n} 周",
+    "prior_alliance": "原联盟",
+    "prior_from": "来自 [{tag}]",
+    "include_prior": "包含转入的 [{tag}] 历史记录",
+    "prior_weeks_sub": "+原 [{tag}] {n} 周",
+    "prior_note": "转入的 [{tag}] 记录仅用于反映过往表现，不会改变 [{home}] 的每周战绩。",
+    "pi_prior_record": "来自 [{tag}] 的过往记录：{weeks} 周内达标 {met} 周（均分 {avg}）。",
+    "pi_prior_same_week": "在并入 [{home}] 前，于 {date} 当周在 [{tag}] 取得了 {pts} 分。",
+    "alliance_col": "联盟"
   }
 };
 window.LANG_LOCALES = {"en": "en-US", "fr": "fr-FR", "ru": "ru-RU", "tr": "tr-TR", "pl": "pl-PL", "es": "es-ES", "pt": "pt-PT", "de": "de-DE", "ko": "ko-KR", "zh": "zh-CN"};

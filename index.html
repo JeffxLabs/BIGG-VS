@@ -11,9 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="data/site.js?v=c89d64e193"></script><script src="data/i18n.js?v=4200170b12"></script>
+<script src="data/site.js?v=c89d64e193"></script><script src="data/i18n.js?v=8740b26f82"></script>
 <script src="data/manifest.js?v=16658f0bfa"></script>
 <script src="data/stages.js?v=a300e519b5"></script>
+<script src="data/prior_history.js?v=06c53df0f9"></script>
 <style>
 /* OLED night theme (from the Capitol site): true black canvas, near-black surfaces, hairlines */
 :root{
@@ -410,16 +411,18 @@ dialog::backdrop{background:var(--scrim);-webkit-backdrop-filter:blur(3px);backd
 #linkDialog h2{font-size:17px;margin-bottom:12px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--surface-2);border:1px solid var(--line-2);padding:10px 18px;border-radius:9px;z-index:130;max-width:90vw;font-weight:600}
 footer{border-top:1px solid var(--line);padding:22px 0 calc(22px + env(safe-area-inset-bottom));color:var(--text-3);font-size:12.5px}
+.newcomers-fold{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.newcomers-fold>summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--text-2);user-select:none}
+.newcomers-fold>summary::-webkit-details-marker{display:none}
+.newcomers-fold>summary::before{content:'▸';font-size:11px;transition:transform .15s ease;color:var(--text-3)}
+.newcomers-fold[open]>summary::before{transform:rotate(90deg)}
+.newcomers-fold>.pills{margin-top:10px}
+.pill-prior{color:var(--rare-ink);border-color:color-mix(in srgb,var(--rare) 50%,transparent)}
+.wk.prior{border-color:color-mix(in srgb,var(--rare) 35%,transparent)}
+th.prior-col,td.prior-col{background:color-mix(in srgb,var(--rare) 5%,var(--surface))}
+th.prior-col{background:color-mix(in srgb,var(--rare) 8%,var(--surface-2))}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media(forced-colors:active){.wk i,.st i,.meter span,.key i{forced-color-adjust:none}}
-/* Alliance & combat logs */
-.log-combat{margin-top:6px}
-.log-combat>summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--home-ink);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid color-mix(in srgb,var(--home) 45%,transparent);border-radius:999px}
-.log-combat>summary::-webkit-details-marker{display:none}
-.log-combat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2)}
-.log-side{display:grid;gap:3px;font-size:12.5px}
-.log-side-head{font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.log-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
 </style>
 </head>
 <body>
@@ -443,7 +446,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(22px + env(safe-area
 <div class="wrap event-bar" id="eventBar"></div>
 <nav class="tabs-bar" aria-label="VS"><div class="wrap"><div id="viewTabs" class="tabs" role="tablist"></div></div></nav>
 <main id="main" class="wrap" tabindex="-1"><div id="view" role="tabpanel" aria-live="polite"></div></main>
-<footer><div class="wrap"><span data-i18n="footer"></span> <a id="repoLink" href="https://github.com/JeffxLabs">JeffxLabs</a> · <a href="https://jeffxlabs.github.io/ZR-S117-Capitol/">S117 Capitol Intel</a></div></footer>
+<footer><div class="wrap"><span data-i18n="footer"></span> <a id="repoLink" href="https://github.com/JeffxLabs">JeffxLabs</a> · <a href="https://jeffxlabs.github.io/ZR-S117-Capitol/">S117 Capitol Intel</a> · <a href="logs/" data-i18n="logs">Logs</a></div></footer>
 <dialog id="profile" aria-labelledby="profileTitle"><div id="profileBody"></div></dialog>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><h2 id="linkTitle" data-i18n="copy_manual"></h2><input id="linkText" class="input" readonly style="width:100%"><p></p><button id="closeLink" class="btn" data-i18n="close"></button></dialog>
 <dialog id="avatarLightbox" class="av-lightbox" aria-labelledby="avatarLightboxName"><div class="av-lb-card"><button type="button" id="closeAvatarLightbox" class="icon-btn av-lb-close" aria-label="Close">✕</button><img id="avatarLightboxImg" class="av-lb-img" alt=""><div id="avatarLightboxName" class="av-lb-name"></div><div id="avatarLightboxSub" class="av-lb-sub"></div></div></dialog>
@@ -455,12 +458,13 @@ const SITE=Object.assign({repo:'JeffxLabs/BIGG-VS',home_tag:'',home_name:'',serv
 'use strict';
 (function(){
 const $=s=>document.querySelector(s), DAYS=['mon','tue','wed','thu','fri','sat'], BOARDS=[...DAYS,'week'];
-const VIEWS=['overview','record','members','leaderboards','opponent','trends','logs','stages','data'];
+const VIEWS=['overview','record','members','leaderboards','opponent','trends','stages','data'];
 const manifest=(window.VS_MANIFEST||[]).slice().sort((a,b)=>a.id.localeCompare(b.id)), initial=new URLSearchParams(location.search), loads=new Map();
+const PRIOR=window.VS_PRIOR_HISTORY||null;
 function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function persist(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 let lang=initial.get('lang')||stored('bigg.lang')||'en';if(!window.I18N?.[lang])lang='en';
-let state={week:manifest.some(w=>w.id===initial.get('week'))?initial.get('week'):manifest.at(-1)?.id,view:VIEWS.includes(initial.get('view'))?initial.get('view'):'overview',tab:BOARDS.includes(initial.get('tab'))?initial.get('tab'):'week',player:initial.get('player')||'',query:'',tier:'all',quota:'all',active:false,includeLeft:false,side:'all',sort:'alliance_rank',direction:1,recFilter:'all',recSort:'selected',former:false,logCat:initial.get('log_cat')||'all',logMonth:initial.get('log_month')||'',logOutcome:'all',logPvpOnly:false};
+let state={week:manifest.some(w=>w.id===initial.get('week'))?initial.get('week'):manifest.at(-1)?.id,view:VIEWS.includes(initial.get('view'))?initial.get('view'):'overview',tab:BOARDS.includes(initial.get('tab'))?initial.get('tab'):'week',player:initial.get('player')||'',query:'',tier:'all',quota:'all',active:false,includeLeft:false,side:'all',sort:'alliance_rank',direction:1,recFilter:'all',recSort:'selected',former:false,includePrior:!!PRIOR?.sources?.length};
 let data=null,renderToken=0,profileToken=0,lastProfileFocus=null,historyCache=null,recordLedger=null;
 // Near-quota floor: profile near_quota when the build records it, else the pipeline default (quota − 400K).
 const nearOf=sm=>sm?.near_quota??((sm?.quota||11.4e6)-4e5);
@@ -492,7 +496,7 @@ const deltaPct=(a,b)=>b?100*(a-b)/b:null;
 const pctAbs=v=>pct(Math.abs(v));
 
 function i18n(root=document){root.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));root.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));root.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.i18nAria));el.title=t(el.dataset.i18nAria)})}
-function sync(){const u=new URL(location.href);Object.entries({week:state.week,view:state.view,tab:state.tab,player:state.player,lang,theme:document.documentElement.dataset.theme,log_cat:state.view==='logs'&&state.logCat!=='all'?state.logCat:'',log_month:state.view==='logs'?state.logMonth:''}).forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));try{history.replaceState(null,'',u)}catch(e){}}
+function sync(){const u=new URL(location.href);Object.entries({week:state.week,view:state.view,tab:state.tab,player:state.player,lang,theme:document.documentElement.dataset.theme}).forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));try{history.replaceState(null,'',u)}catch(e){}}
 const SUN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const MOON='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 function theme(){const light=document.documentElement.dataset.theme==='light';$('#themeToggle').innerHTML=light?MOON:SUN;$('#themeToggle').setAttribute('aria-label',t(light?'theme_dark':'theme_light'));$('#themeToggle').title=t(light?'theme_dark':'theme_light');$('meta[name="theme-color"]').content=light?'#f4f4f2':'#000000'}
@@ -515,6 +519,7 @@ const everyone=w=>[...(w.members||[]),...(w.opponents||[]),...(w.others||[])];
 // OCR can read 0/O and 1/l/I differently from week to week; fold them for cross-week identity only.
 const fold=k=>String(k||'').replace(/0/g,'o').replace(/[1i]/g,'l');
 const findIn=(list,key)=>(list||[]).find(p=>p.key===key)||(list||[]).find(p=>fold(p.key)===fold(key));
+function priorFor(p){if(!PRIOR?.players||!p)return null;const pid=String(p.player_id||'').trim();if(pid&&PRIOR.players[pid])return PRIOR.players[pid];const key=String(p.key||'');const hitId=(key&&PRIOR.by_key?.[key])||PRIOR.by_key?.[fold(key)];return hitId?PRIOR.players[hitId]||null:null}
 const isLive=w=>w?.summary?.status==='in_progress'&&w.summary.id===manifest.at(-1)?.id;
 function boardKey(r,board=state.tab){const found=everyone(data).find(p=>board==='week'?p.weekly_rank===r.rank:p.days?.[board]?.rank===r.rank)||everyone(data).find(p=>p.player===r.player);return found?.key||r.player.normalize('NFKC').toLocaleLowerCase('und').replace(/[^\p{L}\p{N}]/gu,'')}
 const medianCache=new WeakMap();
@@ -621,7 +626,7 @@ function quotaCard(){const s=data.summary,q=quotaCounts(data),prev=prevWeek(),li
   ${meter([{value:q.met,color:'var(--st-met)',tip:`${t('q_met')}: ${n(q.met)}`},{value:q.near,color:'var(--st-near)',tip:`${t('q_near')}: ${n(q.near)}`},{value:q.below,color:'var(--st-below)',tip:`${t('q_below')}: ${n(q.below)}`}],t('quota_check'))}
   <h3 class="card-title" style="margin:18px 0 8px">${esc(t(live?'below_quota_so_far':'below_quota'))} · ${n(miss.length)}</h3>
   ${miss.length?wrapTable([{html:esc(t('player')),cls:'sticky-col'},{html:esc(t('points')),cls:'r'},esc(t('quota')),{html:esc(t('short_by')),cls:'r'},esc(t('active_days'))],rows,{label:t('below_quota'),style:'max-height:360px'}):newcomers.length?'':`<p class="muted">${esc(t('everyone_met'))}</p>`}
-  ${newcomers.length?`<h3 class="card-title" style="margin:18px 0 8px">${esc(t('new_member'))} · ${n(newcomers.length)}</h3><div class="pills">${newcomers.map(p=>`<span class="pill">${memberButton(p)}${p.joined_day?` <span class="small dim">(${esc(day(p.joined_day))})</span>`:''}</span>`).join(' ')}</div>`:''}
+  ${newcomers.length?`<details class="newcomers-fold"${newcomers.length<=8?' open':''}><summary>${esc(t('new_member'))} · ${n(newcomers.length)}</summary><div class="pills">${newcomers.map(p=>`<span class="pill">${memberButton(p)}${p.joined_day?` <span class="small dim">(${esc(day(p.joined_day))})</span>`:''}</span>`).join(' ')}</div></details>`:''}
   <p style="margin-top:12px"><button class="btn" data-view="record">${esc(t('see_record'))} →</button></p></section>`}
 function moversCard(){const prev=prevWeek();if(!prev)return '';const moves=current(data).map(p=>{const o=findIn(prev.members,p.key);return o&&!leftPlayer(o)?{key:p.key,player:p.player,value:p.weekly_points-o.weekly_points,from:o.weekly_points,to:p.weekly_points}:null}).filter(Boolean);if(!moves.length)return '';
   const up=moves.filter(m=>m.value>0).sort((a,b)=>b.value-a.value).slice(0,5),down=moves.filter(m=>m.value<0).sort((a,b)=>a.value-b.value).slice(0,5);
@@ -652,38 +657,58 @@ function depth(){const h=(data.boards.week||[]).filter(r=>r.alliance_tag===data.
 // ---------- week-by-week record ----------
 function addDays(id,days){const d=new Date(id+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
 function timeline(weeks){const cols=[];weeks.forEach((w,i)=>{if(i){const gap=Math.round((Date.parse(w.summary.id)-Date.parse(weeks[i-1].summary.id))/6048e5);if(gap>1&&gap<=6)for(let g=1;g<gap;g++)cols.push({id:addDays(weeks[i-1].summary.id,7*g),missing:true})}cols.push({id:w.summary.id,week:w,live:isLive(w)})});return cols}
-function ledger(weeks){const cols=timeline(weeks),people=new Map();
-  cols.forEach(c=>{if(!c.week)return;const ms=c.week.members||[],count=new Map();ms.forEach(m=>count.set(fold(m.key),(count.get(fold(m.key))||0)+1));
-    ms.forEach(m=>{const id=count.get(fold(m.key))>1?m.key:fold(m.key);let r=people.get(id);if(!r){r={id,cells:{}};people.set(id,r)}r.cells[c.id]=m;r.key=m.key;r.player=m.player})});
+function ledger(weeks,{includePrior=false}={}){const cols=[];
+  if(includePrior&&PRIOR?.sources?.length){
+    PRIOR.sources.forEach(src=>{(src.weeks||[]).forEach(sw=>{
+      cols.push({id:`prior:${src.tag}:${sw.id}`,dateId:sw.id,prior:true,priorTag:src.tag,priorName:src.name,week:{summary:{id:sw.id,home:{tag:src.tag,name:src.name},opponent:sw.opponent||{tag:'',name:''},quota:sw.quota||11400000,near_quota:sw.near_quota}},live:false});
+    })});
+  }
+  timeline(weeks).forEach(c=>cols.push({...c,dateId:c.id}));
+  const people=new Map();
+  cols.forEach(c=>{if(!c.week||c.prior)return;const ms=c.week.members||[],count=new Map();ms.forEach(m=>count.set(fold(m.key),(count.get(fold(m.key))||0)+1));
+    ms.forEach(m=>{const id=count.get(fold(m.key))>1?m.key:fold(m.key);let r=people.get(id);if(!r){r={id,cells:{}};people.set(id,r)}r.cells[c.id]=m;r.key=m.key;r.player=m.player;if(m.player_id)r.player_id=m.player_id})});
+  if(includePrior&&PRIOR?.sources?.length){
+    const priorCols=cols.filter(c=>c.prior);
+    people.forEach(r=>{const pr=priorFor(r);if(!pr)return;r.priorTag=pr.prior_tag;priorCols.forEach(c=>{const entry=pr.weeks?.[c.dateId];if(entry)r.cells[c.id]=entry})});
+  }
   const rows=[...people.values()].map(r=>Object.assign(r,playerRecord(r,cols)));return {cols,rows}}
-function playerRecord(r,cols){const entries=cols.filter(c=>c.week).map(c=>({id:c.id,week:c.week,live:c.live,p:r.cells[c.id],status:weekStatus(r.cells[c.id])}));
-  const play=entries.filter(e=>played(e.status)),counted=play.filter(e=>!((e.live||newMember(e.p,e.week))&&e.status!=='met')),met=counted.filter(e=>e.status==='met').length;
-  let streak=0;for(let i=entries.length-1;i>=0;i--){const e=entries[i];if((e.live||e.p&&newMember(e.p,e.week))&&played(e.status)&&e.status!=='met')continue;if(e.status==='met')streak++;else break}
-  const values=play.map(e=>e.p.weekly_points),last=play.at(-1),before=play.at(-2);
-  return {entries,weeks:play.length,counted:counted.length,met,misses:counted.length-met,streak,avg:values.length?sum(values)/values.length:null,best:values.length?Math.max(...values):null,values,change:last&&before?deltaPct(last.p.weekly_points,before.p.weekly_points):null}}
-function recordDots(rec){return `<span class="dots">${rec.entries.filter(e=>played(e.status)).map(e=>`<i class="${e.status}" title="${esc(date(e.id))}: ${esc(t('q_'+e.status))}"></i>`).join('')}</span>`}
+const isEntryNew=(p,w,prior)=>prior?!!p?.new_member:newMember(p,w);
+function playerRecord(r,cols){const entries=cols.filter(c=>c.week).map(c=>({id:c.id,dateId:c.dateId||c.id,prior:!!c.prior,priorTag:c.priorTag||'',week:c.week,live:c.live,p:r.cells[c.id],status:weekStatus(r.cells[c.id])}));
+  const priorPlayedDates=new Set(entries.filter(e=>e.prior&&played(e.status)).map(e=>e.dateId));
+  const play=entries.filter(e=>played(e.status)),counted=play.filter(e=>!((e.live||isEntryNew(e.p,e.week,e.prior))&&e.status!=='met'));
+  const met=counted.filter(e=>e.status==='met').length;
+  let streak=0;for(let i=entries.length-1;i>=0;i--){const e=entries[i];if((e.live||(e.p&&isEntryNew(e.p,e.week,e.prior)))&&played(e.status)&&e.status!=='met')continue;if(e.status==='met')streak++;else break}
+  const perfPlay=play.filter(e=>!(!e.prior&&isEntryNew(e.p,e.week,false)&&e.status!=='met'&&priorPlayedDates.has(e.dateId)));
+  const values=(perfPlay.length?perfPlay:play).map(e=>e.p.weekly_points),last=(perfPlay.length?perfPlay:play).at(-1),before=(perfPlay.length?perfPlay:play).at(-2);
+  return {entries,priorPlayedDates,weeks:play.length,counted:counted.length,met,misses:counted.length-met,streak,avg:values.length?sum(values)/values.length:null,best:values.length?Math.max(...values):null,values,change:last&&before?deltaPct(last.p.weekly_points,before.p.weekly_points):null}}
+function recordDots(rec){return `<span class="dots">${rec.entries.filter(e=>played(e.status)).map(e=>`<i class="${e.status}" title="${esc((e.prior?`[${e.priorTag}] `:'')+date(e.dateId))}: ${esc(t('q_'+e.status))}"></i>`).join('')}</span>`}
 function recordCell(c,r){if(c.missing)return `<span class="wk missing" title="${esc(t('not_captured'))}"><i aria-hidden="true">?</i><span class="sr-only">${esc(t('not_captured_short'))}</span></span>`;const p=r.cells[c.id],s=weekStatus(p);
   if(s==='absent')return `<span class="wk absent" title="${esc(t('q_absent'))}"><i aria-hidden="true">–</i></span>`;
   if(s==='left')return `<span class="wk left" title="${esc(t('check_left'))}"><i aria-hidden="true">↗</i>${esc(t('left'))}</span>`;
-  const isNew=newMember(p,c.week)&&s!=='met',prov=(c.live||isNew)&&s!=='met',tip=`${date(c.id)} · vs ${team(c.week.summary.opponent)}\n${t('weekly_points')}: ${n(p.weekly_points)}\n${t('alliance_rank')}: #${n(p.alliance_rank)}\n${t('q_'+s)}${p.deficit?` · ${t('short_by')} ${n(p.deficit,true)}`:''}${isNew?'\n'+newTag(p):''}${c.live&&!isNew&&s!=='met'?'\n'+t('provisional'):''}`;
-  return `<span class="wk ${s}${prov?' prov':''}" data-tip="${esc(tip)}"><i aria-hidden="true">${ICON[s]}</i>${n(p.weekly_points,true)}<span class="sr-only"> ${esc(t('q_'+s))}</span></span>`}
-function recordRows(led){const sel=state.week,selWeek=led.cols.find(c=>c.id===sel)?.week,q=state.query.toLocaleLowerCase();
+  const isNew=isEntryNew(p,c.week,c.prior)&&s!=='met',prov=(c.live||isNew)&&s!=='met',head=c.prior?`[${c.priorTag}] · ${date(c.dateId)}`:date(c.dateId);
+  const tip=`${head} · vs ${team(c.week.summary.opponent)}\n${t('weekly_points')}: ${n(p.weekly_points)}\n${t('alliance_rank')}: #${n(p.alliance_rank)}\n${t('q_'+s)}${p.deficit?` · ${t('short_by')} ${n(p.deficit,true)}`:''}${isNew?'\n'+newTag(p):''}${c.prior?'\n'+t('prior_alliance'):''}${c.live&&!isNew&&s!=='met'?'\n'+t('provisional'):''}`;
+  return `<span class="wk ${s}${prov?' prov':''}${c.prior?' prior':''}" data-tip="${esc(tip)}"><i aria-hidden="true">${ICON[s]}</i>${n(p.weekly_points,true)}<span class="sr-only"> ${esc(t('q_'+s))}</span></span>`}
+function recordRows(led){const sel=state.week,selWeek=led.cols.find(c=>!c.prior&&c.id===sel)?.week,q=state.query.toLocaleLowerCase();
   return led.rows.filter(r=>{const p=r.cells[sel],s=weekStatus(p);if(!state.former&&!played(s))return false;if(q&&!r.player.toLocaleLowerCase().includes(q))return false;
     if(state.recFilter==='below_selected')return (s==='near'||s==='below')&&!(selWeek&&p&&newMember(p,selWeek));if(state.recFilter==='missed_any')return r.misses>0||s==='near'||s==='below';if(state.recFilter==='perfect')return r.counted>0&&r.misses===0;if(state.recFilter==='streak')return r.streak>=2;return true})
   .sort((a,b)=>{const pa=a.cells[sel],pb=b.cells[sel],va=pa&&!leftPlayer(pa)?pa.weekly_points:-1,vb=pb&&!leftPlayer(pb)?pb.weekly_points:-1;
     if(state.recSort==='name')return a.player.localeCompare(b.player,locale());if(state.recSort==='average')return (b.avg??-1)-(a.avg??-1);if(state.recSort==='record')return (b.misses-a.misses)||(a.met/(a.counted||1))-(b.met/(b.counted||1))||va-vb;if(state.recSort==='change')return (b.change??-1e9)-(a.change??-1e9);return vb-va})}
 function recordTable(led){const rows=recordRows(led),sel=state.week,cols=led.cols;
-  const heads=[{html:esc(t('player')),cls:'sticky-col'},...cols.map(c=>({html:`<span class="col-week"><span>${esc(dateShort(c.id))}${c.live?` <span class="pill pill-xs pill-live">${esc(t('live'))}</span>`:''}</span><small>${c.week?'vs ['+esc(c.week.summary.opponent.tag)+']':esc(t('not_captured_short'))}</small></span>`,cls:c.id===sel?'sel':''})),esc(t('quota_record')),esc(t('streak')),{html:esc(t('average')),cls:'r'},esc(t('trend'))];
-  const body=rows.map(r=>`<tr><td class="sticky-col">${memberButton({key:r.key,player:r.player,player_id:r.cells[sel]?.player_id||Object.values(r.cells).find(x=>x?.player_id)?.player_id,tag:r.cells[sel]?.tag||SITE.home_tag})}</td>${cols.map(c=>`<td class="${c.id===sel?'sel':''}">${recordCell(c,r)}</td>`).join('')}<td><span class="record">${recordDots(r)}<span class="num">${n(r.met)}/${n(r.counted)}</span></span></td><td>${r.streak>=2?`<span class="streak">✓ ×${n(r.streak)}</span>`:r.streak===1?`<span class="dim">×1</span>`:'<span class="dim">—</span>'}</td><td class="r num">${n(r.avg,true)}</td><td>${spark(cols.filter(c=>c.week).map(c=>{const p=r.cells[c.id];return p&&!leftPlayer(p)?p.weekly_points:null}),t('weekly_points'))} ${r.change!=null?delta(r.change,pctAbs(r.change)):''}</td></tr>`).join('');
+  const heads=[{html:esc(t('player')),cls:'sticky-col'},...cols.map(c=>({html:`<span class="col-week"><span>${esc(dateShort(c.dateId||c.id))}${c.prior?` <span class="pill pill-xs pill-prior">[${esc(c.priorTag)}]</span>`:c.live?` <span class="pill pill-xs pill-live">${esc(t('live'))}</span>`:''}</span><small>${c.week?'vs ['+esc(c.week.summary.opponent.tag)+']':esc(t('not_captured_short'))}</small></span>`,cls:c.prior?'prior-col':c.id===sel?'sel':''})),esc(t('quota_record')),esc(t('streak')),{html:esc(t('average')),cls:'r'},esc(t('trend'))];
+  const body=rows.map(r=>`<tr><td class="sticky-col">${memberButton({key:r.key,player:r.player,player_id:r.cells[sel]?.player_id||r.player_id||Object.values(r.cells).find(x=>x?.player_id)?.player_id,tag:r.cells[sel]?.tag||SITE.home_tag})}</td>${cols.map(c=>`<td class="${c.prior?'prior-col':c.id===sel?'sel':''}">${recordCell(c,r)}</td>`).join('')}<td><span class="record">${recordDots(r)}<span class="num">${n(r.met)}/${n(r.counted)}</span></span></td><td>${r.streak>=2?`<span class="streak">✓ ×${n(r.streak)}</span>`:r.streak===1?`<span class="dim">×1</span>`:'<span class="dim">—</span>'}</td><td class="r num">${n(r.avg,true)}</td><td>${spark(cols.filter(c=>c.week&&!( !c.prior&&r.cells[c.id]&&isEntryNew(r.cells[c.id],c.week,false)&&weekStatus(r.cells[c.id])!=='met'&&r.priorPlayedDates?.has(c.dateId||c.id) )).map(c=>{const p=r.cells[c.id];return p&&!leftPlayer(p)?p.weekly_points:null}),t('weekly_points'))} ${r.change!=null?delta(r.change,pctAbs(r.change)):''}</td></tr>`).join('');
   return `<p class="count" style="margin:0 0 8px">${esc(t('n_players',{n:n(rows.length)}))}</p>${wrapTable(heads,body,{label:viewLabel('record'),style:'max-height:70vh'})}`}
-async function record(token){try{const weeks=await allWeeks();if(token!==renderToken)return;historyCache=weeks;const led=ledger(weeks),sel=state.week,real=led.cols.filter(c=>c.week),missing=led.cols.length-real.length;
+async function record(token){try{const weeks=await allWeeks();if(token!==renderToken)return;historyCache=weeks;const led=ledger(weeks,{includePrior:state.includePrior}),sel=state.week,real=led.cols.filter(c=>c.week&&!c.prior),priorCols=led.cols.filter(c=>c.prior),missing=led.cols.filter(c=>!c.prior).length-real.length;
+  const priorTag=PRIOR?.sources?.[0]?.tag||'P2MP';
   const inSel=led.rows.filter(r=>played(weekStatus(r.cells[sel]))),perfect=inSel.filter(r=>r.counted>0&&r.misses===0).length,belowSel=inSel.filter(r=>['near','below'].includes(weekStatus(r.cells[sel]))).length,multi=inSel.filter(r=>r.misses>=2).length,streaks=inSel.filter(r=>r.streak>=2).length;
   const seg=(k)=>`<button type="button" data-rec-filter="${k}" aria-pressed="${state.recFilter===k}">${esc(t('rf_'+k))}</button>`;
+  const wkSub=priorCols.length?esc(t('prior_weeks_sub',{n:n(priorCols.length),tag:priorTag})):missing?esc(t('weeks_missing',{n:n(missing)})):esc(t('weeks_since',{date:dateShort(real[0].id)}));
   $('#view').innerHTML=`<div class="stack">
-  <div class="tiles">${tile(t('weeks_tracked'),n(real.length),missing?esc(t('weeks_missing',{n:n(missing)})):esc(t('weeks_since',{date:dateShort(real[0].id)})))}${tile(t('perfect_record'),`${n(perfect)}<small> / ${n(inSel.length)}</small>`,esc(t('perfect_hint')))}${tile(t('below_in_week',{date:dateShort(sel)}),n(belowSel),isLive(data)?esc(t('provisional')):esc(t('near_or_below')))}${tile(t('repeat_misses'),n(multi),esc(t('repeat_hint',{n:n(streaks)})))}</div>
+  <div class="tiles">${tile(t('weeks_tracked'),n(real.length),wkSub)}${tile(t('perfect_record'),`${n(perfect)}<small> / ${n(inSel.length)}</small>`,esc(t('perfect_hint')))}${tile(t('below_in_week',{date:dateShort(sel)}),n(belowSel),isLive(data)?esc(t('provisional')):esc(t('near_or_below')))}${tile(t('repeat_misses'),n(multi),esc(t('repeat_hint',{n:n(streaks)})))}</div>
   <section class="card"><div class="toolbar"><input id="recordSearch" class="input" type="search" value="${esc(state.query)}" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}"><div class="segmented" role="group" aria-label="${esc(t('filter'))}">${['all','below_selected','missed_any','perfect','streak'].map(seg).join('')}</div>
   <label class="sr-only" for="recordSort">${esc(t('sort'))}</label><select id="recordSort" class="select">${['selected','record','average','change','name'].map(k=>`<option value="${k}" ${state.recSort===k?'selected':''}>${esc(t('rs_'+k,{date:dateShort(sel)}))}</option>`).join('')}</select>
+  ${PRIOR?.sources?.length?`<label class="toggle"><input id="priorHistoryToggle" type="checkbox" ${state.includePrior?'checked':''}>${esc(t('include_prior',{tag:priorTag}))}</label>`:''}
   <label class="toggle"><input id="formerToggle" type="checkbox" ${state.former?'checked':''}>${esc(t('show_former'))}</label></div>
+  ${priorCols.length?`<p class="card-note">${esc(t('prior_note',{tag:priorTag,home:data.summary.home.tag}))}</p>`:''}
   <div class="legend">${statusBadge('met',t('lg_met',{n:n(data.summary.quota,true)}))}${statusBadge('near',t('lg_near',{n:n(nearOf(data.summary),true)}))}${statusBadge('below',t('lg_below',{n:n(nearOf(data.summary),true)}))}${statusBadge('absent',t('q_absent'))}${missing?statusBadge('missing',t('not_captured')):''}${led.cols.some(c=>c.live)?`<span class="dim">${esc(t('record_note'))}</span>`:''}</div>
   <div id="recordTable">${recordTable(led)}</div></section></div>`;recordLedger=led}catch(e){if(token===renderToken){$('#view').innerHTML=errorBox();console.error(e)}}}
 
@@ -805,157 +830,6 @@ function dataView(){const s=data.summary,integrity=s.integrity||{},checks=integr
   <section class="card"><div class="card-h"><h2>${esc(t('checksum'))}</h2></div>${checksum}${(s.notes||[]).map(note=>`<p class="note">${esc(typeof note==='string'?note:JSON.stringify(note))}</p>`).join('')}</section>
   <section class="card"><div class="card-h"><h2>${esc(t('methodology'))}</h2></div><p class="muted">${esc(t('methodology_text'))}</p></section></div>`}
 
-// ---------- alliance & combat logs ----------
-let logsIndexPromise=null,logsIndexData=null;const logMonthPromises=new Map();
-function loadLogsIndex(){
-  if(window.VS_LOGS_INDEX){logsIndexData=window.VS_LOGS_INDEX;return Promise.resolve(logsIndexData)}
-  if(logsIndexPromise)return logsIndexPromise;
-  const live=/^https?:/i.test(location?.protocol||'');
-  const q=live?`?t=${Math.floor(Date.now()/300000)}`:'';
-  logsIndexPromise=new Promise((resolve,reject)=>{
-    const s=document.createElement('script');
-    s.src='data/logs/index.js'+q;
-    s.onload=()=>{if(window.VS_LOGS_INDEX){logsIndexData=window.VS_LOGS_INDEX;resolve(logsIndexData)}else{logsIndexPromise=null;s.remove();reject(new Error('Missing logs index'))}};
-    s.onerror=()=>{logsIndexPromise=null;s.remove();reject(new Error('Logs index load failed'))};
-    document.head.append(s);
-  });
-  return logsIndexPromise;
-}
-function loadLogsMonth(monthId,version){
-  if(window.VS_LOGS_MONTHS?.[monthId])return Promise.resolve(window.VS_LOGS_MONTHS[monthId]);
-  if(logMonthPromises.has(monthId))return logMonthPromises.get(monthId);
-  const p=new Promise((resolve,reject)=>{
-    const s=document.createElement('script');
-    s.src=`data/logs/${encodeURIComponent(monthId)}.js${version?'?v='+encodeURIComponent(version):''}`;
-    s.onload=()=>{if(window.VS_LOGS_MONTHS?.[monthId])resolve(window.VS_LOGS_MONTHS[monthId]);else{logMonthPromises.delete(monthId);s.remove();reject(new Error('Missing logs month'))}};
-    s.onerror=()=>{logMonthPromises.delete(monthId);s.remove();reject(new Error('Logs month load failed'))};
-    document.head.append(s);
-  });
-  logMonthPromises.set(monthId,p);
-  return p;
-}
-const fmtLogTime=ts=>{if(!ts)return '—';const d=new Date(Number(ts));return Number.isNaN(+d)?'—':new Intl.DateTimeFormat(locale(),{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Etc/GMT+2'}).format(d)};
-function logPlayerLink(name,tag=''){
-  if(!name)return '—';
-  const hit=data?everyone(data).find(p=>p.player===name&&(!tag||p.tag===tag))||everyone(data).find(p=>fold(p.player)===fold(name)):null;
-  return hit?memberButton(hit):`<span>${esc(name)}</span>`;
-}
-function logCoords(sid,x,y){
-  if(x==null||y==null)return '';
-  return `<span class="dim small num">${sid?`#${esc(sid)} `:''}${esc(x)},${esc(y)}</span>`;
-}
-function renderCombatCard(cb){
-  if(!cb)return '';
-  const atk=cb.attacker||{},dfd=cb.defender||{};
-  const sideBox=(label,side,isDef)=>`<div class="log-side"><div class="log-side-head"><span class="dim small">${esc(label)}</span> ${side.tag?`<span class="pill pill-xs">${esc('['+side.tag+']')}</span>`:''} ${logPlayerLink(side.name,side.tag)} ${logCoords(side.sid,side.x,side.y)}</div>
-  <div class="small muted num">${esc(t('logs_power'))}: ${n(side.power,true)} · ${esc(t('logs_troops'))}: ${n(side.troops,true)}</div>
-  <div class="small num">${esc(t('logs_own_lost'))}: ${n(side.lost)} (${n(side.dead)} dead)${isDef&&side.drill_dead?` · ${esc(t('logs_drill_dead'))}: ${n(side.drill_dead)}`:''}${isDef&&side.hospital_overflow_dead?` · ${esc(t('logs_hospital_full'))}: ${n(side.hospital_overflow_dead)}`:''}</div></div>`;
-  return `<details class="log-combat"><summary>${esc(t('logs_report'))} · ${cb.won?esc(t('logs_victory')):esc(t('logs_defeat'))}${cb.enemy_killed!=null?` · ${esc(t('logs_enemy_killed'))}: ${n(cb.enemy_killed,true)}`:''}</summary><div class="log-combat-grid">${sideBox(t('logs_attacker'),atk,false)}${sideBox(t('logs_defender'),dfd,true)}</div></details>`;
-}
-function formatOplogEvent(op,combatsById){
-  const rankLbl=r=>r>=101&&r<=105?`R${r-100}`:String(r??'—');
-  if(op.type==='member_attack'||op.type==='member_defend'){
-    const isAtk=op.type==='member_attack';
-    const rolePill=pill(t(isAtk?'logs_attack':'logs_defense'),isAtk?'pill-home':'pill-opp');
-    const resPill=pill(t(op.won?'logs_victory':'logs_defeat'),op.won?'pill-good':'pill-opp');
-    const enemyLbl=`${op.enemy_tag?`[${esc(op.enemy_tag)}] `:''}${esc(op.enemy||'—')}`;
-    const targetDesc=isAtk?`${logPlayerLink(op.member)} → ${enemyLbl}`:`${enemyLbl} → ${logPlayerLink(op.member)}`;
-    const cb=op.combat_id?combatsById.get(op.combat_id):null;
-    const coords=logCoords(op.def_sid,op.def_x,op.def_y);
-    const resTag=op.resource_name?` <span class="dim small">${esc(op.resource_name)}</span>`:'';
-    return `<div class="log-meta">${rolePill}${resPill}<span>${targetDesc}</span>${resTag}${coords}</div>${renderCombatCard(cb)}`;
-  }
-  const p=logPlayerLink(op.player),m=logPlayerLink(op.manager);
-  const sub=(key,vars)=>{let s=t(key,vars);return s};
-  let html='';
-  if(op.type==='join')html=esc(t('logs_ev_join',{player:op.player||'—'}));
-  else if(op.type==='quit')html=esc(t('logs_ev_quit',{player:op.player||'—'}));
-  else if(op.type==='kick')html=esc(t('logs_ev_kick',{manager:op.manager||'—',player:op.player||'—'}));
-  else if(op.type==='research_tech')html=esc(t('logs_ev_research',{player:op.player||'—',tech:op.tech_name||('#'+(op.tech_id??''))}));
-  else if(op.type==='recommend_tech')html=esc(t('logs_ev_recommend',{player:op.player||'—',tech:op.tech_name||('#'+(op.tech_id??''))}));
-  else if(op.type==='update_rank')html=esc(t('logs_ev_rank',{manager:op.manager||'—',player:op.player||'—',old_rank:rankLbl(op.old_rank),rank:rankLbl(op.rank)}));
-  else if(op.type==='update_position')html=esc(t('logs_ev_pos',{manager:op.manager||'—',player:op.player||'—',old_pos:String(op.old_pos??'—'),pos:String(op.pos??'—')}));
-  else if(op.type==='mech_city_first_occupy')html=esc(t('logs_ev_city_first',{building:op.building_name||('#'+(op.building_id??''))}));
-  else if(op.type==='mech_city_occupy')html=esc(t('logs_ev_city_occupy',{building:op.building_name||('#'+(op.building_id??''))}));
-  else if(op.type==='mech_city_abandon')html=esc(t('logs_ev_city_abandon',{player:op.player||'—',building:op.building_name||('#'+(op.building_id??''))}));
-  else if(op.type==='mech_city_seized')html=esc(t('logs_ev_city_seized',{union:op.union_name||'—',building:op.building_name||('#'+(op.building_id??''))}));
-  else if(op.type==='create_building')html=esc(t('logs_ev_bld_create',{player:op.player||'—',building:op.building_name||('#'+(op.building_id??''))}));
-  else if(op.type==='destroy_building')html=esc(t('logs_ev_bld_destroy',{player:op.player||'—',building:op.building_name||('#'+(op.building_id??''))}));
-  else if(op.type==='construction_complete')html=esc(t('logs_ev_bld_done',{building:op.building_name||('#'+(op.building_id??''))}));
-  else html=esc(op.type||'—');
-  return `<span>${html}</span>${logCoords(null,op.x,op.y)}`;
-}
-let activeLogsMonth=null;
-function filteredLogsRows(){
-  if(!activeLogsMonth)return {cat:state.logCat,rows:[]};
-  const q=state.query.trim().toLocaleLowerCase(),out=state.logOutcome;
-  if(state.logCat==='combats'){
-    const rows=(activeLogsMonth.combats||[]).filter(c=>{
-      if(state.logPvpOnly&&!c.is_pvp)return false;
-      if(out==='win'&&!c.won)return false;if(out==='loss'&&c.won)return false;
-      if(out==='attack'&&c.role!=='attack')return false;if(out==='defense'&&c.role!=='defense')return false;
-      if(!q)return true;
-      const hay=[c.reporter_name,c.attacker?.name,c.attacker?.tag,c.defender?.name,c.defender?.tag,c.fight_label].join(' ').toLocaleLowerCase();
-      return hay.includes(q);
-    });
-    return {cat:'combats',rows};
-  }
-  const rows=(activeLogsMonth.oplogs||[]).filter(o=>{
-    if(state.logCat!=='all'&&o.cat!==state.logCat)return false;
-    if(out==='win'&&o.won!==true)return false;if(out==='loss'&&o.won!==false)return false;
-    if(out==='attack'&&o.type!=='member_attack')return false;if(out==='defense'&&o.type!=='member_defend')return false;
-    if(!q)return true;
-    const hay=[o.member,o.enemy,o.enemy_tag,o.player,o.manager,o.tech_name,o.building_name,o.union_name,o.resource_name,o.type].join(' ').toLocaleLowerCase();
-    return hay.includes(q);
-  });
-  return {cat:state.logCat,rows};
-}
-function renderLogsTable(){
-  const {cat,rows}=filteredLogsRows();
-  if(cat==='combats'){
-    const body=rows.map(c=>{
-      const opp=c.role==='attack'?c.defender:c.attacker;
-      const vsLabel=`${opp?.tag?`[${esc(opp.tag)}] `:''}${esc(opp?.name||c.fight_label||'—')}`;
-      return `<tr><td class="num small dim">${esc(fmtLogTime(c.ts))}</td><td>${pill(t(c.role==='attack'?'logs_attack':'logs_defense'),c.role==='attack'?'pill-home':'pill-opp')} ${pill(t(c.is_pvp?'logs_pvp':'logs_pve'),'pill-xs')}</td><td>${pill(t(c.won?'logs_victory':'logs_defeat'),c.won?'pill-good':'pill-opp')}</td><td>${logPlayerLink(c.reporter_name)} → ${vsLabel}${renderCombatCard(c)}</td><td class="r num">${n(c.enemy_killed)}</td><td class="r num">${n(c.own_lost)}</td></tr>`;
-    }).join('');
-    return `<p class="count" style="margin:0 0 8px">${n(rows.length)} / ${n((activeLogsMonth?.combats||[]).length)}</p>${wrapTable([t('logs_time'),t('logs_category'),t('logs_outcome'),t('logs_event'),{html:esc(t('logs_enemy_killed')),cls:'r'},{html:esc(t('logs_own_lost')),cls:'r'}].map(h=>typeof h==='string'?esc(h):h),body,{label:t('logs_combats'),style:'max-height:75vh'})}`;
-  }
-  const combatsById=new Map((activeLogsMonth?.combats||[]).map(c=>[c.id,c]));
-  const catLabel=c=>t(c==='war'?'logs_war':c==='members'?'logs_members':c==='tech'?'logs_tech':c==='job'?'logs_job':c==='city'?'logs_city':c==='building'?'logs_building':'logs');
-  const body=rows.map(op=>`<tr><td class="num small dim">${esc(fmtLogTime(op.ts))}</td><td>${pill(catLabel(op.cat),'pill-xs')}</td><td>${formatOplogEvent(op,combatsById)}</td></tr>`).join('');
-  return `<p class="count" style="margin:0 0 8px">${n(rows.length)} / ${n((activeLogsMonth?.oplogs||[]).length)}</p>${wrapTable([esc(t('logs_time')),esc(t('logs_category')),esc(t('logs_event'))],body,{label:t('logs'),style:'max-height:75vh'})}`;
-}
-function logsUpdate(){if($('#logsTable'))$('#logsTable').innerHTML=renderLogsTable()}
-async function logsView(token){
-  try{
-    const idx=await loadLogsIndex();
-    if(token!==renderToken)return;
-    const months=idx?.months||[];
-    if(!months.length){
-      activeLogsMonth=null;
-      $('#view').innerHTML=`<div class="stack"><div class="tiles">${tile(t('logs_war_battles'),n(0))}${tile(t('logs_roster_events'),n(0))}${tile(t('logs_logged_combats'),n(0))}${tile(t('logs_synced'),'—')}</div><div class="card empty">${esc(t('logs_empty'))}</div></div>`;
-      return;
-    }
-    if(!months.some(m=>m.month===state.logMonth))state.logMonth=months[0].month;
-    const entry=months.find(m=>m.month===state.logMonth)||months[0];
-    const mdata=await loadLogsMonth(entry.month,entry.data_version);
-    if(token!==renderToken)return;
-    activeLogsMonth=mdata;sync();
-    const ops=mdata.oplogs||[],cbs=mdata.combats||[],warOps=ops.filter(o=>o.cat==='war'),warWins=warOps.filter(o=>o.won).length;
-    const rosterEv=ops.filter(o=>o.cat==='members').length,totalKilled=sum(cbs.map(c=>c.enemy_killed||0));
-    const cats=['all','war','combats','members','tech','job','city','building'];
-    const catLbl=c=>t(c==='all'?'logs_all':c==='war'?'logs_war':c==='combats'?'logs_combats':c==='members'?'logs_members':c==='tech'?'logs_tech':c==='job'?'logs_job':c==='city'?'logs_city':'logs_building');
-    $('#view').innerHTML=`<div class="stack"><div class="tiles">${tile(t('logs_war_battles'),n(warOps.length),warOps.length?`${n(warWins)} ${t('logs_victory')} · ${pct(100*warWins/warOps.length)}`:'')}${tile(t('logs_roster_events'),n(rosterEv))}${tile(t('logs_logged_combats'),n(cbs.length),totalKilled?`${esc(t('logs_enemy_killed'))}: ${n(totalKilled,true)}`:'')}${tile(t('logs_synced'),esc(snapshotHour(mdata.updated_at_utc)||'—'),mdata.updated_at_utc?esc(capture(mdata.updated_at_utc)):'')}</div>
-    <section class="card"><div class="segmented" role="tablist" aria-label="${esc(t('logs'))}" style="margin-bottom:12px">${cats.map(c=>`<button type="button" data-log-cat="${c}" aria-pressed="${state.logCat===c}">${esc(catLbl(c))}</button>`).join('')}</div>
-    <div class="toolbar"><select id="logMonthSelect" class="select" aria-label="${esc(t('logs_month'))}">${months.map(m=>`<option value="${esc(m.month)}" ${m.month===entry.month?'selected':''}>${esc(m.month)} (${n(m.oplogs+m.combats)})</option>`).join('')}</select>
-    <input id="logsSearch" class="input" type="search" value="${esc(state.query)}" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}">
-    <select id="logOutcomeFilter" class="select" aria-label="${esc(t('logs_outcome'))}"><option value="all">${esc(t('logs_all_battles'))}</option><option value="win" ${state.logOutcome==='win'?'selected':''}>${esc(t('logs_victory'))}</option><option value="loss" ${state.logOutcome==='loss'?'selected':''}>${esc(t('logs_defeat'))}</option><option value="attack" ${state.logOutcome==='attack'?'selected':''}>${esc(t('logs_attack'))}</option><option value="defense" ${state.logOutcome==='defense'?'selected':''}>${esc(t('logs_defense'))}</option></select>
-    ${state.logCat==='combats'?`<label class="check"><input id="logPvpFilter" type="checkbox" ${state.logPvpOnly?'checked':''}>${esc(t('logs_pvp_only'))}</label>`:''}
-    <button class="btn" data-download="logs" data-format="csv">${esc(t('logs_download_csv'))}</button><button class="btn" data-download="logs" data-format="json">${esc(t('logs_download_json'))}</button></div>
-    <div id="logsTable">${renderLogsTable()}</div></section></div>`;
-  }catch(e){if(token===renderToken){$('#view').innerHTML=errorBox();console.error(e)}}
-}
-
 function errorBox(){return `<div class="card empty">${esc(t('error'))}<p></p><button id="retry" class="btn">${esc(t('retry'))}</button></div>`}
 
 // ---------- render ----------
@@ -964,15 +838,20 @@ async function render(){const token=++renderToken;chrome();sync();$('#view').set
     if(['overview','members','opponent'].includes(state.view))await loadRecent(state.week);if(token!==renderToken)return;
     eventBar();
     $('#view').innerHTML=state.view==='overview'?overview():state.view==='members'?members():state.view==='opponent'?members(true):state.view==='leaderboards'?leaderboards():state.view==='stages'?stages():state.view==='data'?dataView():`<p class="empty">${esc(t('loading'))}</p>`;
-    if(state.view==='trends')await trends(token);if(state.view==='record')await record(token);if(state.view==='logs')await logsView(token);if(state.player)await openProfile(state.player,false)}
+    if(state.view==='trends')await trends(token);if(state.view==='record')await record(token);if(state.player)await openProfile(state.player,false)}
   catch(e){if(token===renderToken){$('#view').innerHTML=errorBox();console.error(e)}}finally{if(token===renderToken)$('#view').setAttribute('aria-busy','false')}}
 function rosterUpdate(){if($('#rosterTable'))$('#rosterTable').innerHTML=rosterTable(state.view==='opponent');if($('#boardTable'))$('#boardTable').innerHTML=boardTable();if($('#recordTable')&&recordLedger)$('#recordTable').innerHTML=recordTable(recordLedger)}
 
 // ---------- player profile ----------
 function playerInsights(p,w,prev,rec){const out=[],s=w.summary,live=isLive(w),started=startedDays(w),home=p.tag===s.home.tag;if(leftPlayer(p))return [{cls:'info',icon:'↗',text:esc(t('check_left'))}];
+  const prior=home?priorFor(p):null;
   if(home){if(p.quota_met)out.push({cls:'good',icon:'✓',text:esc(t('pi_met',{surplus:n(p.weekly_points-s.quota,true),quota:n(s.quota,true)}))});
     else if(newMember(p,w))out.push({cls:'info',icon:'🌱',text:esc(newTag(p))});
     else out.push({cls:p.tier==='near_quota'?'warn':'bad',icon:'!',text:esc(t(live?'pi_needs':'pi_short',{deficit:n(p.deficit,true),quota:n(s.quota,true)}))})}
+  if(prior){const pw=Object.values(prior.weeks||{}),pMet=pw.filter(x=>x.quota_met).length,pAvg=pw.length?sum(pw.map(x=>x.weekly_points||0))/pw.length:0;
+    if(pw.length)out.push({cls:pMet===pw.length?'good':'info',icon:'⇄',text:esc(t('pi_prior_record',{tag:prior.prior_tag,met:n(pMet),weeks:n(pw.length),avg:n(pAvg,true)}))});
+    const sameWk=prior.weeks?.[w.summary.id];
+    if(sameWk)out.push({cls:'info',icon:'↺',text:esc(t('pi_prior_same_week',{pts:n(sameWk.weekly_points,true),tag:prior.prior_tag,date:dateShort(w.summary.id),home:w.summary.home.tag}))})}
   const missed=started.filter(d=>!p.days?.[d]?.points);
   if(missed.length&&missed.length<started.length)out.push({cls:'warn',icon:'◔',text:esc(t('pi_missed',{days:missed.map(day).join(', '),n:n(missed.length)}))});
   const med=dayMedians(w,home?'members':'opponents'),ratios=started.filter(d=>p.days?.[d]?.points&&med[d]).map(d=>({d,r:p.days[d].points/med[d],st:stageOf(w,d)}));
@@ -990,10 +869,10 @@ async function openProfile(k,setLink=true){const token=++profileToken,selectedWe
   if(!p){const r=BOARDS.flatMap(d=>(data.boards[d]||[]).map(r=>({...r,board:d}))).find(r=>boardKey(r,r.board)===k);if(r)p={key:k,player:r.player,tag:r.alliance_tag,weekly_points:null,days:{}}}
   if(!p){state.player='';sync();return}if(token!==profileToken)return;state.player=k;sync();
   const dialog=$('#profile');if(!dialog.open){lastProfileFocus=document.activeElement?.closest?.('#searchResults')?$('#globalSearch'):document.activeElement;dialog.showModal()}
-  const home=p.tag===src.summary.home.tag,prev=prevWeek(src),o=prev&&findIn(home?prev.members:prev.opponents,p.key),st=home&&p.weekly_points!=null?weekStatus(p):null,med=src.summary?dayMedians(src,home?'members':'opponents'):{};
+  const home=p.tag===src.summary.home.tag,prior=home?priorFor(p):null,prev=prevWeek(src),o=prev&&findIn(home?prev.members:prev.opponents,p.key),st=home&&p.weekly_points!=null?weekStatus(p):null,med=src.summary?dayMedians(src,home?'members':'opponents'):{};
   const rankDelta=o&&!leftPlayer(o)&&weeklyRank(p)?o.alliance_rank-p.alliance_rank:null,ptsDelta=o&&!leftPlayer(o)&&p.weekly_points!=null?deltaPct(p.weekly_points,o.weekly_points):null;
   const profAvSrc=resolveAvatarUrl(p),profSub=`[${p.tag}] · ${date(profileWeek)}`;
-  $('#profileBody').innerHTML=`<div class="dlg-head"><div class="dlg-head-main"><button type="button" class="vs-av-btn" id="profileAvatarBtn" data-lb-src="${esc(profAvSrc)}" data-lb-name="${esc(p.player)}" data-lb-sub="${esc(profSub)}" ${profAvSrc?'':'disabled'} aria-label="${esc(p.player)}" title="${esc(p.player)}">${avatarHtml(p,96,'lg')}</button><div style="min-width:0;flex:1 1 auto"><div class="eyebrow vs-ally-lbl">${bannerHtml(p.tag,home?src.summary.home.server:(p.tag===src.summary.opponent.tag?src.summary.opponent.server:''),16)}<span>[${esc(p.tag)}] · ${esc(date(profileWeek))}</span></div><h2 id="profileTitle">${esc(p.player)}</h2><div class="pills">${st?statusBadge(st):''}${p.tier?pill(t(p.tier),'pill-xs'):''}${home&&!leftPlayer(p)&&newMember(p,src)?pill(newTag(p),'pill-xs'):''}<span id="profileStreak"></span></div></div></div><button id="closeProfile" class="icon-btn" aria-label="${esc(t('close'))}">✕</button></div>
+  $('#profileBody').innerHTML=`<div class="dlg-head"><div class="dlg-head-main"><button type="button" class="vs-av-btn" id="profileAvatarBtn" data-lb-src="${esc(profAvSrc)}" data-lb-name="${esc(p.player)}" data-lb-sub="${esc(profSub)}" ${profAvSrc?'':'disabled'} aria-label="${esc(p.player)}" title="${esc(p.player)}">${avatarHtml(p,96,'lg')}</button><div style="min-width:0;flex:1 1 auto"><div class="eyebrow vs-ally-lbl">${bannerHtml(p.tag,home?src.summary.home.server:(p.tag===src.summary.opponent.tag?src.summary.opponent.server:''),16)}<span>[${esc(p.tag)}] · ${esc(date(profileWeek))}</span></div><h2 id="profileTitle">${esc(p.player)}</h2><div class="pills">${st?statusBadge(st):''}${p.tier?pill(t(p.tier),'pill-xs'):''}${home&&!leftPlayer(p)&&newMember(p,src)?pill(newTag(p),'pill-xs'):''}${prior?pill(t('prior_from',{tag:prior.prior_tag}),'pill-xs pill-prior'):''}<span id="profileStreak"></span></div></div></div><button id="closeProfile" class="icon-btn" aria-label="${esc(t('close'))}">✕</button></div>
   <div class="dlg-body stack">${profileWeek!==selectedWeek?`<p class="note">${esc(t('profile_absent',{date:date(profileWeek)}))}</p>`:''}
   <div class="tiles">${tile(t('weekly_points'),n(p.weekly_points,true),ptsDelta!=null?`${delta(ptsDelta,pctAbs(ptsDelta))} ${esc(t('vs_date',{date:dateShort(prev.summary.id)}))}`:'')}${tile(t('alliance_rank'),weeklyRank(p)?'#'+n(weeklyRank(p)):'—',rankDelta!=null?`${delta(rankDelta,n(Math.abs(rankDelta)))} ${esc(t('vs_date',{date:dateShort(prev.summary.id)}))}`:'')}${tile(t('active_days'),`${n(p.active_days)}<small> / ${n(startedDays(src).length)}</small>`,`<span class="dots">${DAYS.map(d=>`<i class="${p.days?.[d]?.points?'on':''}"></i>`).join('')}</span>`)}${tile(t('share'),pct(p.share),`${esc(t('balance'))}: ${esc(balanceLabel(p.weekly_points!=null?balance(p,src):null))}`)}</div>
   <section class="card"><div class="card-h"><h2>${esc(t('insights'))}</h2></div><div id="profileInsights">${insightList(p.weekly_points!=null?playerInsights(p,src,prev,null):[])}</div></section>
@@ -1003,12 +882,30 @@ async function openProfile(k,setLink=true){const token=++profileToken,selectedWe
   <section class="card" id="profileHistory"><div class="card-h"><h2>${esc(t('history'))}</h2></div><p class="muted">${esc(t('loading'))}</p></section></div>`;
   $('#closeProfile').focus();
   try{const weeks=historyCache||await allWeeks();historyCache=weeks;if(token!==profileToken||!dialog.open)return;
-    const led=ledger(weeks),row=led.rows.find(r=>Object.values(r.cells).some(c=>c===p))||led.rows.find(r=>r.id===fold(k)),hist=weeks.map(w=>({id:w.summary.id,w,p:findIn(home?w.members:w.opponents,k)})).filter(x=>x.p&&!leftPlayer(x.p));
+    const led=ledger(weeks,{includePrior:true}),row=led.rows.find(r=>Object.values(r.cells).some(c=>c===p))||led.rows.find(r=>r.id===fold(k));
+    const hist=weeks.map(w=>({id:w.summary.id,prior:false,tag:w.summary.home.tag,oppTag:w.summary.opponent?.tag||'',oppName:w.summary.opponent?.name||'',w,p:findIn(home?w.members:w.opponents,k)})).filter(x=>x.p&&!leftPlayer(x.p));
+    const priorHist=prior?Object.entries(prior.weeks||{}).sort((a,b)=>a[0].localeCompare(b[0])).map(([id,x])=>({id,prior:true,tag:x.tag||prior.prior_tag,oppTag:x.opponent_tag||'',oppName:x.opponent_name||'',w:{summary:{id,home:{tag:x.tag||prior.prior_tag},opponent:{tag:x.opponent_tag||'',name:x.opponent_name||''},quota:x.quota||src.summary.quota}},p:x})):[];
+    const allHist=[...priorHist,...hist];
     if(home){await loadRecent(src.summary.id);if(token!==profileToken||!dialog.open)return;$('#profileBadges').innerHTML=profileAchievements(p,src)}
     if(home&&row){if(row.streak>=2)$('#profileStreak').innerHTML=`<span class="pill pill-xs pill-good">✓ ${esc(t('streak_weeks',{n:n(row.streak)}))}</span>`;if(p.weekly_points!=null)$('#profileInsights').innerHTML=insightList(playerInsights(p,src,prev,row))}
-    const quota=src.summary.quota;
-    $('#profileHistory').innerHTML=`<div class="card-h"><h2>${esc(t('history'))}</h2></div>${hist.length>1?barChart({title:t('history'),height:200,span:'dialog',series:[{key:'p',label:p.player,color:home?'var(--home)':'var(--opp)'}],threshold:home?{value:quota,label:t('quota')+' '+n(quota,true)}:null,groups:hist.map(x=>({label:dateShort(x.id),values:{p:x.p.weekly_points},tip:`${date(x.id)} · vs ${team(x.w.summary.opponent)}\n${t('weekly_points')}: ${n(x.p.weekly_points)}\n${t('alliance_rank')}: #${n(x.p.alliance_rank)}`}))}):''}
-    ${wrapTable([t('week'),t('opponent'),{html:esc(t('weekly_points')),cls:'r'},t('rank'),...(home?[t('quota')]:[]),t('active_days')].map(h=>typeof h==='string'?esc(h):h),hist.map(x=>`<tr><td>${esc(date(x.id))}</td><td class="dim">[${esc(x.w.summary.opponent.tag)}]</td><td class="r num">${n(x.p.weekly_points)}</td><td>#${n(x.p.alliance_rank)}</td>${home?`<td>${statusBadge(weekStatus(x.p))}</td>`:''}<td>${n(x.p.active_days)}</td></tr>`).join(''),{label:t('history')})}`}
+    const quota=src.summary.quota,dateIds=[...new Set(allHist.map(x=>x.id))].sort();
+    const chartLegend=priorHist.length?`<div class="legend">${key('var(--rare)','['+prior.prior_tag+']')}${key('var(--home)','['+src.summary.home.tag+']')}</div>`:'';
+    const chartSeries=priorHist.length?[{key:'prior',label:'['+prior.prior_tag+']',color:'var(--rare)'},{key:'bigg',label:'['+src.summary.home.tag+']',color:'var(--home)'}]:[{key:'p',label:p.player,color:home?'var(--home)':'var(--opp)'}];
+    const chartGroups=dateIds.map(id=>{
+      if(priorHist.length){
+        const pr=priorHist.find(x=>x.id===id),bg=hist.find(x=>x.id===id);
+        const lines=[date(id)];
+        if(pr)lines.push(`[${pr.tag}] · vs [${pr.oppTag}] ${pr.oppName}: ${n(pr.p.weekly_points)} (#${n(pr.p.alliance_rank)})`);
+        if(bg)lines.push(`[${bg.tag}] · vs [${bg.oppTag}] ${bg.oppName}: ${n(bg.p.weekly_points)} (#${n(bg.p.alliance_rank)})`);
+        return {label:dateShort(id),values:{prior:pr?.p.weekly_points||0,bigg:bg?.p.weekly_points||0},tip:lines.join('\n')};
+      }
+      const x=hist.find(y=>y.id===id);
+      return {label:dateShort(id),values:{p:x?.p.weekly_points||0},tip:`${date(id)} · vs ${team(x.w.summary.opponent)}\n${t('weekly_points')}: ${n(x.p.weekly_points)}\n${t('alliance_rank')}: #${n(x.p.alliance_rank)}`};
+    });
+    const histHeads=[t('week'),...(priorHist.length?[t('alliance_col')]:[]),t('opponent'),{html:esc(t('weekly_points')),cls:'r'},t('rank'),...(home?[t('quota')]:[]),t('active_days')].map(h=>typeof h==='string'?esc(h):h);
+    const histRows=allHist.map(x=>`<tr><td>${esc(date(x.id))}</td>${priorHist.length?`<td><span class="pill pill-xs ${x.prior?'pill-prior':'pill-home'}">[${esc(x.tag)}]</span></td>`:''}<td class="dim">[${esc(x.oppTag)}]</td><td class="r num">${n(x.p.weekly_points)}</td><td>${x.p.alliance_rank?'#'+n(x.p.alliance_rank):'—'}</td>${home?`<td>${statusBadge(weekStatus(x.p))}</td>`:''}<td>${n(x.p.active_days)}</td></tr>`).join('');
+    $('#profileHistory').innerHTML=`<div class="card-h"><h2>${esc(t('history'))}</h2>${priorHist.length?`<span class="small dim">${esc(t('prior_from',{tag:prior.prior_tag}))}</span>`:''}</div>${chartLegend}${allHist.length>1?barChart({title:t('history'),height:200,span:'dialog',series:chartSeries,threshold:home?{value:quota,label:t('quota')+' '+n(quota,true)}:null,groups:chartGroups}):''}
+    ${wrapTable(histHeads,histRows,{label:t('history')})}`}
   catch(e){if(token===profileToken)$('#profileHistory').innerHTML=`<p>${esc(t('error'))}</p>`}}
 function openAvatarLightbox(src,name,sub){const lb=$('#avatarLightbox');if(!lb||!src)return;$('#avatarLightboxImg').src=src;$('#avatarLightboxName').textContent=name||'';$('#avatarLightboxSub').textContent=sub||'';if(!lb.open)lb.showModal();$('#closeAvatarLightbox')?.focus?.()}
 function closeAvatarLightbox(){const lb=$('#avatarLightbox');if(!lb||!lb.open)return;lb.close();$('#profileAvatarBtn')?.focus?.()}
@@ -1022,7 +919,7 @@ function tipAt(el){const r=el.getBoundingClientRect?.();if(r)showTip(el,r.left+r
 
 // ---------- downloads, toast, search ----------
 function csv(rows){if(!rows.length)return '';const keys=[...new Set(rows.flatMap(Object.keys))],cell=v=>'"'+String(typeof v==='object'&&v!==null?JSON.stringify(v):typeof v==='string'&&/^[=+\-@\t\r]/.test(v)?"'"+v:v??'').replace(/"/g,'""')+'"';return '\uFEFF'+[keys.map(cell).join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\r\n')}
-function download(which,format){const rows=which==='logs'?filteredLogsRows().rows:which==='visible'?visibleBoard():which==='members'?data.members:data.boards[which];const blob=new Blob([format==='json'?JSON.stringify(rows,null,2):csv(rows)],{type:format==='json'?'application/json;charset=utf-8':'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=which==='logs'?`VS-logs-${state.logMonth||'all'}-${state.logCat}.${format}`:`VS-${state.week}-${which==='visible'?state.tab:which}.${format}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function download(which,format){const rows=which==='visible'?visibleBoard():which==='members'?data.members:data.boards[which];const blob=new Blob([format==='json'?JSON.stringify(rows,null,2):csv(rows)],{type:format==='json'?'application/json;charset=utf-8':'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`VS-${state.week}-${which==='visible'?state.tab:which}.${format}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function toast(text){$('#toast').textContent=text;$('#toast').hidden=false;setTimeout(()=>$('#toast').hidden=true,2200)}
 function search(){const q=$('#globalSearch').value.trim().toLocaleLowerCase(),box=$('#searchResults');const matches=q&&data?everyone(data).filter(p=>p.player.toLocaleLowerCase().includes(q)).slice(0,12):[];box.hidden=!q;$('#globalSearch').setAttribute('aria-expanded',String(!!q));box.innerHTML=matches.length?matches.map(p=>`<button data-player="${esc(p.key)}">${avatarHtml(p,22)}<span>${esc(p.player)}</span><span class="kind">[${esc(p.tag)}]${p.tag===data.summary.home.tag&&!leftPlayer(p)?' · '+esc(t('q_'+quotaStatus(p))):''}</span></button>`).join(''):`<p class="small muted" style="padding:8px 10px;margin:0">${esc(t('no_results'))}</p>`}
 
@@ -1048,7 +945,6 @@ document.addEventListener('click',e=>{if(!e.target.closest('.search')){$('#searc
   else if(b.dataset.player){$('#searchResults').hidden=true;$('#globalSearch').setAttribute('aria-expanded','false');openProfile(b.dataset.player)}
   else if(b.dataset.sort){state.direction=state.sort===b.dataset.sort?-state.direction:(['player','alliance_rank','balance'].includes(b.dataset.sort)?1:-1);state.sort=b.dataset.sort;rosterUpdate();document.querySelector('[data-sort="'+state.sort+'"]')?.focus()}
   else if(b.dataset.recFilter){state.recFilter=b.dataset.recFilter;document.querySelectorAll('[data-rec-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rosterUpdate()}
-  else if(b.dataset.logCat){state.logCat=b.dataset.logCat;render()}
   else if(b.id==='profileAvatarBtn'&&b.dataset.lbSrc)openAvatarLightbox(b.dataset.lbSrc,b.dataset.lbName,b.dataset.lbSub);else if(b.dataset.download)download(b.dataset.download,b.dataset.format);else if(b.id==='closeProfile')closeProfile();else if(b.id==='retry')render()});
 function closeProfileIfOpen(){if($('#profile').open)closeProfile()}
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest?.('button')?null:e.target.closest?.('[data-tip]');if(el)showTip(el,e.clientX,e.clientY);else if(tipFor)hideTip()});
@@ -1057,8 +953,8 @@ document.addEventListener('focusin',e=>{const el=e.target.matches?.('[data-tip]:
 window.addEventListener('scroll',()=>{if(tipFor)hideTip()},{passive:true,capture:true});
 window.addEventListener('resize',measureHeader);
 if(window.ResizeObserver){const sizes=new ResizeObserver(measureHeader);sizes.observe($('#siteHeader'));sizes.observe($('.tabs-bar'))}
-document.addEventListener('input',e=>{if(['rosterSearch','boardSearch','recordSearch'].includes(e.target.id)){state.query=e.target.value;rosterUpdate()}else if(e.target.id==='logsSearch'){state.query=e.target.value;logsUpdate()}});
-document.addEventListener('change',e=>{const id=e.target.id;if(id==='tierFilter')state.tier=e.target.value;else if(id==='quotaFilter')state.quota=e.target.value;else if(id==='activeFilter')state.active=e.target.checked;else if(id==='includeLeftFilter')state.includeLeft=e.target.checked;else if(id==='sideFilter')state.side=e.target.value;else if(id==='recordSort')state.recSort=e.target.value;else if(id==='formerToggle')state.former=e.target.checked;else if(id==='logMonthSelect'){state.logMonth=e.target.value;render();return}else if(id==='logOutcomeFilter'){state.logOutcome=e.target.value;logsUpdate();return}else if(id==='logPvpFilter'){state.logPvpOnly=e.target.checked;logsUpdate();return}else return;rosterUpdate()});
+document.addEventListener('input',e=>{if(['rosterSearch','boardSearch','recordSearch'].includes(e.target.id)){state.query=e.target.value;rosterUpdate()}});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='tierFilter')state.tier=e.target.value;else if(id==='quotaFilter')state.quota=e.target.value;else if(id==='activeFilter')state.active=e.target.checked;else if(id==='includeLeftFilter')state.includeLeft=e.target.checked;else if(id==='sideFilter')state.side=e.target.value;else if(id==='recordSort')state.recSort=e.target.value;else if(id==='formerToggle')state.former=e.target.checked;else if(id==='priorHistoryToggle'){state.includePrior=e.target.checked;record(renderToken);return}else return;rosterUpdate()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideTip();if($('#avatarLightbox')?.open){e.preventDefault();closeAvatarLightbox();return}}const b=e.target.closest('[role=tab]');if(!b)return;const tabs=[...b.parentElement.querySelectorAll('[role=tab]')],i=tabs.indexOf(b);let j;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();tabs[j].click();tabs[j].focus()});
 window.addEventListener('popstate',()=>{const p=new URLSearchParams(location.search);if(manifest.some(w=>w.id===p.get('week')))state.week=p.get('week');if(VIEWS.includes(p.get('view')))state.view=p.get('view');if(BOARDS.includes(p.get('tab')))state.tab=p.get('tab');if(window.I18N[p.get('lang')])lang=p.get('lang');if(['light','dark'].includes(p.get('theme')))document.documentElement.dataset.theme=p.get('theme');closeProfile();state.player=p.get('player')||'';render()});
 loadAvatars();

@@ -59,6 +59,36 @@ for (const asset of ['data/i18n.js', 'data/manifest.js', 'data/stages.js']) {
   assert.ok(urls.length > 0, `index.html must load ${asset}`);
   for (const [, , url] of urls) assert.equal(new URL(url, 'https://offline.invalid/').searchParams.get('v'), hash(asset), `Stale cache version for ${asset}; run pipeline/stamp_assets.py`);
 }
+if (existsSync(path.join(root, 'data/prior_history.js'))) {
+  run('data/prior_history.js');
+  assert.ok(context.window.VS_PRIOR_HISTORY?.players, 'data/prior_history.js must register window.VS_PRIOR_HISTORY');
+  const escaped = 'data/prior_history.js'.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const urls = [...html.matchAll(new RegExp(`(["'])(${escaped}(?:\\?[^"'#]*)?(?:#[^"']*)?)\\1`, 'g'))];
+  assert.ok(urls.length > 0, 'index.html must load data/prior_history.js when present');
+  for (const [, , url] of urls) assert.equal(new URL(url, 'https://offline.invalid/').searchParams.get('v'), hash('data/prior_history.js'), 'Stale cache version for data/prior_history.js; run pipeline/stamp_assets.py');
+}
+if (existsSync(path.join(root, 'logs/index.html'))) {
+  const logsHtml = read('logs/index.html');
+  for (const match of logsHtml.matchAll(/\bdata-i18n(?:-ph|-aria)?\s*=\s*(["'])(.*?)\1/g)) {
+    const key = match[2];
+    if (key.includes('${')) continue;
+    assert.ok(Object.hasOwn(I18N.en, key), `Unknown logs markup translation key: ${key}`);
+  }
+  let logsInline = 0;
+  for (const match of logsHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+    const attrs = match[1];
+    if (/\bsrc\s*=/i.test(attrs)) continue;
+    new vm.Script(match[2], { filename: `logs/index.html inline script ${++logsInline}` });
+  }
+  assert.ok(logsInline > 0, 'logs/index.html must have inline application scripts');
+  for (const asset of ['data/site.js', 'data/i18n.js']) {
+    const ref = '../' + asset;
+    const escaped = ref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const urls = [...logsHtml.matchAll(new RegExp(`(["'])(${escaped}(?:\\?[^"'#]*)?(?:#[^"']*)?)\\1`, 'g'))];
+    assert.ok(urls.length > 0, `logs/index.html must load ${ref}`);
+    for (const [, , url] of urls) assert.equal(new URL(url, 'https://offline.invalid/').searchParams.get('v'), hash(asset), `Stale cache version in logs/index.html for ${ref}; run pipeline/stamp_assets.py`);
+  }
+}
 
 assert.ok(Array.isArray(VS_MANIFEST) && VS_MANIFEST.length > 0, 'Manifest must contain at least one week');
 const ids = VS_MANIFEST.map(entry => entry.id);

@@ -4,7 +4,7 @@
  * Synthetic weeks exist only in memory, never under generated data/weeks/.
  */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -23,7 +23,7 @@ const exportCode = `window.TEST = {state, overview, members, leaderboards, stage
 assert.match(scripts[1], /\nrender\(\);\n/, 'App startup instrumentation anchor changed');
 const app = scripts[1].replace(/\nrender\(\);\n/, '\n' + exportCode + '\n');
 
-function harness({ query = '', storage = {}, twoWeeks = true, preloadOriginal = true, preloadLogs = true } = {}) {
+function harness({ query = '', storage = {}, twoWeeks = true, preloadOriginal = true, preloadPrior = true } = {}) {
   const nodes = new Map(), errors = [], events = new Map(), requestedScripts = [];
   const location = { search: query, href: 'file://' + root + '/index.html' + query };
   const store = new Map(Object.entries(storage));
@@ -63,6 +63,7 @@ function harness({ query = '', storage = {}, twoWeeks = true, preloadOriginal = 
   });
   const run = (code, filename) => new vm.Script(code, { filename }).runInContext(context);
   for (const file of ['data/i18n.js', 'data/manifest.js', 'data/stages.js']) run(read(file), file);
+  if (preloadPrior && existsSync(path.join(root, 'data/prior_history.js'))) run(read('data/prior_history.js'), 'data/prior_history.js');
   const manifest = context.window.VS_MANIFEST;
   assert.ok(manifest.length, 'Need at least one generated week');
   const first = manifest[0];
@@ -99,10 +100,6 @@ function harness({ query = '', storage = {}, twoWeeks = true, preloadOriginal = 
     context.window.VS_WEEKS[synthetic.summary.id] = synthetic;
   }
   if (!preloadOriginal) delete context.window.VS_WEEKS[first.id];
-  if (preloadLogs) {
-    context.window.VS_LOGS_INDEX = { schema_version: 1, server_id: '117', alliance_id: '31658', alliance_tag: first.home?.tag || 'P1MP', updated_at_utc: null, months: [] };
-    context.window.VS_LOGS_MONTHS = {};
-  }
   run(scripts[0], 'theme prepaint'); run(app, 'dashboard instrumented');
   function completeRealWeek(script) {
     const url = new URL(script.src, location.href);
@@ -119,7 +116,7 @@ const h = harness(), { T, original, synthetic, node } = h;
 let combinations = 0;
 for (const lang of Object.keys(h.context.window.I18N)) {
   T.setLang(lang);
-  for (const view of ['overview', 'record', 'members', 'leaderboards', 'opponent', 'trends', 'logs', 'stages', 'data']) {
+  for (const view of ['overview', 'record', 'members', 'leaderboards', 'opponent', 'trends', 'stages', 'data']) {
     T.state.view = view; T.state.player = ''; T.state.week = original.summary.id;
     await T.render();
     assert.ok(node('#view').innerHTML.length > 100, `${lang}.${view} did not render`);
@@ -142,7 +139,9 @@ for (const [board, rows] of Object.entries(original.boards)) for (const row of r
   assert.equal(T.boardKey(row, board), player.key, `${board} #${row.rank} canonical key`);
   if (row.player !== player.player) variants++;
 }
-assert.ok(variants > 0, 'Real data fixture must cover an OCR spelling variant');
+if (original.summary.snapshots?.week?.source === 'screenshots') {
+  assert.ok(variants > 0, 'Real data fixture must cover an OCR spelling variant');
+}
 Object.assign(T.state, { query: '', tier: 'all', quota: 'all', active: false, sort: 'weekly_points', direction: -1 });
 let rows = T.rosterRows(false);
 assert.ok(rows.every((row, index) => !index || rows[index - 1].weekly_points >= row.weekly_points));
@@ -298,28 +297,111 @@ assert.equal(retry.requestedScripts.length, 2, 'Retry must create a fresh script
 retry.completeRealWeek(retry.requestedScripts[1]);
 assert.equal((await retried).summary.id, retry.first.id);
 
-const logsH = harness({ preloadLogs: false });
-logsH.T.state.view = 'logs';
+// BIGG newcomers collapse, unaltered 2026-12-05 totals, and carried-forward P2MP records.
+T.setLang('en'); T.setData(original); T.state.week = original.summary.id; T.state.view = 'overview';
+assert.equal(original.summary.score.home, 13);
+assert.equal(original.summary.score.opp, 0);
+assert.equal(original.summary.weekly_points.home, 2630001227);
+const biggOverview = T.overview();
+assert.match(biggOverview, /<details class="newcomers-fold">/, 'Many newcomers must collapse by default');
+assert.doesNotMatch(biggOverview, /<details class="newcomers-fold" open>/, 'Collapsed newcomers must not have open attribute');
+
+// Record view with carried-forward P2MP columns ON vs OFF.
+const recH = harness({ twoWeeks: false });
+recH.T.state.view = 'record';
+await recH.T.render();
+const recHtml = recH.node('#view').innerHTML;
+assert.ok(recHtml.includes('prior-col') && recHtml.includes('[P2MP]'), 'Record view must include prior P2MP columns by default');
+assert.ok(recHtml.includes('+7 prior [P2MP] weeks'), 'Weeks tracked subtext must report carried-forward P2MP weeks');
+assert.match(recHtml, /<strong>1<\/strong>/, 'Weeks tracked KPI must keep Bigg actual week count');
+recH.T.state.includePrior = false;
+await recH.T.render();
+assert.doesNotMatch(recH.node('#view').innerHTML, /class="prior-col"/, 'Turning off prior history must hide P2MP columns');
+
+// Merged player profiles (JSP, LlNK, JoboL) preserve Bigg Dec 5 values and surface P2MP history.
+await recH.T.openProfile('jsp');
+assert.equal(recH.node('#profile').open, true);
+assert.ok(recH.node('#profileBody').innerHTML.includes('From [P2MP]'));
+assert.ok(recH.node('#profileInsights').innerHTML.includes('Carried forward from [P2MP]: met quota in 7 of 7 weeks'));
+assert.ok(recH.node('#profileHistory').innerHTML.includes('[P2MP]') && recH.node('#profileHistory').innerHTML.includes('[Bigg]'));
+assert.ok(recH.node('#profileHistory').innerHTML.includes('72,566,092'), 'JSP P2MP history must include prior weeks');
+recH.T.closeProfile();
+
+await recH.T.openProfile('llnk');
+assert.ok(recH.node('#profileHistory').innerHTML.includes('34,791,618'), 'LlNK OCR-bridged Oct 3 P2MP week must be carried forward');
+assert.ok(recH.node('#profileHistory').innerHTML.includes('19,420,238'), 'LlNK Dec 5 P2MP score must be preserved without left LINK noise');
+recH.T.closeProfile();
+
+await recH.T.openProfile('jobol');
+assert.ok(recH.node('#profileInsights').innerHTML.includes('24.1M') || recH.node('#profileInsights').innerHTML.includes('24,129,618'));
+assert.ok(recH.node('#profileHistory').innerHTML.includes('900,844'), 'JoboL Bigg Dec 5 actual score must remain unchanged');
+recH.T.closeProfile();
+
+// Standalone live logs page (/logs/index.html)
+const logsHtml = read('logs/index.html');
+const logsScripts = [...logsHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(match => !/\bsrc\s*=/.test(match[1])).map(match => match[2]);
+assert.equal(logsScripts.length, 2, 'Expected before-paint theme script and standalone logs app script');
+assert.match(logsScripts[1], /\nrender\(\);\n/, 'Logs startup instrumentation anchor changed');
+const logsExport = `window.TEST_LOGS = {state, render, filteredLogsRows, setLang:v=>lang=v, getLang:()=>lang};`;
+const logsApp = logsScripts[1].replace(/\nrender\(\);\n/, '\n' + logsExport + '\n');
+function logsHarness({ query = '' } = {}) {
+  const nodes = new Map(), errors = [], events = new Map(), requestedScripts = [];
+  const location = { search: query, href: 'file://' + root + '/logs/index.html' + query };
+  const store = new Map();
+  let document;
+  function node(selector) {
+    if (!nodes.has(selector)) nodes.set(selector, {
+      innerHTML: '', value: '', textContent: '', content: '', hidden: false,
+      open: false, isConnected: true, dataset: {}, attributes: {}, events: new Map(),
+      setAttribute(name, value) { this.attributes[name] = String(value); },
+      addEventListener(name, callback) { this.events.set(name, callback); },
+      querySelectorAll() { return []; }, focus() {}, showModal() {}, close() {}, select() {}, remove() {},
+    });
+    return nodes.get(selector);
+  }
+  document = {
+    querySelector: node, querySelectorAll: () => [],
+    documentElement: { dataset: { theme: 'dark' } }, activeElement: node('body'),
+    addEventListener(name, callback) { events.set(name, callback); },
+    createElement(tag) { assert.equal(tag, 'script'); return { src: '', removed: false, remove() { this.removed = true; } }; },
+    head: { append(script) { requestedScripts.push(script); } },
+  };
+  const context = vm.createContext({
+    window: { addEventListener(name, callback) { events.set('window:' + name, callback); } },
+    document, location, URLSearchParams, URL, Intl, Blob,
+    localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
+    history: { replaceState(_s, _t, url) { location.href = String(url); location.search = new URL(url).search; } },
+    console: { error: (...args) => errors.push(args.map(String).join(' ')) },
+    setTimeout, navigator: {},
+  });
+  const run = (code, filename) => new vm.Script(code, { filename }).runInContext(context);
+  for (const file of ['data/site.js', 'data/i18n.js']) run(read(file), file);
+  run(logsScripts[0], 'logs theme prepaint'); run(logsApp, 'logs standalone instrumented');
+  return { context, T: context.window.TEST_LOGS, node, errors, requestedScripts, location };
+}
+
+const logsH = logsHarness();
 const logsRender = logsH.T.render();
 await Promise.resolve();
 await Promise.resolve();
-assert.equal(logsH.requestedScripts.length, 1, 'Opening logs must lazy-load index.js');
-assert.equal(logsH.requestedScripts[0].src, 'data/logs/index.js');
+assert.equal(logsH.requestedScripts.length, 1, 'Opening standalone logs must lazy-load ../data/logs/index.js');
+assert.equal(logsH.requestedScripts[0].src, '../data/logs/index.js');
 const mId = '2026-12';
-logsH.context.window.VS_LOGS_INDEX = { schema_version: 1, server_id: '117', alliance_id: '31658', alliance_tag: logsH.first.home?.tag || 'P1MP', updated_at_utc: '2026-12-06T12:00:00Z', months: [{ month: mId, data_version: 'abc1234567', oplogs: 2, combats: 1, war: 1, members: 1, tech: 0, job: 0, city: 0, building: 0 }] };
+logsH.context.window.VS_LOGS_INDEX = { schema_version: 1, server_id: '117', alliance_id: '31818', alliance_tag: h.first.home?.tag || 'Bigg', updated_at_utc: '2026-12-06T12:00:00Z', months: [{ month: mId, data_version: 'abc1234567', oplogs: 2, combats: 1, war: 1, members: 1, tech: 0, job: 0, city: 0, building: 0 }] };
 logsH.requestedScripts[0].onload();
 await Promise.resolve();
-assert.equal(logsH.requestedScripts.length, 2, 'Logs view must lazy-load month bundle with version');
-assert.equal(logsH.requestedScripts[1].src, 'data/logs/2026-12.js?v=abc1234567');
+assert.equal(logsH.requestedScripts.length, 2, 'Standalone logs must lazy-load month bundle with version');
+assert.equal(logsH.requestedScripts[1].src, '../data/logs/2026-12.js?v=abc1234567');
 logsH.context.window.VS_LOGS_MONTHS = {
   [mId]: {
     schema_version: 1, month: mId, updated_at_utc: '2026-12-06T12:00:00Z',
     oplogs: [
-      { id: 'op1', cat: 'war', type: 'member_attack', ts: 1796510000000, member: logsH.original.members[0]?.player || 'Jeff', enemy: 'Foe1', enemy_tag: 'DOOM', won: true, def_sid: 119, def_x: 612, def_y: 718, combat_id: 'm:999' },
+      { id: 'op1', cat: 'war', type: 'member_attack', ts: 1796510000000, member: h.original.members[0]?.player || 'Jeff', enemy: 'Foe1', enemy_tag: 'DOOM', won: true, def_sid: 119, def_x: 612, def_y: 718, combat_id: 'm:999' },
       { id: 'op2', cat: 'members', type: 'join', ts: 1796510300000, player: 'Rook' },
     ],
     combats: [
-      { id: 'm:999', mail_id: '999', ts: 1796510035000, role: 'attack', won: true, is_pvp: true, reporter_name: logsH.original.members[0]?.player || 'Jeff', enemy_killed: 18420, own_lost: 1200, attacker: { name: 'Jeff', tag: 'P1MP', power: 54000000, troops: 120000, lost: 1200, dead: 310 }, defender: { name: 'Foe1', tag: 'DOOM', sid: 119, x: 612, y: 718, power: 41000000, troops: 110000, lost: 18420, dead: 4200, drill_dead: 14220 } },
+      { id: 'm:999', mail_id: '999', ts: 1796510035000, role: 'attack', won: true, is_pvp: true, reporter_name: h.original.members[0]?.player || 'Jeff', enemy_killed: 18420, own_lost: 1200, attacker: { name: 'Jeff', tag: 'Bigg', power: 54000000, troops: 120000, lost: 1200, dead: 310 }, defender: { name: 'Foe1', tag: 'DOOM', sid: 119, x: 612, y: 718, power: 41000000, troops: 110000, lost: 18420, dead: 4200, drill_dead: 14220 } },
     ],
   },
 };
@@ -328,9 +410,15 @@ await logsRender;
 assert.ok(logsH.node('#view').innerHTML.includes('Foe1'));
 assert.ok(logsH.node('#view').innerHTML.includes('18,420'));
 assert.ok(logsH.node('#view').innerHTML.includes('Rook'));
-logsH.T.state.logCat = 'combats';
+logsH.T.state.cat = 'combats';
 await logsH.T.render();
 assert.ok(logsH.node('#view').innerHTML.includes('18,420'));
+assert.ok(logsH.node('#view').innerHTML.includes('class="toggle"'));
+for (const l of Object.keys(logsH.context.window.I18N)) {
+  logsH.T.setLang(l);
+  await logsH.T.render();
+  assert.ok(logsH.node('#view').innerHTML.includes('Foe1'));
+}
 
-assert.deepEqual([...h.errors, ...deep.errors, ...stored.errors, ...one.errors, ...lazy.errors, ...retry.errors, ...logsH.errors], []);
+assert.deepEqual([...h.errors, ...deep.errors, ...stored.errors, ...one.errors, ...lazy.errors, ...retry.errors, ...recH.errors, ...logsH.errors], []);
 console.log(`Site runtime checks passed: ${combinations} view/language combinations, canonical OCR identities, filters, achievements, live scores, records, profiles, deep links, themes and lazy-load recovery.`);
