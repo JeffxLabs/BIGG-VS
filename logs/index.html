@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../data/site.js?v=c89d64e193"></script><script src="../data/i18n.js?v=8740b26f82"></script>
+<script src="../data/site.js?v=c89d64e193"></script><script src="../data/i18n.js?v=8740b26f82"></script><script src="assets/catalog.js"></script>
 <style>
 :root{
   color-scheme:dark;
@@ -119,6 +119,102 @@ td.r,th.r{text-align:right}
 .log-side{display:grid;gap:3px;font-size:12.5px}
 .log-side-head{font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .log-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+tr.combat-row{cursor:pointer}
+tr.combat-row:hover td{background:color-mix(in srgb,var(--home) 8%,var(--surface-2))}
+.br-open-btn{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:3px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--home) 50%,transparent);background:color-mix(in srgb,var(--home) 10%,transparent);color:var(--home-ink);font-size:12px;font-weight:600;cursor:pointer}
+.br-open-btn:hover{background:color-mix(in srgb,var(--home) 20%,transparent)}
+.br-open-btn img{width:14px;height:14px;object-fit:contain}
+
+/* In-game Battle Report Modal */
+dialog.br-dialog{width:min(860px,calc(100% - 20px));max-height:92vh;padding:0;overflow:hidden;border-radius:16px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);display:none;flex-direction:column}
+dialog.br-dialog[open]{display:flex}
+.br-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line-2)}
+.br-banner.win{background:linear-gradient(135deg,rgba(12,163,12,.26),rgba(26,163,194,.16) 55%,transparent)}
+.br-banner.loss{background:linear-gradient(135deg,rgba(229,72,77,.28),rgba(180,40,45,.14) 55%,transparent)}
+.br-banner-left{display:flex;align-items:center;gap:12px;min-width:0}
+.br-banner-icon{width:38px;height:38px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.br-verdict{font:700 20px/1.1 var(--font-display);letter-spacing:.06em;text-transform:uppercase}
+.br-banner.win .br-verdict{color:var(--met-ink)}
+.br-banner.loss .br-verdict{color:var(--opp-ink)}
+.br-sub{font-size:12.5px;color:var(--text-2);margin-top:2px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.br-close{width:34px;height:34px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:18px;line-height:1;flex:none;display:grid;place-items:center}
+.br-close:hover{border-color:var(--line-3);background:var(--surface-3)}
+
+.br-body{overflow-y:auto;padding:16px 18px 20px;display:grid;gap:14px}
+.br-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+@media(max-width:680px){.br-vs{grid-template-columns:1fr}.br-vs-mid{display:none}}
+.br-side-card{background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;display:grid;gap:8px;min-width:0}
+.br-side-card.atk{border-top:3px solid var(--home)}
+.br-side-card.def{border-top:3px solid var(--opp)}
+.br-side-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.br-side-role{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.br-side-card.atk .br-side-role{color:var(--home-ink)}
+.br-side-card.def .br-side-role{color:var(--opp-ink)}
+.br-side-name{font:700 16px/1.2 var(--font-display);overflow-wrap:anywhere}
+.br-side-power{font-size:13px;font-weight:700;color:var(--near-ink);font-variant-numeric:tabular-nums}
+.br-vs-mid{display:grid;place-items:center;font:700 18px/1 var(--font-display);color:var(--text-3);padding:0 2px}
+
+.br-troop-bar{height:10px;border-radius:999px;background:var(--surface-3);overflow:hidden;display:flex;border:1px solid var(--line-2)}
+.br-seg-live{background:#22c55e}
+.br-seg-lost{background:#f59e0b}
+.br-seg-dead{background:#ef4444}
+.br-troop-nums{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;font-variant-numeric:tabular-nums}
+.br-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.br-dot-live{background:#22c55e}.br-dot-lost{background:#f59e0b}.br-dot-dead{background:#ef4444}
+
+.br-hero-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.br-hero-mini{position:relative;width:44px;height:44px;border-radius:8px;overflow:hidden;background:var(--surface-3);border:2px solid var(--line-3);flex:none}
+.br-hero-mini.q4{border-color:#f5b942;box-shadow:0 0 8px rgba(245,185,66,.28)}
+.br-hero-mini.q3{border-color:#a855f7}
+.br-hero-mini.q2{border-color:#3b82f6}
+.br-hero-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.br-hero-mini .lv{position:absolute;bottom:0;right:0;background:rgba(0,0,0,.78);color:#fff;font-size:9.5px;font-weight:700;padding:0 3px;line-height:1.3;border-top-left-radius:4px}
+
+.br-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line-2);padding-bottom:10px}
+.br-tab{height:34px;padding:0 13px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);font-size:12.5px;font-weight:600;cursor:pointer}
+.br-tab[aria-selected=true]{background:var(--home);border-color:var(--home);color:#000}
+
+.br-section{display:grid;gap:10px}
+.br-section-title{font:700 13px/1.2 var(--font-display);letter-spacing:.05em;text-transform:uppercase;color:var(--text-2);display:flex;align-items:center;gap:8px}
+.br-section-title img{width:18px;height:18px;object-fit:contain}
+.br-cmp-list{display:grid;gap:8px}
+.br-cmp-row{display:grid;grid-template-columns:1fr minmax(90px,130px) 1fr;gap:8px;align-items:center;font-size:12.5px;font-variant-numeric:tabular-nums}
+.br-cmp-lbl{text-align:center;font-size:11.5px;color:var(--text-2);font-weight:600}
+.br-cmp-side{display:flex;align-items:center;gap:8px}
+.br-cmp-side.atk{justify-content:flex-end}
+.br-cmp-bar{flex:1;height:8px;background:var(--surface-3);border-radius:999px;overflow:hidden;display:flex}
+.br-cmp-side.atk .br-cmp-bar{justify-content:flex-end}
+.br-cmp-fill-atk{background:var(--home);border-radius:999px}
+.br-cmp-fill-def{background:var(--opp);border-radius:999px}
+
+.br-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.br-cols{grid-template-columns:1fr}}
+.br-hero-card{background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:10px;display:grid;gap:8px}
+.br-hero-head{display:flex;gap:10px;align-items:center}
+.br-hero-ava{position:relative;width:54px;height:54px;border-radius:10px;overflow:hidden;background:var(--surface-3);border:2px solid var(--line-3);flex:none}
+.br-hero-ava.q4{border-color:#f5b942;background:linear-gradient(180deg,rgba(245,185,66,.22),rgba(0,0,0,.3))}
+.br-hero-ava.q3{border-color:#a855f7;background:linear-gradient(180deg,rgba(168,85,247,.22),rgba(0,0,0,.3))}
+.br-hero-ava.q2{border-color:#3b82f6}
+.br-hero-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.br-stars{display:inline-flex;gap:1px;align-items:center}
+.br-stars img{width:12px;height:12px;object-fit:contain}
+.br-equips{display:flex;gap:6px;flex-wrap:wrap}
+.br-equip{position:relative;width:40px;height:40px;border-radius:7px;background:var(--surface-3);border:1.5px solid var(--line-3);display:grid;place-items:center;overflow:hidden}
+.br-equip.q5,.br-equip.q4{border-color:#f5b942}
+.br-equip.q3{border-color:#a855f7}
+.br-equip.q2{border-color:#3b82f6}
+.br-equip img{width:84%;height:84%;object-fit:contain}
+.br-equip .elv{position:absolute;bottom:0;right:0;background:rgba(0,0,0,.8);color:#fff;font-size:9px;font-weight:700;padding:0 3px;line-height:1.25}
+.br-dmg-bars{display:grid;gap:4px;font-size:11.5px;font-variant-numeric:tabular-nums}
+.br-dmg-track{height:6px;background:var(--surface-3);border-radius:999px;overflow:hidden}
+.br-dmg-fill{height:100%;border-radius:999px}
+
+.br-soldier-row{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:9px 11px}
+.br-soldier-ava{width:46px;height:46px;border-radius:8px;background:var(--surface-3);border:1px solid var(--line-2);object-fit:contain;flex:none}
+.br-note{padding:12px 14px;border-radius:10px;border:1px dashed var(--line-2);background:var(--surface-2);color:var(--text-2);font-size:12.5px}
+.br-round-pills{display:flex;gap:6px;flex-wrap:wrap}
+.br-round-pill{height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);font-size:12px;font-weight:600;cursor:pointer}
+.br-round-pill[aria-pressed=true]{background:var(--surface-3);border-color:var(--home);color:var(--home-ink)}
 
 dialog{border:1px solid var(--line-2);background:var(--bg);color:var(--text);border-radius:16px;width:min(520px,calc(100% - 32px));padding:20px}
 dialog::backdrop{background:var(--scrim)}
@@ -148,6 +244,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(22px + env(safe-area
 <main id="main" class="wrap" tabindex="-1"><div id="view" aria-live="polite"></div></main>
 <footer><div class="wrap"><span data-i18n="footer"></span> <a id="repoLink" href="https://github.com/JeffxLabs">JeffxLabs</a> · <a href="../" data-i18n="vs_week">VS week</a> · <a href="https://jeffxlabs.github.io/ZR-S117-Capitol/">S117 Capitol Intel</a></div></footer>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><h2 id="linkTitle" data-i18n="copy_manual"></h2><input id="linkText" class="input" readonly style="width:100%"><p></p><button id="closeLink" class="btn" data-i18n="close"></button></dialog>
+<dialog id="combatDialog" class="br-dialog" aria-labelledby="brTitle"></dialog>
 <div id="toast" role="status" class="toast" hidden></div>
 <script>
 const SITE=Object.assign({repo:'JeffxLabs/BIGG-VS',home_tag:'Bigg',home_name:'Бароны',server:'S117'},window.VS_SITE||{});
@@ -208,7 +305,7 @@ function loadLogsIndex(){
   if(window.VS_LOGS_INDEX){logsIndexData=window.VS_LOGS_INDEX;return Promise.resolve(logsIndexData)}
   if(logsIndexPromise)return logsIndexPromise;
   const live=/^https?:/i.test(location?.protocol||'');
-  const q=live?`?t=${Math.floor(Date.now()/300000)}`:'';
+  const q=live?`?t=${Date.now()}`:'';
   logsIndexPromise=new Promise((resolve,reject)=>{
     const s=document.createElement('script');
     s.src='../data/logs/index.js'+q;
@@ -234,13 +331,230 @@ function loadLogsMonth(monthId,version){
 
 function logPlayerName(name){return name?`<span style="font-weight:600">${esc(name)}</span>`:'—'}
 function logCoords(sid,x,y){if(x==null||y==null)return '';return `<span class="dim small num">${sid?`#${esc(sid)} `:''}${esc(x)},${esc(y)}</span>`}
+function catAsset(){return window.COMBAT_CATALOG||{heroes:{},equips:{},soldiers:{},ui:{},benefits:{}}}
+function heroMeta(id){const h=catAsset().heroes[String(id)];return h||{n:'Hero #'+id,q:3,c:0,a:0,i:''}}
+function equipMeta(id){const e=catAsset().equips[String(id)];return e||{n:'Gear #'+id,q:3,s:0,i:''}}
+function soldierTier(id){const s=Number(id)||0;if(s>=1&&s<=10)return s;const m=s%100;if(m>=1&&m<=10)return m;return Math.min(10,Math.max(1,s%10||10))}
+function soldierIcon(id){return catAsset().soldiers[String(soldierTier(id))]||catAsset().soldiers['10']||''}
+function uiIcon(k){return catAsset().ui[k]||''}
+function benefitMeta(id){return catAsset().benefits[String(id)]||{n:'Buff #'+id,p:0}}
+function fmtBuffVal(id,v){const b=benefitMeta(id);if(b.p)return (v>0?'+':'')+n(v/100)+'%';return (v>0?'+':'')+n(v)}
+
 function renderCombatCard(cb){
   if(!cb)return '';
+  const bIcon=uiIcon('battle');
+  const rich=Boolean((cb.rounds&&cb.rounds.length)||(cb.attacker?.members||[]).some(m=>m.heroes?.length));
+  return `<button type="button" class="br-open-btn" data-open-combat="${esc(cb.id)}">${bIcon?`<img src="${esc(bIcon)}" alt="">`:''}${esc(t('logs_report'))} · ${cb.won?esc(t('logs_victory')):esc(t('logs_defeat'))}${cb.enemy_killed!=null?` · ${esc(t('logs_enemy_killed'))}: ${n(cb.enemy_killed,true)}`:''}${rich?' · Full Breakdown':''}</button>`;
+}
+
+let activeCombatReport=null,activeCombatTab='overview',activeCombatRound=0;
+
+function sideHeroList(side){
+  const out=[];
+  for(const m of (side?.members||[])){
+    if(Array.isArray(m.heroes)&&m.heroes.length){for(const h of m.heroes)out.push(h);if(out.length)break}
+  }
+  if(!out.length&&Array.isArray(side?.heroes)){for(const hid of side.heroes)out.push({id:hid})}
+  return out.slice(0,5);
+}
+function renderHeroStrip(side){
+  const list=sideHeroList(side);
+  if(!list.length)return '';
+  return `<div class="br-hero-strip">${list.map(h=>{
+    const hm=heroMeta(h.id);
+    return `<div class="br-hero-mini q${hm.q||3}" title="${esc(hm.n)}${h.lv?' Lv.'+h.lv:''}">${hm.i?`<img src="${esc(hm.i)}" alt="${esc(hm.n)}" loading="lazy">`:`<span class="small dim" style="display:grid;place-items:center;height:100%">${esc(hm.n.slice(0,3))}</span>`}${h.lv?`<span class="lv">${esc(h.lv)}</span>`:''}</div>`;
+  }).join('')}</div>`;
+}
+function renderTroopBar(side,isDef){
+  const tot=Math.max(0,Number(side?.troops)||0),lost=Math.max(0,Number(side?.lost)||0),dead=Math.max(0,Number(side?.dead)||0);
+  const live=Math.max(0,tot-lost),wounded=Math.max(0,lost-dead);
+  const denom=Math.max(1,tot,lost,dead);
+  const pLive=100*live/denom,pWound=100*wounded/denom,pDead=100*dead/denom;
+  const drill=isDef?Number(side?.drill_dead||0):0,hosp=isDef?Number(side?.hospital_overflow_dead||0):0;
+  return `<div class="br-troop-bar" title="Survived ${n(live)} · Wounded ${n(wounded)} · Dead ${n(dead)}"><span class="br-seg-live" style="width:${pLive.toFixed(1)}%"></span><span class="br-seg-lost" style="width:${pWound.toFixed(1)}%"></span><span class="br-seg-dead" style="width:${pDead.toFixed(1)}%"></span></div>
+  <div class="br-troop-nums"><span><i class="br-dot br-dot-live"></i>${n(live)}</span><span><i class="br-dot br-dot-lost"></i>${n(wounded)} wounded</span><span><i class="br-dot br-dot-dead"></i>${n(dead)} dead</span>${drill?`<span class="dim">· Drill: ${n(drill)}</span>`:''}${hosp?`<span class="dim">· Hosp Full: ${n(hosp)}</span>`:''}</div>`;
+}
+function renderCmpRow(label,aVal,dVal,compact=true){
+  const a=Number(aVal||0),d=Number(dVal||0);
+  if(!a&&!d)return '';
+  const mx=Math.max(1,a,d);
+  return `<div class="br-cmp-row"><div class="br-cmp-side atk"><span class="num">${n(a,compact)}</span><div class="br-cmp-bar"><span class="br-cmp-fill-atk" style="width:${(100*a/mx).toFixed(1)}%"></span></div></div><div class="br-cmp-lbl">${esc(label)}</div><div class="br-cmp-side def"><div class="br-cmp-bar"><span class="br-cmp-fill-def" style="width:${(100*d/mx).toFixed(1)}%"></span></div><span class="num">${n(d,compact)}</span></div></div>`;
+}
+function sumMemberField(side,field){return sum((side?.members||[]).map(m=>Number(m[field]||0)))}
+function renderStars(count){
+  const c=Math.min(5,Math.max(0,Number(count)||0));if(!c)return '';
+  const si=uiIcon('star');
+  return `<span class="br-stars">${Array.from({length:c},()=>si?`<img src="${esc(si)}" alt="★">`:'★').join('')}</span>`;
+}
+
+function renderBrOverview(cb){
   const atk=cb.attacker||{},dfd=cb.defender||{};
-  const sideBox=(label,side,isDef)=>`<div class="log-side"><div class="log-side-head"><span class="dim small">${esc(label)}</span> ${side.tag?`<span class="pill pill-xs">${esc('['+side.tag+']')}</span>`:''} ${logPlayerName(side.name)} ${logCoords(side.sid,side.x,side.y)}</div>
-  <div class="small muted num">${esc(t('logs_power'))}: ${n(side.power,true)} · ${esc(t('logs_troops'))}: ${n(side.troops,true)}</div>
-  <div class="small num">${esc(t('logs_own_lost'))}: ${n(side.lost)} (${n(side.dead)} dead)${isDef&&side.drill_dead?` · ${esc(t('logs_drill_dead'))}: ${n(side.drill_dead)}`:''}${isDef&&side.hospital_overflow_dead?` · ${esc(t('logs_hospital_full'))}: ${n(side.hospital_overflow_dead)}`:''}</div></div>`;
-  return `<details class="log-combat"><summary>${esc(t('logs_report'))} · ${cb.won?esc(t('logs_victory')):esc(t('logs_defeat'))}${cb.enemy_killed!=null?` · ${esc(t('logs_enemy_killed'))}: ${n(cb.enemy_killed,true)}`:''}</summary><div class="log-combat-grid">${sideBox(t('logs_attacker'),atk,false)}${sideBox(t('logs_defender'),dfd,true)}</div></details>`;
+  const r0=(cb.rounds||[])[0]||{};
+  const rows=[
+    renderCmpRow('Total Power',atk.power,dfd.power),
+    renderCmpRow('Troops',atk.troops,dfd.troops,false),
+    renderCmpRow('Soldier Power',r0.atk_soldier_power,r0.def_soldier_power),
+    renderCmpRow('Tech Power',sumMemberField(atk,'tech_power'),sumMemberField(dfd,'tech_power')),
+    renderCmpRow('Wingman / Plane',sumMemberField(atk,'wingman_power')||r0.atk_wingman_power,sumMemberField(dfd,'wingman_power')||r0.def_wingman_power),
+    renderCmpRow('Decor Power',sumMemberField(atk,'decor_power'),sumMemberField(dfd,'decor_power')),
+    renderCmpRow('Skin Power',sumMemberField(atk,'skin_power'),sumMemberField(dfd,'skin_power')),
+    renderCmpRow('Hero Honor',sumMemberField(atk,'honor_power'),sumMemberField(dfd,'honor_power')),
+    renderCmpRow('Troops Lost',atk.lost,dfd.lost,false),
+    renderCmpRow('Troops Dead',atk.dead,dfd.dead,false),
+  ].filter(Boolean).join('');
+
+  const squadTable=(label,side)=>{
+    const ms=side?.members||[];
+    if(!ms.length)return '';
+    return `<div class="br-section"><div class="br-section-title">${esc(label)} Squads (${ms.length})</div><div class="table-wrap"><table><thead><tr><th>Commander</th><th class="r">Power</th><th class="r">Troops</th><th class="r">Lost</th><th class="r">Dead</th></tr></thead><tbody>${ms.map(m=>`<tr><td>${m.tag?`<span class="pill pill-xs">${esc('['+m.tag+']')}</span> `:''}${esc(m.name||'—')}${m.castle_lv?` <span class="dim small">HQ ${esc(m.castle_lv)}</span>`:''}</td><td class="r num">${n(m.power,true)}</td><td class="r num">${n(m.troops)}</td><td class="r num">${n(m.lost)}</td><td class="r num">${n(m.dead)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  };
+  return `<div class="br-section"><div class="br-section-title">Power &amp; Casualty Comparison</div><div class="br-cmp-list">${rows||'<div class="br-note">No comparison stats recorded.</div>'}</div></div><div class="br-cols">${squadTable('Attacker',atk)}${squadTable('Defender',dfd)}</div>`;
+}
+
+function renderBrHeroes(cb){
+  const atkM=(cb.attacker?.members||[])[0]||{},dfdM=(cb.defender?.members||[])[0]||{};
+  const r=(cb.rounds||[])[activeCombatRound]||(cb.rounds||[])[0]||{};
+  const atkStats=new Map((r.atk_heroes||[]).map(h=>[String(h.id),h]));
+  const defStats=new Map((r.def_heroes||[]).map(h=>[String(h.id),h]));
+  const maxDmg=Math.max(1,...(r.atk_heroes||[]).map(h=>Math.max(h.dmg_dealt||0,h.dmg_taken||0)),...(r.def_heroes||[]).map(h=>Math.max(h.dmg_dealt||0,h.dmg_taken||0)));
+
+  const renderSideHeroes=(title,member,statMap,sideColor)=>{
+    const list=member.heroes||[];
+    if(!list.length&&statMap.size){
+      for(const [id,st] of statMap)list.push({id:Number(id),power:st.power});
+    }
+    if(!list.length)return `<div class="br-section"><div class="br-section-title">${esc(title)}</div><div class="br-note">No hero breakdown captured for this report yet. Tap <strong>Sync Now</strong> in zroute-plus after updating to backfill full Hero &amp; Gear breakdowns.</div></div>`;
+    return `<div class="br-section"><div class="br-section-title">${esc(title)} (${list.length})</div>${list.map(h=>{
+      const hm=heroMeta(h.id),st=statMap.get(String(h.id))||{};
+      const eqs=(h.equips||[]).map(eq=>{
+        const em=equipMeta(eq.id);
+        return `<div class="br-equip q${eq.q||em.q||3}" title="${esc(em.n)} Lv.${esc(eq.lv||0)}${eq.power?' · Power '+n(eq.power,true):''}">${em.i?`<img src="${esc(em.i)}" alt="${esc(em.n)}">`:`<span class="small dim">G</span>`}${eq.lv!=null?`<span class="elv">+${esc(eq.lv)}</span>`:''}</div>`;
+      }).join('');
+      const skStr=(h.skills||[]).length?`Skills: ${h.skills.join('/')}`:'';
+      const dmgHtml=(st.dmg_dealt||st.dmg_taken)?`<div class="br-dmg-bars"><div><span class="dim">Damage Dealt:</span> <strong>${n(st.dmg_dealt,true)}</strong><div class="br-dmg-track"><div class="br-dmg-fill" style="width:${(100*(st.dmg_dealt||0)/maxDmg).toFixed(1)}%;background:${sideColor}"></div></div></div><div><span class="dim">Damage Taken:</span> <strong>${n(st.dmg_taken,true)}</strong><div class="br-dmg-track"><div class="br-dmg-fill" style="width:${(100*(st.dmg_taken||0)/maxDmg).toFixed(1)}%;background:#f59e0b"></div></div></div>${st.load!=null?`<div class="dim">Troops: ${n(st.live)}/${n(st.load)} (Lost ${n(st.loss)})</div>`:''}</div>`:'';
+      return `<div class="br-hero-card"><div class="br-hero-head"><div class="br-hero-ava q${hm.q||3}">${hm.i?`<img src="${esc(hm.i)}" alt="${esc(hm.n)}">`:''}</div><div style="min-width:0;flex:1"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong>${esc(hm.n)}</strong>${h.lv?`<span class="pill pill-xs">Lv.${esc(h.lv)}</span>`:''}${renderStars(h.star)}</div><div class="small muted num">${h.power?`Power ${n(h.power,true)}`:''}${h.excl_power?` · Excl ${n(h.excl_power,true)}`:''}${h.honor_lv?` · Honor Lv.${esc(h.honor_lv)}`:''}</div>${skStr?`<div class="small dim">${esc(skStr)}</div>`:''}</div></div>${eqs?`<div class="br-equips">${eqs}</div>`:''}${dmgHtml}</div>`;
+    }).join('')}</div>`;
+  };
+  return `<div class="br-cols">${renderSideHeroes('Attacker Heroes & Gear',atkM,atkStats,'var(--home)')}${renderSideHeroes('Defender Heroes & Gear',dfdM,defStats,'var(--opp)')}</div>`;
+}
+
+function renderBrTroops(cb){
+  const rounds=cb.rounds||[];
+  if(!rounds.length)return `<div class="br-note">Detailed per-tier troop &amp; round casualties (lightly wounded, severely wounded, dead, morale) will appear here for reports synced with the updated zroute-plus build.</div>`;
+  const r=rounds[activeCombatRound]||rounds[0];
+  const rPills=rounds.length>1?`<div class="br-round-pills">${rounds.map((rd,i)=>`<button type="button" class="br-round-pill" data-br-round="${i}" aria-pressed="${i===activeCombatRound}">Round ${esc(rd.round||i+1)}.${esc(rd.rival||1)} · ${rd.win_side===1?'Atk Win':'Def Win'}</button>`).join('')}</div>`:'';
+  const sideSoldiers=(title,list)=>{
+    if(!list||!list.length)return `<div class="br-section"><div class="br-section-title">${esc(title)}</div><div class="br-note">No active troops in this round.</div></div>`;
+    return `<div class="br-section"><div class="br-section-title">${esc(title)}</div>${list.map(s=>{
+      const tier=soldierTier(s.id),ico=soldierIcon(s.id);
+      return `<div class="br-soldier-row">${ico?`<img class="br-soldier-ava" src="${esc(ico)}" alt="T${tier}">`:''}<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><strong>Tier T${tier}</strong><span class="small dim num">${s.morale!=null?`Morale ${n(s.morale)}${s.morale_add?` (+${n(s.morale_add)})`:''}`:''}</span></div><div class="small num" style="display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:4px"><span>Total: <strong>${n(s.init)}</strong></span><span style="color:var(--met-ink)">Survived: ${n(s.live)}</span><span style="color:var(--near-ink)">Light: ${n(s.wound)}</span><span style="color:#fb923c">Severe: ${n(s.hurt)}</span><span style="color:var(--opp-ink)">Dead: ${n(s.dead)}</span></div></div></div>`;
+    }).join('')}</div>`;
+  };
+  return `<div class="br-section">${rPills}<div class="br-cols">${sideSoldiers('Attacker Troops',r.atk_soldiers)}${sideSoldiers('Defender Troops',r.def_soldiers)}</div></div>`;
+}
+
+function renderBrDrone(cb){
+  const atkM=(cb.attacker?.members||[])[0]||{},dfdM=(cb.defender?.members||[])[0]||{};
+  const r=(cb.rounds||[])[activeCombatRound]||(cb.rounds||[])[0]||{};
+  const dIco=uiIcon('drone'),wIco=uiIcon('warplane');
+  const sideBox=(title,m,ru,wPwr)=>{
+    const u=m.uav||{},mc=m.mecha||{};
+    const hasAny=u.lv||u.power||ru?.lv||ru?.dmg_dealt||mc.lv||mc.power||m.wingman_power||wPwr;
+    if(!hasAny)return `<div class="br-section"><div class="br-section-title">${esc(title)}</div><div class="br-note">No Drone / Warplane data captured for this report yet.</div></div>`;
+    return `<div class="br-section"><div class="br-section-title">${esc(title)}</div>
+      <div class="br-hero-card"><div class="br-hero-head">${dIco?`<img class="br-soldier-ava" src="${esc(dIco)}" alt="Drone">`:''}<div><strong>Drone (UAV)</strong><div class="small muted num">${(u.lv||ru?.lv)?`Lv.${esc(u.lv||ru.lv)}`:''}${u.power?` · Power ${n(u.power,true)}`:''}${u.skin||ru?.skin?` · Skin #${esc(u.skin||ru.skin)}`:''}</div>${(ru?.dmg_dealt||ru?.dmg_taken)?`<div class="small num">Dmg Dealt: <strong>${n(ru.dmg_dealt,true)}</strong> · Taken: <strong>${n(ru.dmg_taken,true)}</strong></div>`:''}</div></div>${(u.comps||[]).length?`<div class="small dim">Components: ${u.comps.map(c=>`#${c.id} Lv.${c.lv}`).join(' · ')}</div>`:''}</div>
+      <div class="br-hero-card"><div class="br-hero-head">${wIco?`<img class="br-soldier-ava" src="${esc(wIco)}" alt="Warplane">`:''}<div><strong>Warplane / Wingman</strong><div class="small muted num">${mc.lv?`Mecha Lv.${esc(mc.lv)}`:''}${mc.power?` · Mecha Power ${n(mc.power,true)}`:''}${(m.wingman_power||wPwr)?` · Wingman Power ${n(m.wingman_power||wPwr,true)}`:''}</div>${ru?.wingman_atk?`<div class="small num">Wingman Dmg Dealt: ${Object.entries(ru.wingman_atk).map(([k,v])=>`#${k}: ${n(v,true)}`).join(' · ')}</div>`:''}</div></div></div>
+    </div>`;
+  };
+  return `<div class="br-cols">${sideBox('Attacker Drone & Warplane',atkM,r.atk_uav,r.atk_wingman_power)}${sideBox('Defender Drone & Warplane',dfdM,r.def_uav,r.def_wingman_power)}</div>`;
+}
+
+function renderBrTech(cb){
+  const atkM=(cb.attacker?.members||[])[0]||{},dfdM=(cb.defender?.members||[])[0]||{};
+  const ab=atkM.buffs||{},db=dfdM.buffs||{};
+  const keys=[...new Set([...Object.keys(ab.pct||{}),...Object.keys(db.pct||{}),...Object.keys(ab.base||{}),...Object.keys(db.base||{})])];
+  const powerCmp=[
+    renderCmpRow('Tech Power',atkM.tech_power,dfdM.tech_power),
+    renderCmpRow('Tech Extra Power',atkM.tech_extra_power,dfdM.tech_extra_power),
+    renderCmpRow('Decor Power',atkM.decor_power,dfdM.decor_power),
+    renderCmpRow('Skin / Dress-Up',atkM.skin_power,dfdM.skin_power),
+    renderCmpRow('Camp Effect',atkM.camp_effect,dfdM.camp_effect),
+    renderCmpRow('Virus Resistance',atkM.virus_res,dfdM.virus_res,false),
+  ].filter(Boolean).join('');
+  const buffRows=keys.slice(0,30).map(k=>{
+    const av=(ab.pct?.[k]??ab.base?.[k]),dv=(db.pct?.[k]??db.base?.[k]);
+    return `<tr><td>${esc(benefitMeta(k).n)}</td><td class="r num">${av!=null?esc(fmtBuffVal(k,av)):'—'}</td><td class="r num">${dv!=null?esc(fmtBuffVal(k,dv)):'—'}</td></tr>`;
+  }).join('');
+  if(!powerCmp&&!buffRows)return `<div class="br-note">No Tech, Decor, Skin or Combat Buff details captured for this report yet. Sync with the updated zroute-plus build to populate this tab.</div>`;
+  return `<div class="br-section">${powerCmp?`<div class="br-section-title">Tech, Decor &amp; Skin Power</div><div class="br-cmp-list">${powerCmp}</div>`:''}${buffRows?`<div class="br-section-title" style="margin-top:6px">Combat Buffs</div><div class="table-wrap"><table><thead><tr><th>Attribute</th><th class="r">Attacker</th><th class="r">Defender</th></tr></thead><tbody>${buffRows}</tbody></table></div>`:''}</div>`;
+}
+
+function renderCombatModal(){
+  const dlg=$('#combatDialog'),cb=activeCombatReport;
+  if(!dlg||!cb)return;
+  const atk=cb.attacker||{},dfd=cb.defender||{};
+  const bIcon=uiIcon('battle');
+  const tabs=[
+    ['overview','Overview'],
+    ['heroes','Heroes & Gear'],
+    ['troops','Troops & Rounds'],
+    ['drone','Drone & Warplane'],
+    ['tech','Tech & Buffs'],
+  ];
+  let tabBody='';
+  if(activeCombatTab==='overview')tabBody=renderBrOverview(cb);
+  else if(activeCombatTab==='heroes')tabBody=renderBrHeroes(cb);
+  else if(activeCombatTab==='troops')tabBody=renderBrTroops(cb);
+  else if(activeCombatTab==='drone')tabBody=renderBrDrone(cb);
+  else tabBody=renderBrTech(cb);
+
+  const sideCard=(cls,roleLbl,side,isDef)=>{
+    const m0=(side.members||[])[0]||{};
+    return `<div class="br-side-card ${cls}">
+      <div class="br-side-top"><span class="br-side-role">${esc(roleLbl)}</span>${logCoords(side.sid,side.x,side.y)}</div>
+      <div class="br-side-name">${side.tag?`<span class="pill pill-xs">${esc('['+side.tag+']')}</span> `:''}${esc(side.name||'—')}${m0.castle_lv?` <span class="dim small">HQ ${esc(m0.castle_lv)}</span>`:''}</div>
+      <div class="br-side-power">⚡ ${n(side.power,true)} Power · ${n(side.troops)} Troops</div>
+      ${renderTroopBar(side,isDef)}
+      ${renderHeroStrip(side)}
+    </div>`;
+  };
+
+  dlg.innerHTML=`
+    <div class="br-banner ${cb.won?'win':'loss'}">
+      <div class="br-banner-left">
+        ${bIcon?`<img class="br-banner-icon" src="${esc(bIcon)}" alt="">`:''}
+        <div>
+          <h2 id="brTitle" class="br-verdict">${cb.won?esc(t('logs_victory')):esc(t('logs_defeat'))}</h2>
+          <div class="br-sub">
+            <span>${esc(cb.fight_label||'Battle Report')}</span>
+            <span>·</span>
+            <span>${esc(fmtLogTime(cb.ts))} (UTC-2)</span>
+            ${cb.is_pvp?`<span>·</span>${pill(t('logs_pvp'),'pill-xs')}`:''}
+          </div>
+        </div>
+      </div>
+      <button type="button" class="br-close" id="closeCombatDialog" aria-label="${esc(t('close'))}">✕</button>
+    </div>
+    <div class="br-body">
+      <div class="br-vs">
+        ${sideCard('atk',t('logs_attacker'),atk,false)}
+        <div class="br-vs-mid">VS</div>
+        ${sideCard('def',t('logs_defender'),dfd,true)}
+      </div>
+      <div class="br-tabs" role="tablist">${tabs.map(([id,lbl])=>`<button type="button" class="br-tab" role="tab" data-br-tab="${id}" aria-selected="${activeCombatTab===id}">${esc(lbl)}</button>`).join('')}</div>
+      ${tabBody}
+    </div>`;
+}
+
+function openCombatModal(combatId){
+  const cb=(activeLogsMonth?.combats||[]).find(c=>c.id===combatId);
+  if(!cb)return;
+  activeCombatReport=cb;
+  activeCombatTab='overview';
+  activeCombatRound=0;
+  renderCombatModal();
+  const dlg=$('#combatDialog');
+  if(dlg&&!dlg.open)dlg.showModal();
 }
 function formatOplogEvent(op,combatsById){
   const rankLbl=r=>r>=101&&r<=105?`R${r-100}`:String(r??'—');
@@ -302,9 +616,10 @@ function renderLogsTable(){
   const {cat,rows}=filteredLogsRows();
   if(cat==='combats'){
     const body=rows.map(c=>{
-      const opp=c.role==='attack'?c.defender:c.attacker;
-      const vsLabel=`${opp?.tag?`[${esc(opp.tag)}] `:''}${esc(opp?.name||c.fight_label||'—')}`;
-      return `<tr><td class="num small dim">${esc(fmtLogTime(c.ts))}</td><td>${pill(t(c.role==='attack'?'logs_attack':'logs_defense'),c.role==='attack'?'pill-home':'pill-opp')} ${pill(t(c.is_pvp?'logs_pvp':'logs_pve'),'pill-xs')}</td><td>${pill(t(c.won?'logs_victory':'logs_defeat'),c.won?'pill-good':'pill-opp')}</td><td>${logPlayerName(c.reporter_name)} → ${vsLabel}${renderCombatCard(c)}</td><td class="r num">${n(c.enemy_killed)}</td><td class="r num">${n(c.own_lost)}</td></tr>`;
+      const atk=c.attacker||{},dfd=c.defender||{};
+      const atkLbl=`${atk.tag?`[${esc(atk.tag)}] `:''}${logPlayerName(atk.name||'—')}`;
+      const defLbl=`${dfd.tag?`[${esc(dfd.tag)}] `:''}${logPlayerName(dfd.name||c.fight_label||'—')}`;
+      return `<tr class="combat-row" data-open-combat="${esc(c.id)}"><td class="num small dim">${esc(fmtLogTime(c.ts))}</td><td>${pill(t(c.role==='attack'?'logs_attack':'logs_defense'),c.role==='attack'?'pill-home':'pill-opp')} ${pill(t(c.is_pvp?'logs_pvp':'logs_pve'),'pill-xs')}</td><td>${pill(t(c.won?'logs_victory':'logs_defeat'),c.won?'pill-good':'pill-opp')}</td><td><div>${atkLbl} → ${defLbl} <span class="dim small">${esc(c.fight_label||'')}</span></div>${renderCombatCard(c)}</td><td class="r num">${n(c.enemy_killed)}</td><td class="r num">${n(c.own_lost)}</td></tr>`;
     }).join('');
     return `<p class="count" style="margin:0 0 8px">${n(rows.length)} / ${n((activeLogsMonth?.combats||[]).length)}</p>${wrapTable([t('logs_time'),t('logs_category'),t('logs_outcome'),t('logs_event'),{html:esc(t('logs_enemy_killed')),cls:'r'},{html:esc(t('logs_own_lost')),cls:'r'}].map(h=>typeof h==='string'?esc(h):h),body,{label:t('logs_combats'),style:'max-height:75vh'})}`;
   }
@@ -356,10 +671,21 @@ $('#langSelect').addEventListener('change',e=>{lang=e.target.value;persist(STORA
 $('#themeToggle').addEventListener('click',()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';persist(STORAGE_PREFIX+'.theme',document.documentElement.dataset.theme);theme();sync()});
 $('#copyLink').addEventListener('click',async()=>{sync();try{await navigator.clipboard.writeText(location.href);toast(t('copied'))}catch(e){$('#linkText').value=location.href;$('#linkDialog').showModal();$('#linkText').select()}});
 $('#closeLink').addEventListener('click',()=>$('#linkDialog').close());
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.logCat){state.cat=b.dataset.logCat;render()}
-  else if(b.dataset.download){download(b.dataset.download)}
-  else if(b.id==='retry'){render()}
+document.addEventListener('click',e=>{
+  const dlg=$('#combatDialog');
+  if(e.target===dlg){dlg.close();return}
+  const b=e.target.closest('button');
+  if(b){
+    if(b.id==='closeCombatDialog'){dlg?.close();return}
+    if(b.dataset.brTab){activeCombatTab=b.dataset.brTab;renderCombatModal();return}
+    if(b.dataset.brRound!=null){activeCombatRound=Number(b.dataset.brRound)||0;renderCombatModal();return}
+    if(b.dataset.openCombat){openCombatModal(b.dataset.openCombat);return}
+    if(b.dataset.logCat){state.cat=b.dataset.logCat;render();return}
+    else if(b.dataset.download){download(b.dataset.download);return}
+    else if(b.id==='retry'){render();return}
+  }
+  const row=e.target.closest('tr[data-open-combat]');
+  if(row){openCombatModal(row.dataset.openCombat)}
 });
 document.addEventListener('input',e=>{if(e.target.id==='logsSearch'){state.query=e.target.value;logsUpdate()}});
 document.addEventListener('change',e=>{const id=e.target.id;
