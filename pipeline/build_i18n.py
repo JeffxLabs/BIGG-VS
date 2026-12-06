@@ -413,6 +413,60 @@ source_weekly_residual|Weekly snapshot minus Mon–Fri|Instantané hebdomadaire 
 source_capture_log|Capture log|Journal de capture|Журнал захвата|Kayıt günlüğü|Dziennik zapisu|Registro de captura|Registo de captura|Erfassungsprotokoll|캡처 로그|采集日志
 source_legacy_file_times|Legacy file times|Dates des anciens fichiers|Время старых файлов|Eski dosya zamanları|Daty starych plików|Fechas de archivos antiguos|Datas dos ficheiros legados|Zeitstempel alter Dateien|기존 파일 타임스탬프|历史文件时间
 week_by_week|Week by week|Semaine par semaine|По неделям|Haftadan haftaya|Tydzień po tygodniu|Semana a semana|Semana a semana|Woche für Woche|주간 기록|逐周记录
+logs|Logs|Journaux|Журнал|Kayıtlar|Dziennik|Registros|Registos|Protokolle|로그|日志
+logs_all|All|Tous|Все|Tümü|Wszystkie|Todos|Todos|Alle|전체|全部
+logs_war|War|Guerre|Война|Savaş|Wojna|Guerra|Guerra|Krieg|전쟁|战争
+logs_combats|Combat Reports|Rapports de combat|Боевые отчёты|Savaş Raporları|Raporty bojowe|Informes de combate|Relatórios de combate|Kampfberichte|전투 보고서|战报
+logs_members|Members|Membres|Участники|Üyeler|Członkowie|Miembros|Membros|Mitglieder|멤버|成员
+logs_tech|Tech|Tech|Технологии|Teknoloji|Tech|Tecnología|Tecnologia|Forschung|기술|科技
+logs_job|Rank & Roles|Rangs & Rôles|Ранги и роли|Rütbe ve Roller|Rangi i role|Rangos y cargos|Cargos e patentes|Ränge & Ämter|등급 및 직책|阶级与职位
+logs_city|Mecha City|Cité Méca|Меха-город|Meka Şehir|Miasto Mechów|Ciudad Meca|Cidade Meca|Mecha-Stadt|메카 시티|机甲城市
+logs_building|Buildings|Bâtiments|Постройки|Yapılar|Budynki|Edificios|Edifícios|Gebäude|건물|建筑
+logs_month|Month|Mois|Месяц|Ay|Miesiąc|Mes|Mês|Monat|월|月份
+logs_empty|No alliance or combat logs synced yet.|Aucun journal d'alliance ou de combat synchronisé.|Журналы альянса и боёв пока не загружены.|Henüz ittifak veya savaş kaydı senkronize edilmedi.|Brak zsynchronizowanych dzienników sojuszu lub walk.|Aún no hay registros de alianza o combate sincronizados.|Ainda não há registos de aliança ou combate sincronizados.|Noch keine Allianz- oder Kampfprotokolle synchronisiert.|아직 동기화된 연맹 또는 전투 로그가 없습니다.|暂未同步联盟或战斗日志。
+logs_synced|Last synced|Dernière synchro|Обновлено|Son eşitleme|Ostatnia synchr.|Última sincr.|Última sincr.|Zuletzt synchr.|마지막 동기화|最后同步
+logs_report|Battle report|Rapport de combat|Отчёт о бое|Savaş raporu|Raport bojowy|Informe de batalla|Relatório de batalha|Kampfbericht|전투 보고서|战报详情
+logs_hide_report|Hide report|Masquer le rapport|Скрыть отчёт|Raporu gizle|Ukryj raport|Ocultar informe|Ocultar relatório|Bericht ausblenden|보고서 숨기기|收起战报
+logs_attack|Attack|Attaque|Атака|Saldırı|Atak|Ataque|Ataque|Angriff|공격|进攻
+logs_defense|Defense|Défense|Оборона|Savunma|Obrona|Defensa|Defesa|Verteidigung|방어|防守
+logs_victory|Victory|Victoire|Победа|Zafer|Zwycięstwo|Victoria|Vitória|Sieg|승리|胜利
+logs_defeat|Defeat|Défaite|Поражение|Yenilgi|Porażka|Derrota|Derrota|Niederlage|패배|失败
+logs_pvp_only|PvP only|PvP uniquement|Только PvP|Yalnızca PvP|Tylko PvP|Solo PvP|Apenas PvP|Nur PvP|PvP만|仅PvP
+logs_all_battles|All battles|Tous les combats|Все бои|Tüm savaşlar|Wszystkie walki|Todas las batallas|Todas as batalhas|Alle Kämpfe|모든 전투|全部战斗
+logs_enemy_killed|Enemy killed|Ennemis tués|Убито врагов|Öldürülen düşman|Zabici wrogowie|Enemigos muertos|Inimigos mortos|Besiegte Feinde|처치한 적|击杀敌军
+logs_own_lost|Own losses|Pertes alliées|Свои потери|Kayıplar|Własne straty|Bajas propias|Baixas próprias|Eigene Verluste|아군 손실|己方损失
+logs_drill_dead|Drill ground deaths|Morts terrain|Потери плаца|Talim kaybı|Straty na placu|Bajas en campo|Baixas no campo|Exerzierplatz-Verluste|훈련장 전사|演习场阵亡
+logs_hospital_full|Hospital overflow|Débordement hôpital|Переполнение госпиталя|Hastane taşması|Przepełnienie szpitala|Exceso de hospital|Excesso no hospital|Lazarett-Überlauf|병원 초과|医院溢出
+logs_war_battles|War battles|Combats de guerre|Бои альянса|Savaş muharebeleri|Bitwy sojuszu|Batallas de guerra|Batalhas de guerra|Kriegskämpfe|전쟁 전투|战争记录
+logs_roster_events|Roster events|Mouvements|Состав|Kadro olayları|Zmiany składu|Movimientos|Movimentos|Kaderereignisse|멤버 변동|成员变动
+logs_logged_combats|Combat reports|Rapports de combat|Боевые отчёты|Savaş raporları|Raporty bojowe|Informes de combate|Relatórios de batalha|Kampfberichte|전투 보고서|已录战报
+logs_attacker|Attacker|Attaquant|Атакующий|Saldıran|Atakujący|Atacante|Atacante|Angreifer|공격자|进攻方
+logs_defender|Defender|Défenseur|Защитник|Savunan|Obrońca|Defensor|Defensor|Verteidiger|방어자|防守方
+logs_power|Power|Puissance|Сила|Güç|Siła|Poder|Poder|Kampfkraft|전투력|战力
+logs_troops|Troops|Troupes|Войска|Birlikler|Wojska|Tropas|Tropas|Truppen|병력|士兵
+logs_coords|Coords|Coord.|Коорд.|Koord.|Współrz.|Coord.|Coord.|Koord.|좌표|坐标
+logs_outcome|Outcome|Résultat|Исход|Sonuç|Wynik|Resultado|Resultado|Ergebnis|결과|结果
+logs_event|Event|Événement|Событие|Olay|Zdarzenie|Evento|Evento|Ereignis|이벤트|事件
+logs_time|Time (UTC−2)|Heure (UTC−2)|Время (UTC−2)|Saat (UTC−2)|Czas (UTC−2)|Hora (UTC−2)|Hora (UTC−2)|Zeit (UTC−2)|시간 (UTC−2)|时间 (UTC−2)
+logs_category|Category|Catégorie|Категория|Kategori|Kategoria|Categoría|Categoria|Kategorie|카테고리|分类
+logs_download_json|Download JSON|Télécharger JSON|Скачать JSON|JSON indir|Pobierz JSON|Descargar JSON|Descarregar JSON|JSON laden|JSON 다운로드|下载 JSON
+logs_download_csv|Download CSV|Télécharger CSV|Скачать CSV|CSV indir|Pobierz CSV|Descargar CSV|Descarregar CSV|CSV laden|CSV 다운로드|下载 CSV
+logs_pvp|PvP|PvP|PvP|PvP|PvP|PvP|PvP|PvP|PvP|PvP
+logs_pve|PvE|PvE|PvE|PvE|PvE|PvE|PvE|PvE|PvE|PvE
+logs_ev_join|{player} joined the alliance|{player} a rejoint l'alliance|{player} вступил(а) в альянс|{player} ittifaka katıldı|{player} dołączył(a) do sojuszu|{player} se unió a la alianza|{player} entrou na aliança|{player} ist der Allianz beigetreten|{player}님이 연맹에 가입했습니다|{player} 加入了联盟
+logs_ev_quit|{player} left the alliance|{player} a quitté l'alliance|{player} покинул(а) альянс|{player} ittifaktan ayrıldı|{player} opuścił(a) sojusz|{player} dejó la alianza|{player} saiu da aliança|{player} hat die Allianz verlassen|{player}님이 연맹을 탈퇴했습니다|{player} 退出了联盟
+logs_ev_kick|{manager} removed {player}|{manager} a exclu {player}|{manager} исключил(а) {player}|{manager}, {player} adlı oyuncuyu çıkardı|{manager} usunął(ęła) {player}|{manager} expulsó a {player}|{manager} removeu {player}|{manager} hat {player} entfernt|{manager}님이 {player}님을 추방했습니다|{manager} 移除了 {player}
+logs_ev_research|{player} researched {tech}|{player} a recherché {tech}|{player} исследовал(а) {tech}|{player}, {tech} teknolojisini araştırdı|{player} zbadał(a) {tech}|{player} investigó {tech}|{player} pesquisou {tech}|{player} hat {tech} erforscht|{player}님이 {tech} 연구를 진행했습니다|{player} 研究了 {tech}
+logs_ev_recommend|{player} updated tech recommendation: {tech}|{player} a mis à jour la recommandation : {tech}|{player} изменил(а) рекомендацию: {tech}|{player} teknoloji önerisini güncelledi: {tech}|{player} zaktualizował(a) zalecenie: {tech}|{player} actualizó la recomendación: {tech}|{player} atualizou a recomendação: {tech}|{player} hat die Empfehlung aktualisiert: {tech}|{player}님이 추천 기술을 변경했습니다: {tech}|{player} 更新了推荐科技：{tech}
+logs_ev_rank|{manager} changed {player} rank {old_rank} → {rank}|{manager} a changé le rang de {player} : {old_rank} → {rank}|{manager} изменил(а) ранг {player}: {old_rank} → {rank}|{manager}, {player} rütbesini değiştirdi: {old_rank} → {rank}|{manager} zmienił(a) rangę {player}: {old_rank} → {rank}|{manager} cambió el rango de {player}: {old_rank} → {rank}|{manager} alterou a patente de {player}: {old_rank} → {rank}|{manager} änderte Rang von {player}: {old_rank} → {rank}|{manager}님이 {player}님의 등급을 {old_rank} → {rank}(으)로 변경했습니다|{manager} 将 {player} 的阶级从 {old_rank} 变更为 {rank}
+logs_ev_pos|{manager} updated {player} role {old_pos} → {pos}|{manager} a modifié le poste de {player} : {old_pos} → {pos}|{manager} изменил(а) должность {player}: {old_pos} → {pos}|{manager}, {player} görevini değiştirdi: {old_pos} → {pos}|{manager} zmienił(a) rolę {player}: {old_pos} → {pos}|{manager} actualizó el cargo de {player}: {old_pos} → {pos}|{manager} atualizou o cargo de {player}: {old_pos} → {pos}|{manager} änderte Amt von {player}: {old_pos} → {pos}|{manager}님이 {player}님의 직책을 {old_pos} → {pos}(으)로 변경했습니다|{manager} 将 {player} 的职位从 {old_pos} 变更为 {pos}
+logs_ev_city_first|First occupation: {building}|Première occupation : {building}|Первый захват: {building}|İlk işgal: {building}|Pierwsze zajęcie: {building}|Primera ocupación: {building}|Primeira ocupação: {building}|Erstbesetzung: {building}|최초 점령: {building}|首次占领：{building}
+logs_ev_city_occupy|Occupied {building}|A occupé {building}|Захвачено: {building}|{building} işgal edildi|Zajęto: {building}|Ocupado: {building}|Ocupado: {building}|Besetzt: {building}|{building} 점령|占领了 {building}
+logs_ev_city_abandon|{player} abandoned {building}|{player} a abandonné {building}|{player} оставил(а) {building}|{player}, {building} yapısını terk etti|{player} opuścił(a) {building}|{player} abandonó {building}|{player} abandonou {building}|{player} hat {building} aufgegeben|{player}님이 {building}을(를) 포기했습니다|{player} 放弃了 {building}
+logs_ev_city_seized|{union} seized {building}|{union} s'est emparé de {building}|{union} захватил(а) {building}|{union}, {building} yapısını ele geçirdi|{union} przejął(ęła) {building}|{union} capturó {building}|{union} tomou {building}|{union} hat {building} erobert|{union} 연맹이 {building}을(를) 탈취했습니다|{union} 夺取了 {building}
+logs_ev_bld_create|{player} placed {building}|{player} a placé {building}|{player} разместил(а) {building}|{player}, {building} yerleştirdi|{player} postawił(a) {building}|{player} colocó {building}|{player} colocou {building}|{player} hat {building} platziert|{player}님이 {building}을(를) 배치했습니다|{player} 放置了 {building}
+logs_ev_bld_destroy|{player} reclaimed {building}|{player} a récupéré {building}|{player} убрал(а) {building}|{player}, {building} yapısını kaldırdı|{player} odzyskał(a) {building}|{player} retiró {building}|{player} recolheu {building}|{player} hat {building} zurückgeholt|{player}님이 {building}을(를) 회수했습니다|{player} 回收了 {building}
+logs_ev_bld_done|Construction complete: {building}|Construction terminée : {building}|Строительство завершено: {building}|İnşaat tamamlandı: {building}|Budowa ukończona: {building}|Construcción completada: {building}|Construção concluída: {building}|Bau abgeschlossen: {building}|건설 완료: {building}|建造完成：{building}
 vs_week|VS week|Semaine VS|Неделя VS|VS haftası|Tydzień VS|Semana VS|Semana VS|VS-Woche|VS 주간|VS 周
 steady|Steady|Régulier|Ровно|İstikrarlı|Równo|Constante|Constante|Gleichmäßig|꾸준함|稳定
 uneven|Uneven|Irrégulier|Неровно|Dengesiz|Nierówno|Irregular|Irregular|Ungleichmäßig|들쭉날쭉|不均衡

@@ -23,7 +23,7 @@ const exportCode = `window.TEST = {state, overview, members, leaderboards, stage
 assert.match(scripts[1], /\nrender\(\);\n/, 'App startup instrumentation anchor changed');
 const app = scripts[1].replace(/\nrender\(\);\n/, '\n' + exportCode + '\n');
 
-function harness({ query = '', storage = {}, twoWeeks = true, preloadOriginal = true } = {}) {
+function harness({ query = '', storage = {}, twoWeeks = true, preloadOriginal = true, preloadLogs = true } = {}) {
   const nodes = new Map(), errors = [], events = new Map(), requestedScripts = [];
   const location = { search: query, href: 'file://' + root + '/index.html' + query };
   const store = new Map(Object.entries(storage));
@@ -99,6 +99,10 @@ function harness({ query = '', storage = {}, twoWeeks = true, preloadOriginal = 
     context.window.VS_WEEKS[synthetic.summary.id] = synthetic;
   }
   if (!preloadOriginal) delete context.window.VS_WEEKS[first.id];
+  if (preloadLogs) {
+    context.window.VS_LOGS_INDEX = { schema_version: 1, server_id: '117', alliance_id: '31658', alliance_tag: first.home?.tag || 'P1MP', updated_at_utc: null, months: [] };
+    context.window.VS_LOGS_MONTHS = {};
+  }
   run(scripts[0], 'theme prepaint'); run(app, 'dashboard instrumented');
   function completeRealWeek(script) {
     const url = new URL(script.src, location.href);
@@ -115,7 +119,7 @@ const h = harness(), { T, original, synthetic, node } = h;
 let combinations = 0;
 for (const lang of Object.keys(h.context.window.I18N)) {
   T.setLang(lang);
-  for (const view of ['overview', 'record', 'members', 'leaderboards', 'opponent', 'trends', 'stages', 'data']) {
+  for (const view of ['overview', 'record', 'members', 'leaderboards', 'opponent', 'trends', 'logs', 'stages', 'data']) {
     T.state.view = view; T.state.player = ''; T.state.week = original.summary.id;
     await T.render();
     assert.ok(node('#view').innerHTML.length > 100, `${lang}.${view} did not render`);
@@ -293,5 +297,40 @@ assert.notEqual(retried, failed, 'Retry must create a fresh promise');
 assert.equal(retry.requestedScripts.length, 2, 'Retry must create a fresh script');
 retry.completeRealWeek(retry.requestedScripts[1]);
 assert.equal((await retried).summary.id, retry.first.id);
-assert.deepEqual([...h.errors, ...deep.errors, ...stored.errors, ...one.errors, ...lazy.errors, ...retry.errors], []);
+
+const logsH = harness({ preloadLogs: false });
+logsH.T.state.view = 'logs';
+const logsRender = logsH.T.render();
+await Promise.resolve();
+await Promise.resolve();
+assert.equal(logsH.requestedScripts.length, 1, 'Opening logs must lazy-load index.js');
+assert.equal(logsH.requestedScripts[0].src, 'data/logs/index.js');
+const mId = '2026-12';
+logsH.context.window.VS_LOGS_INDEX = { schema_version: 1, server_id: '117', alliance_id: '31658', alliance_tag: logsH.first.home?.tag || 'P1MP', updated_at_utc: '2026-12-06T12:00:00Z', months: [{ month: mId, data_version: 'abc1234567', oplogs: 2, combats: 1, war: 1, members: 1, tech: 0, job: 0, city: 0, building: 0 }] };
+logsH.requestedScripts[0].onload();
+await Promise.resolve();
+assert.equal(logsH.requestedScripts.length, 2, 'Logs view must lazy-load month bundle with version');
+assert.equal(logsH.requestedScripts[1].src, 'data/logs/2026-12.js?v=abc1234567');
+logsH.context.window.VS_LOGS_MONTHS = {
+  [mId]: {
+    schema_version: 1, month: mId, updated_at_utc: '2026-12-06T12:00:00Z',
+    oplogs: [
+      { id: 'op1', cat: 'war', type: 'member_attack', ts: 1796510000000, member: logsH.original.members[0]?.player || 'Jeff', enemy: 'Foe1', enemy_tag: 'DOOM', won: true, def_sid: 119, def_x: 612, def_y: 718, combat_id: 'm:999' },
+      { id: 'op2', cat: 'members', type: 'join', ts: 1796510300000, player: 'Rook' },
+    ],
+    combats: [
+      { id: 'm:999', mail_id: '999', ts: 1796510035000, role: 'attack', won: true, is_pvp: true, reporter_name: logsH.original.members[0]?.player || 'Jeff', enemy_killed: 18420, own_lost: 1200, attacker: { name: 'Jeff', tag: 'P1MP', power: 54000000, troops: 120000, lost: 1200, dead: 310 }, defender: { name: 'Foe1', tag: 'DOOM', sid: 119, x: 612, y: 718, power: 41000000, troops: 110000, lost: 18420, dead: 4200, drill_dead: 14220 } },
+    ],
+  },
+};
+logsH.requestedScripts[1].onload();
+await logsRender;
+assert.ok(logsH.node('#view').innerHTML.includes('Foe1'));
+assert.ok(logsH.node('#view').innerHTML.includes('18,420'));
+assert.ok(logsH.node('#view').innerHTML.includes('Rook'));
+logsH.T.state.logCat = 'combats';
+await logsH.T.render();
+assert.ok(logsH.node('#view').innerHTML.includes('18,420'));
+
+assert.deepEqual([...h.errors, ...deep.errors, ...stored.errors, ...one.errors, ...lazy.errors, ...retry.errors, ...logsH.errors], []);
 console.log(`Site runtime checks passed: ${combinations} view/language combinations, canonical OCR identities, filters, achievements, live scores, records, profiles, deep links, themes and lazy-load recovery.`);
