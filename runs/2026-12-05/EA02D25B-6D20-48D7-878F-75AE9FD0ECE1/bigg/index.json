@@ -1,0 +1,54 @@
+{
+  "accepted": true,
+  "account": "bigg",
+  "capture": {
+    "account": "bigg",
+    "capture_mode": "bridge",
+    "ocr_backend": "bridge-direct",
+    "sealed_at": "2026-12-06T01:00:08.891456+00:00",
+    "site_source_commit": "f7b5a2bf841af71a1b786032c777215000553cd0",
+    "warnings": {
+      "checksum_issues": [
+        {
+          "diff": -3730577,
+          "player": "D\u0e19\u00f4N\u0e19\u212d",
+          "status": "mismatch",
+          "sum_days": 5829693,
+          "tag": "Bigg",
+          "weekly": 2099116
+        },
+        {
+          "diff": -2555769,
+          "player": "JoboL",
+          "status": "mismatch",
+          "sum_days": 3456613,
+          "tag": "Bigg",
+          "weekly": 900844
+        },
+        {
+          "diff": -1669656,
+          "player": "s7r3s",
+          "status": "mismatch",
+          "sum_days": 1781175,
+          "tag": "Bigg",
+          "weekly": 111519
+        }
+      ]
+    },
+    "week": "2026-12-05",
+    "worker_sha256": "4020b05ad959e7ff10ceb01673cf1feb60e63933d153bacd363e43df44b8b2cf",
+    "worker_version": 1
+  },
+  "capture_events": 0,
+  "capture_mode": "bridge",
+  "chunks": [],
+  "evidence_file": "bridge-evidence.json",
+  "job_id": "EA02D25B-6D20-48D7-878F-75AE9FD0ECE1",
+  "purpose": "capture",
+  "requested_accounts": [
+    "bigg",
+    "p1mp"
+  ],
+  "schema_version": 1,
+  "week": "2026-12-05"
+}
