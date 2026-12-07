@@ -89,6 +89,47 @@ if (existsSync(path.join(root, 'logs/index.html'))) {
     for (const [, , url] of urls) assert.equal(new URL(url, 'https://offline.invalid/').searchParams.get('v'), hash(asset), `Stale cache version in logs/index.html for ${ref}; run pipeline/stamp_assets.py`);
   }
 }
+if (existsSync(path.join(root, 'season/index.html'))) {
+  run('season/i18n.js');
+  const { SEASON_I18N, SEASON_LANG_LOCALES, SEASON_LANG_NAMES } = context.window;
+  assert.ok(SEASON_I18N && SEASON_I18N.en, 'window.SEASON_I18N.en must exist');
+  const sKeys = Object.keys(SEASON_I18N.en).sort();
+  assert.deepEqual(Object.keys(SEASON_I18N).sort(), [...languages].sort(), 'Season i18n must support all ten languages');
+  for (const lang of languages) {
+    assert.deepEqual(Object.keys(SEASON_I18N[lang]).sort(), sKeys, `Season i18n keys differ for ${lang}`);
+    assert.ok(SEASON_LANG_LOCALES?.[lang] && SEASON_LANG_NAMES?.[lang], `Missing season locale/name for ${lang}`);
+    for (const k of sKeys) {
+      assert.ok(typeof SEASON_I18N[lang][k] === 'string' && SEASON_I18N[lang][k].trim(), `Empty season translation: ${lang}.${k}`);
+      assert.deepEqual(placeholders(SEASON_I18N[lang][k]), placeholders(SEASON_I18N.en[k]), `Season placeholders differ: ${lang}.${k}`);
+    }
+  }
+  const sHtml = read('season/index.html');
+  for (const match of sHtml.matchAll(/\bdata-i18n(?:-ph|-aria)?\s*=\s*(["'])(.*?)\1/g)) {
+    const k = match[2];
+    if (k.includes('${')) continue;
+    assert.ok(Object.hasOwn(SEASON_I18N.en, k), `Unknown season markup translation key: ${k}`);
+  }
+  let sInline = 0;
+  for (const match of sHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+    if (/\bsrc\s*=/i.test(match[1])) continue;
+    new vm.Script(match[2], { filename: `season/index.html inline script ${++sInline}` });
+  }
+  assert.ok(sInline > 0, 'season/index.html must have inline application scripts');
+  for (const [ref, file] of [['../data/site.js', 'data/site.js'], ['i18n.js', 'season/i18n.js']]) {
+    const escaped = ref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const urls = [...sHtml.matchAll(new RegExp(`(["'])(${escaped}(?:\\?[^"'#]*)?(?:#[^"']*)?)\\1`, 'g'))];
+    assert.ok(urls.length > 0, `season/index.html must load ${ref}`);
+    for (const [, , url] of urls) assert.equal(new URL(url, 'https://offline.invalid/').searchParams.get('v'), hash(file), `Stale cache version in season/index.html for ${ref}; run pipeline/stamp_assets.py`);
+  }
+  if (existsSync(path.join(root, 'data/season/manifest.js'))) {
+    run('data/season/manifest.js');
+    assert.ok(Array.isArray(context.window.SEASON_MANIFEST), 'window.SEASON_MANIFEST must be an array');
+  }
+  if (existsSync(path.join(root, 'data/season/latest.js'))) {
+    run('data/season/latest.js');
+    assert.ok(context.window.SEASON_LATEST?.summary && Array.isArray(context.window.SEASON_LATEST?.members), 'window.SEASON_LATEST must have summary and members');
+  }
+}
 
 assert.ok(Array.isArray(VS_MANIFEST) && VS_MANIFEST.length > 0, 'Manifest must contain at least one week');
 const ids = VS_MANIFEST.map(entry => entry.id);

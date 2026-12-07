@@ -60,6 +60,9 @@ def stamp():
     logs_page = BASE / "logs" / "index.html"
     if logs_page.exists():
         _stamp_file(logs_page, {"../data/site.js": BASE / "data/site.js", "../data/i18n.js": BASE / "data/i18n.js"})
+    season_page = BASE / "season" / "index.html"
+    if season_page.exists():
+        _stamp_file(season_page, {"../data/site.js": BASE / "data/site.js", "i18n.js": BASE / "season/i18n.js"})
     return versions
 
 

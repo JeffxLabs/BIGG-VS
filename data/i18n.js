@@ -395,7 +395,8 @@ window.I18N = {
     "prior_note": "Carried-forward [{tag}] records reflect past performance only; [{home}] weekly results are unchanged.",
     "pi_prior_record": "Carried forward from [{tag}]: met quota in {met} of {weeks} weeks (avg {avg}).",
     "pi_prior_same_week": "Scored {pts} in [{tag}] during the week of {date} before merging into [{home}].",
-    "alliance_col": "Alliance"
+    "alliance_col": "Alliance",
+    "season_tracker": "Season"
   },
   "fr": {
     "overview": "Aperçu",
@@ -792,7 +793,8 @@ window.I18N = {
     "prior_note": "Les résultats transférés de [{tag}] ne reflètent que le passé ; les totaux de [{home}] restent inchangés.",
     "pi_prior_record": "Transféré de [{tag}] : objectif atteint {met} sur {weeks} semaines (moy. {avg}).",
     "pi_prior_same_week": "A marqué {pts} chez [{tag}] la semaine du {date} avant de rejoindre [{home}].",
-    "alliance_col": "Alliance"
+    "alliance_col": "Alliance",
+    "season_tracker": "Saison"
   },
   "ru": {
     "overview": "Обзор",
@@ -1189,7 +1191,8 @@ window.I18N = {
     "prior_note": "Перенесённые данные [{tag}] показывают прошлую статистику; итоги [{home}] не изменены.",
     "pi_prior_record": "Перенесено из [{tag}]: норма выполнена в {met} из {weeks} нед. (средн. {avg}).",
     "pi_prior_same_week": "Набрал(а) {pts} в [{tag}] за неделю {date} перед переходом в [{home}].",
-    "alliance_col": "Альянс"
+    "alliance_col": "Альянс",
+    "season_tracker": "Сезон"
   },
   "tr": {
     "overview": "Genel bakış",
@@ -1586,7 +1589,8 @@ window.I18N = {
     "prior_note": "Aktarılan [{tag}] kayıtları yalnızca geçmiş performansı gösterir; [{home}] haftalık sonuçları değişmez.",
     "pi_prior_record": "[{tag}] geçmişi: {weeks} haftanın {met} haftasında hedefe ulaştı (ort. {avg}).",
     "pi_prior_same_week": "[{home}] ittifakına katılmadan önce {date} haftasında [{tag}] için {pts} puan aldı.",
-    "alliance_col": "İttifak"
+    "alliance_col": "İttifak",
+    "season_tracker": "Sezon"
   },
   "pl": {
     "overview": "Przegląd",
@@ -1983,7 +1987,8 @@ window.I18N = {
     "prior_note": "Przeniesione wyniki [{tag}] pokazują dawną formę; wyniki tygodnia [{home}] są bez zmian.",
     "pi_prior_record": "Przeniesione z [{tag}]: cel w {met} z {weeks} tyg. (śr. {avg}).",
     "pi_prior_same_week": "Zdobył(a) {pts} w [{tag}] w tygodniu {date} przed przejściem do [{home}].",
-    "alliance_col": "Sojusz"
+    "alliance_col": "Sojusz",
+    "season_tracker": "Sezon"
   },
   "es": {
     "overview": "Resumen",
@@ -2380,7 +2385,8 @@ window.I18N = {
     "prior_note": "Los registros de [{tag}] muestran solo el rendimiento previo; los resultados de [{home}] no cambian.",
     "pi_prior_record": "Transferido desde [{tag}]: cumplió en {met} de {weeks} semanas (prom. {avg}).",
     "pi_prior_same_week": "Consiguió {pts} en [{tag}] la semana del {date} antes de unirse a [{home}].",
-    "alliance_col": "Alianza"
+    "alliance_col": "Alianza",
+    "season_tracker": "Temporada"
   },
   "pt": {
     "overview": "Visão geral",
@@ -2777,7 +2783,8 @@ window.I18N = {
     "prior_note": "Os registos de [{tag}] refletem apenas o histórico; os resultados de [{home}] mantêm-se.",
     "pi_prior_record": "Transferido de [{tag}]: meta em {met} de {weeks} semanas (méd. {avg}).",
     "pi_prior_same_week": "Pontuou {pts} em [{tag}] na semana de {date} antes de se juntar a [{home}].",
-    "alliance_col": "Aliança"
+    "alliance_col": "Aliança",
+    "season_tracker": "Temporada"
   },
   "de": {
     "overview": "Übersicht",
@@ -3174,7 +3181,8 @@ window.I18N = {
     "prior_note": "Übertragene [{tag}]-Daten zeigen nur frühere Leistungen; [{home}]-Wochenergebnisse sind unverändert.",
     "pi_prior_record": "Aus [{tag}] übertragen: Soll in {met} von {weeks} Wochen erfüllt (Ø {avg}).",
     "pi_prior_same_week": "Erzielte in der Woche {date} {pts} bei [{tag}] vor dem Wechsel zu [{home}].",
-    "alliance_col": "Allianz"
+    "alliance_col": "Allianz",
+    "season_tracker": "Saison"
   },
   "ko": {
     "overview": "개요",
@@ -3571,7 +3579,8 @@ window.I18N = {
     "prior_note": "이관된 [{tag}] 기록은 과거 성과 참고용이며 [{home}] 주간 결과에는 영향이 없습니다.",
     "pi_prior_record": "[{tag}] 이전 기록: {weeks}주 중 {met}주 목표 달성(평균 {avg}).",
     "pi_prior_same_week": "[{home}] 합류 전 {date} 주차 [{tag}]에서 {pts}점을 기록했습니다.",
-    "alliance_col": "연맹"
+    "alliance_col": "연맹",
+    "season_tracker": "시즌"
   },
   "zh": {
     "overview": "概览",
@@ -3968,7 +3977,8 @@ window.I18N = {
     "prior_note": "转入的 [{tag}] 记录仅用于反映过往表现，不会改变 [{home}] 的每周战绩。",
     "pi_prior_record": "来自 [{tag}] 的过往记录：{weeks} 周内达标 {met} 周（均分 {avg}）。",
     "pi_prior_same_week": "在并入 [{home}] 前，于 {date} 当周在 [{tag}] 取得了 {pts} 分。",
-    "alliance_col": "联盟"
+    "alliance_col": "联盟",
+    "season_tracker": "赛季"
   }
 };
 window.LANG_LOCALES = {"en": "en-US", "fr": "fr-FR", "ru": "ru-RU", "tr": "tr-TR", "pl": "pl-PL", "es": "es-ES", "pt": "pt-PT", "de": "de-DE", "ko": "ko-KR", "zh": "zh-CN"};

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="data/site.js?v=c89d64e193"></script><script src="data/i18n.js?v=8740b26f82"></script>
+<script src="data/site.js?v=c89d64e193"></script><script src="data/i18n.js?v=af97016eb8"></script>
 <script src="data/manifest.js?v=16658f0bfa"></script>
 <script src="data/stages.js?v=a300e519b5"></script>
 <script src="data/prior_history.js?v=06c53df0f9"></script>
@@ -433,6 +433,7 @@ th.prior-col{background:color-mix(in srgb,var(--rare) 8%,var(--surface-2))}
   <div class="controls">
     <label class="sr-only" for="weekSelect" data-i18n="week">Week</label>
     <select id="weekSelect" class="select" data-i18n-aria="week"></select>
+    <a class="btn nav-season" href="season/" data-i18n="season_tracker">Season</a>
     <div class="search">
       <label class="sr-only" for="globalSearch" data-i18n="search">Search players</label>
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -448,7 +449,7 @@ th.prior-col{background:color-mix(in srgb,var(--rare) 8%,var(--surface-2))}
 <div class="wrap event-bar" id="eventBar"></div>
 <nav class="tabs-bar" aria-label="VS"><div class="wrap"><div id="viewTabs" class="tabs" role="tablist"></div></div></nav>
 <main id="main" class="wrap" tabindex="-1"><div id="view" role="tabpanel" aria-live="polite"></div></main>
-<footer><div class="wrap"><span data-i18n="footer"></span> <a id="repoLink" href="https://github.com/JeffxLabs">JeffxLabs</a> · <a href="https://jeffxlabs.github.io/ZR-S117-Capitol/">S117 Capitol Intel</a> · <a href="logs/" data-i18n="logs">Logs</a></div></footer>
+<footer><div class="wrap"><span data-i18n="footer"></span> <a id="repoLink" href="https://github.com/JeffxLabs">JeffxLabs</a> · <a href="season/" data-i18n="season_tracker">Season</a> · <a href="https://jeffxlabs.github.io/ZR-S117-Capitol/">S117 Capitol Intel</a> · <a href="logs/" data-i18n="logs">Logs</a></div></footer>
 <dialog id="profile" aria-labelledby="profileTitle"><div id="profileBody"></div></dialog>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><h2 id="linkTitle" data-i18n="copy_manual"></h2><input id="linkText" class="input" readonly style="width:100%"><p></p><button id="closeLink" class="btn" data-i18n="close"></button></dialog>
 <dialog id="avatarLightbox" class="av-lightbox" aria-labelledby="avatarLightboxName"><div class="av-lb-card"><button type="button" id="closeAvatarLightbox" class="icon-btn av-lb-close" aria-label="Close">✕</button><img id="avatarLightboxImg" class="av-lb-img" alt=""><div id="avatarLightboxName" class="av-lb-name"></div><div id="avatarLightboxSub" class="av-lb-sub"></div></div></dialog>
