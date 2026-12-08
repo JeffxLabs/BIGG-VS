@@ -1,0 +1,36 @@
+{
+  "tabs": {
+    "mon": {
+      "tab": "mon",
+      "capture_mode": "bridge",
+      "rows": 179,
+      "unresolved": {},
+      "captured_at": "2026-12-08T07:00:14-02:00"
+    }
+  },
+  "week": "2026-12-12",
+  "profile": "bigg",
+  "device": "127.0.0.1:5555",
+  "capture_mode": "bridge",
+  "ok": true,
+  "roster": {
+    "count": 99,
+    "source": "query_public_info+memberDic",
+    "captured_at": "2026-12-08T07:00:14-02:00",
+    "snapshot_day": "tue",
+    "with_join_time": 99
+  },
+  "season_contribution": {
+    "status": "captured",
+    "snapshot_id": "2026-12-08",
+    "prev_snapshot_id": "2026-12-07",
+    "data_version": "190d116334",
+    "active_overall": 99,
+    "roster_count": 99,
+    "total_overall": 8840300,
+    "available_spoils": 10,
+    "distributed_spoils_total": 0,
+    "spoils_logs_count": 0,
+    "captured_at": "2026-12-08T07:00:14-02:00"
+  }
+}

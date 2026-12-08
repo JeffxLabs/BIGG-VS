@@ -29,5 +29,36 @@ window.VS_MANIFEST = [
     ],
     "captured_at_approximate": false,
     "data_version": "e2d0e8fa51"
+  },
+  {
+    "id": "2026-12-12",
+    "home": {
+      "tag": "Bigg",
+      "name": "Бароны",
+      "server": "S117"
+    },
+    "opponent": {
+      "tag": "RGK",
+      "name": "Ragnarek",
+      "server": "S116"
+    },
+    "status": "in_progress",
+    "score": {
+      "home": 1,
+      "opp": 0
+    },
+    "decided": null,
+    "weekly_points": {
+      "home": 796433908,
+      "opp": 487321977
+    },
+    "members": 99,
+    "captured_at_server": "2026-12-08T07:00:14-02:00",
+    "capture_window_server": [
+      "2026-12-08T07:00:14-02:00",
+      "2026-12-08T07:00:14-02:00"
+    ],
+    "captured_at_approximate": false,
+    "data_version": "995ee01452"
   }
 ];
