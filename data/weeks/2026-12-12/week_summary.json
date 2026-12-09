@@ -12,10 +12,10 @@
   },
   "status": "in_progress",
   "live_tabs": [],
-  "captured_at_server": "2026-12-08T07:00:14-02:00",
+  "captured_at_server": "2026-12-09T07:01:52-02:00",
   "capture_window_server": [
     "2026-12-08T07:00:14-02:00",
-    "2026-12-08T07:00:14-02:00"
+    "2026-12-09T07:01:52-02:00"
   ],
   "captured_at_approximate": false,
   "snapshots": {
@@ -23,38 +23,44 @@
       "at": "2026-12-08T07:00:14-02:00",
       "source": "capture log",
       "approximate": false
+    },
+    "tue": {
+      "at": "2026-12-09T07:01:52-02:00",
+      "source": "capture log",
+      "approximate": false
     }
   },
   "score": {
-    "home": 1,
+    "home": 3,
     "opp": 0
   },
-  "wins_remaining": 12,
+  "wins_remaining": 10,
   "decided": null,
   "leading_live": {},
   "total_wins": 13,
   "wins_to_clinch": 7,
   "weekly_points": {
-    "home": 796433908,
-    "opp": 487321977
+    "home": 1390383100,
+    "opp": 907801298
   },
   "official_points": null,
   "quota": 11400000,
   "home_quota": {
-    "met": 22,
-    "near": 4,
-    "below": 73,
+    "met": 52,
+    "near": 1,
+    "below": 46,
     "members": 99,
     "left": 0,
-    "zero_points": 1,
+    "zero_points": 0,
     "new_members": 0
   },
   "roster": {
     "members": 99,
     "source": "query_public_info+memberDic",
-    "captured_at_server": "2026-12-08T07:00:14-02:00",
+    "captured_at_server": "2026-12-09T07:01:52-02:00",
     "snapshot_days": [
-      "tue"
+      "tue",
+      "wed"
     ]
   },
   "stages": [
@@ -87,18 +93,26 @@
       "day": "tue",
       "stage": 2,
       "wins": 2,
-      "status": "pending",
-      "home_points": 0,
-      "opp_points": 0,
-      "home_players": 0,
-      "opp_players": 0,
-      "winner": null,
-      "margin": 0,
-      "home_share": null,
-      "home_top10_share": null,
-      "home_median": 0,
-      "mvp_home": null,
-      "mvp_opp": null
+      "status": "final",
+      "home_points": 593949192,
+      "opp_points": 420479321,
+      "home_players": 98,
+      "opp_players": 84,
+      "winner": "home",
+      "margin": 173469871,
+      "home_share": 58.55,
+      "home_top10_share": 21.4,
+      "home_median": 5160099,
+      "mvp_home": {
+        "player": "TonyLoco",
+        "points": 17041997,
+        "rank": 2
+      },
+      "mvp_opp": {
+        "player": "Неocпoримый",
+        "points": 18260712,
+        "rank": 1
+      }
     },
     {
       "day": "wed",
@@ -181,7 +195,7 @@
         "live": false
       },
       "tue": {
-        "rows": 0,
+        "rows": 182,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -226,7 +240,7 @@
         "live": false
       },
       "week": {
-        "rows": 179,
+        "rows": 183,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -236,7 +250,7 @@
       }
     },
     "checksum": {
-      "exact": 180
+      "exact": 183
     },
     "checksum_issues": []
   },
