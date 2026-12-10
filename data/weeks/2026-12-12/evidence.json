@@ -1,21 +1,22 @@
 {
   "accepted": true,
   "account": "bigg",
-  "archive_commit": "e7ba4ff94b25d54855b93e2e6629c54d9bc6094a",
-  "archive_path": "runs/2026-12-12/140FD942-1417-4585-A773-367262E3AEEF/bigg",
+  "archive_commit": "fc94a082500327753378716cb7b3c2c42bf5e355",
+  "archive_path": "runs/2026-12-12/1954C58E-CD1B-4619-BF46-CAADEFB17BD3/bigg",
   "capture": {
     "account": "bigg",
     "capture_mode": "bridge",
     "captured_tabs": [
-      "tue"
+      "wed"
     ],
     "ocr_backend": "bridge-direct",
     "partial_week": true,
-    "sealed_at": "2026-12-09T09:01:52.739411+00:00",
-    "site_source_commit": "eb1389693747cf2867de1172a8832f41d36372a0",
+    "sealed_at": "2026-12-10T09:00:14.593720+00:00",
+    "site_source_commit": "c7aa87e2b55767eca7291ba6cf97fef2caaef425",
     "verified_tabs": [
       "mon",
-      "tue"
+      "tue",
+      "wed"
     ],
     "week": "2026-12-12",
     "worker_sha256": "8dfdf32b1727ad8855ccc41751f70100661da58f095d2d89e4047be3a3a2a534",
@@ -25,7 +26,7 @@
   "capture_mode": "bridge",
   "chunks": [],
   "evidence_file": "bridge-evidence.json",
-  "job_id": "140FD942-1417-4585-A773-367262E3AEEF",
+  "job_id": "1954C58E-CD1B-4619-BF46-CAADEFB17BD3",
   "purpose": "capture",
   "repository": "git@github.com:JeffxLabs/BIGG-VS.git",
   "requested_accounts": [

@@ -3,15 +3,15 @@
     "name": "Бароны",
     "serverId": "117",
     "tag": "Bigg",
-    "todayScore": 316123739,
+    "todayScore": 669152836,
     "unionId": "31818",
-    "unionScore": 3
+    "unionScore": 5
   },
   "bridge_opponent": {
     "name": "Ragnarek",
     "serverId": "116",
     "tag": "RGK",
-    "todayScore": 197421895,
+    "todayScore": 406790108,
     "unionId": "32011",
     "unionScore": 0
   },
@@ -45,6 +45,21 @@
       "winnerScore": 593949192,
       "winnerTag": "Bigg",
       "winnerUnionId": "31818"
+    },
+    {
+      "activityId": 580010301,
+      "day": 3,
+      "loserScore": 411167800,
+      "mvpPlayer": "stillalive",
+      "mvpPlayerId": "126378901620",
+      "mvpScore": 25588339,
+      "mvpUnionId": "32011",
+      "opponentScore": 411167800,
+      "ownScore": 611589449,
+      "winner": "own",
+      "winnerScore": 611589449,
+      "winnerTag": "Bigg",
+      "winnerUnionId": "31818"
     }
   ],
   "daily_stages": [
@@ -63,6 +78,15 @@
       "wins_awarded": 2,
       "home_points": 593949192,
       "opp_points": 420479321,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "wed",
+      "stage_num": 3,
+      "wins_awarded": 2,
+      "home_points": 611589449,
+      "opp_points": 411167800,
       "winner": "home",
       "source": "bridge_daily_battle_info"
     }
