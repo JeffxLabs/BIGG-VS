@@ -1,0 +1,36 @@
+{
+  "accepted": true,
+  "account": "bigg",
+  "capture": {
+    "account": "bigg",
+    "capture_mode": "bridge",
+    "captured_tabs": [
+      "thu"
+    ],
+    "ocr_backend": "bridge-direct",
+    "partial_week": true,
+    "sealed_at": "2026-12-11T09:00:28.873990+00:00",
+    "site_source_commit": "bead315454134a903a5f0f444f43e7c69d8f326b",
+    "verified_tabs": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
+    ],
+    "week": "2026-12-12",
+    "worker_sha256": "8dfdf32b1727ad8855ccc41751f70100661da58f095d2d89e4047be3a3a2a534",
+    "worker_version": 1
+  },
+  "capture_events": 0,
+  "capture_mode": "bridge",
+  "chunks": [],
+  "evidence_file": "bridge-evidence.json",
+  "job_id": "77854B40-62DD-4ED7-BAE5-6CFFEFF9050D",
+  "purpose": "capture",
+  "requested_accounts": [
+    "bigg",
+    "p1mp"
+  ],
+  "schema_version": 1,
+  "week": "2026-12-12"
+}
