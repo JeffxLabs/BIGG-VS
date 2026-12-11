@@ -26,7 +26,7 @@
       "capture_mode": "bridge",
       "rows": 179,
       "unresolved": {},
-      "captured_at": "2026-12-11T01:46:32-02:00"
+      "captured_at": "2026-12-11T07:00:28-02:00"
     }
   },
   "week": "2026-12-12",
@@ -37,7 +37,7 @@
   "roster": {
     "count": 100,
     "source": "query_public_info+memberDic",
-    "captured_at": "2026-12-11T01:46:32-02:00",
+    "captured_at": "2026-12-11T07:00:28-02:00",
     "snapshot_day": "fri",
     "with_join_time": 100
   },
@@ -45,13 +45,13 @@
     "status": "captured",
     "snapshot_id": "2026-12-11",
     "prev_snapshot_id": "2026-12-10",
-    "data_version": "473eace0c5",
+    "data_version": "03465bf958",
     "active_overall": 100,
     "roster_count": 100,
-    "total_overall": 21893700,
-    "available_spoils": 135,
-    "distributed_spoils_total": 0,
-    "spoils_logs_count": 0,
-    "captured_at": "2026-12-11T01:46:32-02:00"
+    "total_overall": 22702800,
+    "available_spoils": 122,
+    "distributed_spoils_total": 13,
+    "spoils_logs_count": 1,
+    "captured_at": "2026-12-11T07:00:28-02:00"
   }
 }

@@ -1,0 +1,270 @@
+{
+  "id": "2026-12-12",
+  "home": {
+    "tag": "Bigg",
+    "name": "Бароны",
+    "server": "S117"
+  },
+  "opponent": {
+    "tag": "BiGG",
+    "name": "StormVanguar",
+    "server": "S116"
+  },
+  "status": "in_progress",
+  "live_tabs": [],
+  "captured_at_server": "2026-12-11T07:00:28-02:00",
+  "capture_window_server": [
+    "2026-12-08T07:00:14-02:00",
+    "2026-12-11T07:00:28-02:00"
+  ],
+  "captured_at_approximate": false,
+  "snapshots": {
+    "mon": {
+      "at": "2026-12-08T07:00:14-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "tue": {
+      "at": "2026-12-09T07:01:52-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "wed": {
+      "at": "2026-12-10T07:00:14-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "thu": {
+      "at": "2026-12-11T07:00:28-02:00",
+      "source": "capture log",
+      "approximate": false
+    }
+  },
+  "score": {
+    "home": 7,
+    "opp": 0
+  },
+  "wins_remaining": 6,
+  "decided": "home",
+  "leading_live": {},
+  "total_wins": 13,
+  "wins_to_clinch": 7,
+  "weekly_points": {
+    "home": 10532933,
+    "opp": 3351346917
+  },
+  "official_points": null,
+  "quota": 11400000,
+  "home_quota": {
+    "met": 0,
+    "near": 0,
+    "below": 100,
+    "members": 100,
+    "left": 0,
+    "zero_points": 98,
+    "new_members": 1
+  },
+  "roster": {
+    "members": 100,
+    "source": "query_public_info+memberDic",
+    "captured_at_server": "2026-12-11T07:00:28-02:00",
+    "snapshot_days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ]
+  },
+  "stages": [
+    {
+      "day": "mon",
+      "stage": 1,
+      "wins": 1,
+      "status": "final",
+      "home_points": 805653208,
+      "opp_points": 487321977,
+      "home_players": 98,
+      "opp_players": 0,
+      "winner": "home",
+      "margin": 318331231,
+      "home_share": 62.31,
+      "home_top10_share": 26.4,
+      "home_median": 6223396,
+      "mvp_home": {
+        "player": "Badhead",
+        "points": 30813808,
+        "rank": 1
+      },
+      "mvp_opp": null
+    },
+    {
+      "day": "tue",
+      "stage": 2,
+      "wins": 2,
+      "status": "final",
+      "home_points": 593949192,
+      "opp_points": 420479321,
+      "home_players": 98,
+      "opp_players": 0,
+      "winner": "home",
+      "margin": 173469871,
+      "home_share": 58.55,
+      "home_top10_share": 21.4,
+      "home_median": 5160099,
+      "mvp_home": {
+        "player": "TonyLoco",
+        "points": 17041997,
+        "rank": 2
+      },
+      "mvp_opp": null
+    },
+    {
+      "day": "wed",
+      "stage": 3,
+      "wins": 2,
+      "status": "final",
+      "home_points": 611589449,
+      "opp_points": 411167800,
+      "home_players": 98,
+      "opp_players": 0,
+      "winner": "home",
+      "margin": 200421649,
+      "home_share": 59.8,
+      "home_top10_share": 24.7,
+      "home_median": 5436554,
+      "mvp_home": {
+        "player": "Hodjachij",
+        "points": 23368491,
+        "rank": 2
+      },
+      "mvp_opp": null
+    },
+    {
+      "day": "thu",
+      "stage": 4,
+      "wins": 2,
+      "status": "final",
+      "home_points": 1359907301,
+      "opp_points": 790386385,
+      "home_players": 0,
+      "opp_players": 97,
+      "winner": "home",
+      "margin": 569520916,
+      "home_share": 63.24,
+      "home_top10_share": 0.0,
+      "home_median": 0,
+      "mvp_home": null,
+      "mvp_opp": {
+        "player": "JSP🦾",
+        "points": 44020356,
+        "rank": 1
+      }
+    },
+    {
+      "day": "fri",
+      "stage": 5,
+      "wins": 2,
+      "status": "pending",
+      "home_points": 0,
+      "opp_points": 0,
+      "home_players": 0,
+      "opp_players": 0,
+      "winner": null,
+      "margin": 0,
+      "home_share": null,
+      "home_top10_share": null,
+      "home_median": 0,
+      "mvp_home": null,
+      "mvp_opp": null
+    },
+    {
+      "day": "sat",
+      "stage": 6,
+      "wins": 4,
+      "status": "pending",
+      "home_points": 0,
+      "opp_points": 0,
+      "home_players": 0,
+      "opp_players": 0,
+      "winner": null,
+      "margin": 0,
+      "home_share": null,
+      "home_top10_share": null,
+      "home_median": 0,
+      "mvp_home": null,
+      "mvp_opp": null
+    }
+  ],
+  "integrity": {
+    "tabs": {
+      "mon": {
+        "rows": 179,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "tue": {
+        "rows": 182,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "wed": {
+        "rows": 182,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "thu": {
+        "rows": 179,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "fri": {
+        "rows": 0,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "sat": {
+        "rows": 0,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "week": {
+        "rows": 187,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      }
+    },
+    "checksum": {
+      "exact": 197
+    },
+    "checksum_issues": []
+  },
+  "notes": []
+}

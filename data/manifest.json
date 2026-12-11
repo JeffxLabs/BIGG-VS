@@ -53,12 +53,12 @@
       "opp": 3351346917
     },
     "members": 100,
-    "captured_at_server": "2026-12-11T01:46:32-02:00",
+    "captured_at_server": "2026-12-11T07:00:28-02:00",
     "capture_window_server": [
       "2026-12-08T07:00:14-02:00",
-      "2026-12-11T01:46:32-02:00"
+      "2026-12-11T07:00:28-02:00"
     ],
     "captured_at_approximate": false,
-    "data_version": "87ba898469"
+    "data_version": "4b1f9f5ba9"
   }
 ]
