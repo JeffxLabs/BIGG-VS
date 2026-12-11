@@ -38,27 +38,27 @@ window.VS_MANIFEST = [
       "server": "S117"
     },
     "opponent": {
-      "tag": "RGK",
-      "name": "Ragnarek",
+      "tag": "BiGG",
+      "name": "StormVanguar",
       "server": "S116"
     },
     "status": "in_progress",
     "score": {
-      "home": 5,
+      "home": 7,
       "opp": 0
     },
-    "decided": null,
+    "decided": "home",
     "weekly_points": {
-      "home": 2001972549,
-      "opp": 1318106432
+      "home": 10532933,
+      "opp": 3351346917
     },
     "members": 100,
-    "captured_at_server": "2026-12-10T07:00:14-02:00",
+    "captured_at_server": "2026-12-11T01:46:32-02:00",
     "capture_window_server": [
       "2026-12-08T07:00:14-02:00",
-      "2026-12-10T07:00:14-02:00"
+      "2026-12-11T01:46:32-02:00"
     ],
     "captured_at_approximate": false,
-    "data_version": "6a3f164a91"
+    "data_version": "87ba898469"
   }
 ];

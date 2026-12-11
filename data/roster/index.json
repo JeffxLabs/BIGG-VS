@@ -1,18 +1,19 @@
 {
   "schema_version": 1,
-  "alliance_tag": "Bigg",
-  "alliance_name": "Бароны",
+  "alliance_tag": "BiGG",
+  "alliance_name": "StormVanguar",
   "alliance_id": "31818",
   "server_id": "117",
   "latest": "data/roster/latest.json",
   "latest_csv": "data/roster/latest.csv",
-  "updated_at_server": "2026-12-10T07:00:14-02:00",
+  "updated_at_server": "2026-12-11T01:46:32-02:00",
   "member_count": 100,
-  "total_battle_power": 5359414537,
+  "total_battle_power": 5476145440,
   "history": [
     "2026-12-05",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ]
 }

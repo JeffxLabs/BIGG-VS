@@ -32,7 +32,18 @@
       "device": "127.0.0.1:5555",
       "profile": "bigg",
       "capture_mode": "bridge"
+    },
+    {
+      "started_server": "2026-12-11T01:46:20-02:00",
+      "ended_server": "2026-12-11T01:46:32-02:00",
+      "started_utc": "2026-12-11T03:46:20+00:00",
+      "tabs": [
+        "thu"
+      ],
+      "device": "127.0.0.1:5555",
+      "profile": "bigg",
+      "capture_mode": "bridge"
     }
   ],
-  "last_capture_server": "2026-12-10T07:00:14-02:00"
+  "last_capture_server": "2026-12-11T01:46:32-02:00"
 }

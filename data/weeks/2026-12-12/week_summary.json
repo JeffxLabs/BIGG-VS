@@ -6,16 +6,16 @@
     "server": "S117"
   },
   "opponent": {
-    "tag": "RGK",
-    "name": "Ragnarek",
+    "tag": "BiGG",
+    "name": "StormVanguar",
     "server": "S116"
   },
   "status": "in_progress",
   "live_tabs": [],
-  "captured_at_server": "2026-12-10T07:00:14-02:00",
+  "captured_at_server": "2026-12-11T01:46:32-02:00",
   "capture_window_server": [
     "2026-12-08T07:00:14-02:00",
-    "2026-12-10T07:00:14-02:00"
+    "2026-12-11T01:46:32-02:00"
   ],
   "captured_at_approximate": false,
   "snapshots": {
@@ -33,40 +33,46 @@
       "at": "2026-12-10T07:00:14-02:00",
       "source": "capture log",
       "approximate": false
+    },
+    "thu": {
+      "at": "2026-12-11T01:46:32-02:00",
+      "source": "capture log",
+      "approximate": false
     }
   },
   "score": {
-    "home": 5,
+    "home": 7,
     "opp": 0
   },
-  "wins_remaining": 8,
-  "decided": null,
+  "wins_remaining": 6,
+  "decided": "home",
   "leading_live": {},
   "total_wins": 13,
   "wins_to_clinch": 7,
   "weekly_points": {
-    "home": 2001972549,
-    "opp": 1318106432
+    "home": 10532933,
+    "opp": 3351346917
   },
   "official_points": null,
   "quota": 11400000,
   "home_quota": {
-    "met": 76,
-    "near": 2,
-    "below": 22,
+    "met": 0,
+    "near": 0,
+    "below": 100,
     "members": 100,
     "left": 0,
-    "zero_points": 1,
+    "zero_points": 98,
     "new_members": 1
   },
   "roster": {
     "members": 100,
     "source": "query_public_info+memberDic",
-    "captured_at_server": "2026-12-10T07:00:14-02:00",
+    "captured_at_server": "2026-12-11T01:46:32-02:00",
     "snapshot_days": [
       "tue",
       "wed",
-      "thu"
+      "thu",
+      "fri"
     ]
   },
   "stages": [
@@ -78,7 +84,7 @@
       "home_points": 805653208,
       "opp_points": 487321977,
       "home_players": 98,
-      "opp_players": 81,
+      "opp_players": 0,
       "winner": "home",
       "margin": 318331231,
       "home_share": 62.31,
@@ -89,11 +95,7 @@
         "points": 30813808,
         "rank": 1
       },
-      "mvp_opp": {
-        "player": "Брюля",
-        "points": 18345188,
-        "rank": 7
-      }
+      "mvp_opp": null
     },
     {
       "day": "tue",
@@ -103,7 +105,7 @@
       "home_points": 593949192,
       "opp_points": 420479321,
       "home_players": 98,
-      "opp_players": 84,
+      "opp_players": 0,
       "winner": "home",
       "margin": 173469871,
       "home_share": 58.55,
@@ -114,11 +116,7 @@
         "points": 17041997,
         "rank": 2
       },
-      "mvp_opp": {
-        "player": "Неocпoримый",
-        "points": 18260712,
-        "rank": 1
-      }
+      "mvp_opp": null
     },
     {
       "day": "wed",
@@ -128,7 +126,7 @@
       "home_points": 611589449,
       "opp_points": 411167800,
       "home_players": 98,
-      "opp_players": 84,
+      "opp_players": 0,
       "winner": "home",
       "margin": 200421649,
       "home_share": 59.8,
@@ -139,28 +137,28 @@
         "points": 23368491,
         "rank": 2
       },
-      "mvp_opp": {
-        "player": "stillalive",
-        "points": 25588339,
-        "rank": 1
-      }
+      "mvp_opp": null
     },
     {
       "day": "thu",
       "stage": 4,
       "wins": 2,
-      "status": "pending",
-      "home_points": 0,
-      "opp_points": 0,
+      "status": "final",
+      "home_points": 1359907301,
+      "opp_points": 790386385,
       "home_players": 0,
-      "opp_players": 0,
-      "winner": null,
-      "margin": 0,
-      "home_share": null,
-      "home_top10_share": null,
+      "opp_players": 97,
+      "winner": "home",
+      "margin": 569520916,
+      "home_share": 63.24,
+      "home_top10_share": 0.0,
       "home_median": 0,
       "mvp_home": null,
-      "mvp_opp": null
+      "mvp_opp": {
+        "player": "JSP🦾",
+        "points": 44020356,
+        "rank": 1
+      }
     },
     {
       "day": "fri",
@@ -227,7 +225,7 @@
         "live": false
       },
       "thu": {
-        "rows": 0,
+        "rows": 179,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -254,7 +252,7 @@
         "live": false
       },
       "week": {
-        "rows": 185,
+        "rows": 187,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -264,7 +262,7 @@
       }
     },
     "checksum": {
-      "exact": 186
+      "exact": 197
     },
     "checksum_issues": []
   },
