@@ -27,6 +27,13 @@
       "rows": 179,
       "unresolved": {},
       "captured_at": "2026-12-11T07:00:28-02:00"
+    },
+    "fri": {
+      "tab": "fri",
+      "capture_mode": "bridge",
+      "rows": 180,
+      "unresolved": {},
+      "captured_at": "2026-12-12T07:00:23-02:00"
     }
   },
   "week": "2026-12-12",
@@ -37,21 +44,21 @@
   "roster": {
     "count": 100,
     "source": "query_public_info+memberDic",
-    "captured_at": "2026-12-11T07:00:28-02:00",
-    "snapshot_day": "fri",
+    "captured_at": "2026-12-12T07:00:23-02:00",
+    "snapshot_day": "sat",
     "with_join_time": 100
   },
   "season_contribution": {
     "status": "captured",
-    "snapshot_id": "2026-12-11",
-    "prev_snapshot_id": "2026-12-10",
-    "data_version": "03465bf958",
+    "snapshot_id": "2026-12-12",
+    "prev_snapshot_id": "2026-12-11",
+    "data_version": "d8ed5317ed",
     "active_overall": 100,
     "roster_count": 100,
-    "total_overall": 22702800,
-    "available_spoils": 122,
-    "distributed_spoils_total": 13,
-    "spoils_logs_count": 1,
-    "captured_at": "2026-12-11T07:00:28-02:00"
+    "total_overall": 33841980,
+    "available_spoils": 157,
+    "distributed_spoils_total": 18,
+    "spoils_logs_count": 5,
+    "captured_at": "2026-12-12T07:00:23-02:00"
   }
 }

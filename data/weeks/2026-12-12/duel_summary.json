@@ -3,15 +3,15 @@
     "name": "StormVanguar",
     "serverId": "117",
     "tag": "BiGG",
-    "todayScore": 254163185,
+    "todayScore": 248077489,
     "unionId": "31818",
-    "unionScore": 7
+    "unionScore": 9
   },
   "bridge_opponent": {
     "name": "Ragnarek",
     "serverId": "116",
     "tag": "RGK",
-    "todayScore": 135177007,
+    "todayScore": 192239274,
     "unionId": "32011",
     "unionScore": 0
   },
@@ -75,6 +75,21 @@
       "winnerScore": 1359907301,
       "winnerTag": "BiGG",
       "winnerUnionId": "31818"
+    },
+    {
+      "activityId": 580010501,
+      "day": 5,
+      "loserScore": 380393420,
+      "mvpPlayer": "Badhead",
+      "mvpPlayerId": "127975268469",
+      "mvpScore": 21917879,
+      "mvpUnionId": "31818",
+      "opponentScore": 380393420,
+      "ownScore": 649246926,
+      "winner": "own",
+      "winnerScore": 649246926,
+      "winnerTag": "BiGG",
+      "winnerUnionId": "31818"
     }
   ],
   "daily_stages": [
@@ -111,6 +126,15 @@
       "wins_awarded": 2,
       "home_points": 1359907301,
       "opp_points": 790386385,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "fri",
+      "stage_num": 5,
+      "wins_awarded": 2,
+      "home_points": 649246926,
+      "opp_points": 380393420,
       "winner": "home",
       "source": "bridge_daily_battle_info"
     }
