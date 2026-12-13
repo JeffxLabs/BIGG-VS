@@ -1,1 +1,1 @@
-window.VS_SITE = {"home_tag": "Bigg", "home_name": "Бароны", "server": "S117", "repo": "JeffxLabs/BIGG-VS"};
+window.VS_SITE = {"home_tag": "BiGG", "home_name": "StormVanguar", "server": "S117", "repo": "JeffxLabs/BIGG-VS"};

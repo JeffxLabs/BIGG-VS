@@ -1,13 +1,13 @@
 {
   "id": "2026-12-12",
   "home": {
-    "tag": "Bigg",
-    "name": "Бароны",
+    "tag": "BiGG",
+    "name": "StormVanguar",
     "server": "S117"
   },
   "opponent": {
-    "tag": "BiGG",
-    "name": "StormVanguar",
+    "tag": "RGK",
+    "name": "Ragnarek",
     "server": "S116"
   },
   "status": "final",
@@ -65,18 +65,18 @@
   "total_wins": 13,
   "wins_to_clinch": 7,
   "weekly_points": {
-    "home": 0,
-    "opp": 4469999937
+    "home": 4469999937,
+    "opp": 2819504560
   },
   "official_points": null,
   "quota": 11400000,
   "home_quota": {
-    "met": 0,
+    "met": 97,
     "near": 0,
-    "below": 100,
+    "below": 3,
     "members": 100,
     "left": 0,
-    "zero_points": 100,
+    "zero_points": 0,
     "new_members": 1
   },
   "roster": {
@@ -100,7 +100,7 @@
       "home_points": 805653208,
       "opp_points": 487321977,
       "home_players": 98,
-      "opp_players": 0,
+      "opp_players": 81,
       "winner": "home",
       "margin": 318331231,
       "home_share": 62.31,
@@ -111,7 +111,11 @@
         "points": 30813808,
         "rank": 1
       },
-      "mvp_opp": null
+      "mvp_opp": {
+        "player": "Брюля",
+        "points": 18345188,
+        "rank": 7
+      }
     },
     {
       "day": "tue",
@@ -121,7 +125,7 @@
       "home_points": 593949192,
       "opp_points": 420479321,
       "home_players": 98,
-      "opp_players": 0,
+      "opp_players": 84,
       "winner": "home",
       "margin": 173469871,
       "home_share": 58.55,
@@ -132,7 +136,11 @@
         "points": 17041997,
         "rank": 2
       },
-      "mvp_opp": null
+      "mvp_opp": {
+        "player": "Неocпoримый",
+        "points": 18260712,
+        "rank": 1
+      }
     },
     {
       "day": "wed",
@@ -142,7 +150,7 @@
       "home_points": 611589449,
       "opp_points": 411167800,
       "home_players": 98,
-      "opp_players": 0,
+      "opp_players": 84,
       "winner": "home",
       "margin": 200421649,
       "home_share": 59.8,
@@ -153,7 +161,11 @@
         "points": 23368491,
         "rank": 2
       },
-      "mvp_opp": null
+      "mvp_opp": {
+        "player": "stillalive",
+        "points": 25588339,
+        "rank": 1
+      }
     },
     {
       "day": "thu",
@@ -162,18 +174,22 @@
       "status": "final",
       "home_points": 1359907301,
       "opp_points": 790386385,
-      "home_players": 0,
-      "opp_players": 97,
+      "home_players": 97,
+      "opp_players": 82,
       "winner": "home",
       "margin": 569520916,
       "home_share": 63.24,
-      "home_top10_share": 0.0,
-      "home_median": 0,
-      "mvp_home": null,
-      "mvp_opp": {
+      "home_top10_share": 23.6,
+      "home_median": 12561958,
+      "mvp_home": {
         "player": "JSP🦾",
         "points": 44020356,
         "rank": 1
+      },
+      "mvp_opp": {
+        "player": "Неocпoримый",
+        "points": 28564720,
+        "rank": 7
       }
     },
     {
@@ -183,18 +199,22 @@
       "status": "final",
       "home_points": 649246926,
       "opp_points": 380393420,
-      "home_players": 0,
-      "opp_players": 98,
+      "home_players": 98,
+      "opp_players": 82,
       "winner": "home",
       "margin": 268853506,
       "home_share": 63.06,
-      "home_top10_share": 0.0,
-      "home_median": 0,
-      "mvp_home": null,
-      "mvp_opp": {
+      "home_top10_share": 22.0,
+      "home_median": 5709786,
+      "mvp_home": {
         "player": "Badhead",
         "points": 21917879,
         "rank": 1
+      },
+      "mvp_opp": {
+        "player": "🥎--ØⱠ乇Ǥ--🥎",
+        "points": 15158499,
+        "rank": 5
       }
     },
     {
@@ -204,18 +224,22 @@
       "status": "final",
       "home_points": 448753160,
       "opp_points": 326804300,
-      "home_players": 0,
-      "opp_players": 100,
+      "home_players": 100,
+      "opp_players": 86,
       "winner": "home",
       "margin": 121948860,
       "home_share": 57.86,
-      "home_top10_share": 0.0,
-      "home_median": 0,
-      "mvp_home": null,
-      "mvp_opp": {
+      "home_top10_share": 34.2,
+      "home_median": 3061973,
+      "mvp_home": {
         "player": "UsamaBogdanLaden",
         "points": 33691646,
         "rank": 1
+      },
+      "mvp_opp": {
+        "player": "Mишaня",
+        "points": 20278051,
+        "rank": 3
       }
     }
   ],
@@ -286,8 +310,9 @@
       }
     },
     "checksum": {
-      "exact": 199,
-      "joined": 1
+      "exact": 180,
+      "joined": 7,
+      "left": 2
     },
     "checksum_issues": []
   },

@@ -33,13 +33,13 @@
   {
     "id": "2026-12-12",
     "home": {
-      "tag": "Bigg",
-      "name": "Бароны",
+      "tag": "BiGG",
+      "name": "StormVanguar",
       "server": "S117"
     },
     "opponent": {
-      "tag": "BiGG",
-      "name": "StormVanguar",
+      "tag": "RGK",
+      "name": "Ragnarek",
       "server": "S116"
     },
     "status": "final",
@@ -49,8 +49,8 @@
     },
     "decided": "home",
     "weekly_points": {
-      "home": 0,
-      "opp": 4469999937
+      "home": 4469999937,
+      "opp": 2819504560
     },
     "members": 100,
     "captured_at_server": "2026-12-12T23:40:55-02:00",
@@ -59,6 +59,6 @@
       "2026-12-12T23:40:55-02:00"
     ],
     "captured_at_approximate": false,
-    "data_version": "12271dd0d1"
+    "data_version": "b772187e7d"
   }
 ]

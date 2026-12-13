@@ -137,7 +137,17 @@ def build(week_id, profile, opp_server=None):
     set_quota(profile)
     wdir = os.path.join(WEEKS_DIR, week_id)
     meta_over = load(os.path.join(wdir, "meta.json"), {}) or {}
-    home = profile["home_tag"]
+    legacy = load(os.path.join(wdir, "duel_summary.json"), {}) or {}
+    bridge_own = legacy.get("bridge_own") or {}
+    home = str(bridge_own.get("tag") or "").strip() or profile["home_tag"]
+    home_name = str(bridge_own.get("name") or "").strip() or profile["home_name"]
+    raw_home_server = str(bridge_own.get("serverId") or "").strip() or str(profile.get("home_server") or "").strip()
+    home_server = f"S{raw_home_server}" if raw_home_server and not raw_home_server.upper().startswith("S") else raw_home_server
+    home_tag_keys = {
+        str(t).strip().casefold()
+        for t in [profile["home_tag"], home, *(profile.get("tag_variants") or [])]
+        if str(t or "").strip()
+    }
     boards = {t: load(os.path.join(wdir, f"{t}.json"), []) for t in DAYS + ["week"]}
     # Opponent hint (meta.json opponent_tag/opponent_name): OCR can mangle the bracketed tag
     # (e.g. "[JKRS]JOKERS" read as "UKRSJJOKERS"), so untagged rows whose alliance text is close to the
@@ -146,9 +156,13 @@ def build(week_id, profile, opp_server=None):
     hint_core = re.sub(r"[^A-Z0-9]", "", f"{hint_tag}{hint_name}".upper()) if hint_tag else ""
     for rows in boards.values():
         for r in rows:
-            if hint_tag and r["alliance_tag"] != home:
+            raw_tag = (r.get("alliance_tag") or "").strip()
+            if raw_tag.casefold() in home_tag_keys:
+                r["alliance_tag"], r["alliance_name"] = home, home_name
+                r["alliance"] = f"[{home}] {home_name}"
+            elif hint_tag:
                 raw_core = re.sub(r"[^A-Z0-9]", "", (r.get("alliance") or "").upper())
-                if r["alliance_tag"] == hint_tag or (raw_core and difflib.SequenceMatcher(
+                if raw_tag == hint_tag or (raw_core and difflib.SequenceMatcher(
                         None, raw_core, hint_core).ratio() >= 0.75):
                     r["alliance_tag"], r["alliance_name"] = hint_tag, hint_name
                     r["alliance"] = f"[{hint_tag}] {hint_name}"
@@ -197,21 +211,28 @@ def build(week_id, profile, opp_server=None):
         boards["week"] = synth
     capture = load(os.path.join(wdir, "capture.json"), {}) or {}
     qa = load(os.path.join(wdir, "capture_qa.json"), {}) or {}
-    legacy = load(os.path.join(wdir, "duel_summary.json"), {}) or {}
     meta_over = load(os.path.join(wdir, "meta.json"), {}) or {}
-    home = profile["home_tag"]
 
-    # Opponent = the non-home alliance with the most weekly points
+    # Opponent = bridge_opponent if present, else the non-home alliance with the most weekly points
     tag_pts = Counter()
     tag_name = {}
     for r in boards["week"]:
-        if r["alliance_tag"] and r["alliance_tag"] != home:
-            tag_pts[r["alliance_tag"]] += r["points"] or 0
-            tag_name.setdefault(r["alliance_tag"], r["alliance_name"])
-    opp = tag_pts.most_common(1)[0][0] if tag_pts else ""
-    opp_name = tag_name.get(opp, "")
+        rtag = (r.get("alliance_tag") or "").strip()
+        if rtag and rtag.casefold() not in home_tag_keys:
+            tag_pts[rtag] += r["points"] or 0
+            tag_name.setdefault(rtag, r["alliance_name"])
+    bridge_opp = legacy.get("bridge_opponent") or {}
+    bridge_opp_tag = str(bridge_opp.get("tag") or "").strip()
+    if bridge_opp_tag and bridge_opp_tag.casefold() not in home_tag_keys:
+        matched_opp = next((t for t in tag_pts if t.casefold() == bridge_opp_tag.casefold()), None)
+        opp = matched_opp or bridge_opp_tag
+        opp_name = tag_name.get(opp) or str(bridge_opp.get("name") or "").strip()
+    else:
+        opp = tag_pts.most_common(1)[0][0] if tag_pts else ""
+        opp_name = tag_name.get(opp, "")
     opp_server = opp_server or meta_over.get("opponent_server") or \
-        (legacy.get("opponent_alliance", {}) or {}).get("server") or ""
+        (legacy.get("opponent_alliance", {}) or {}).get("server") or \
+        bridge_opp.get("serverId") or ""
     if opp_server and not str(opp_server).upper().startswith("S"):
         opp_server = f"S{opp_server}"
 
@@ -239,8 +260,9 @@ def build(week_id, profile, opp_server=None):
                 # Legacy weeks recorded the official alliance stage scores; prefer them to leaderboard sums
                 hp, op = official["p1mp_points"], official["obs_points"]
         winner = None
-        if official and official.get("winner") in ("home", "opp", home, opp):
-            winner = "home" if official["winner"] in ("home", home) else "opp"
+        off_winner = str(official.get("winner") or "").strip() if official else ""
+        if off_winner and off_winner.casefold() in ("home", "opp", home.casefold(), opp.casefold()):
+            winner = "home" if off_winner.casefold() in ("home", home.casefold()) else "opp"
         elif rows:
             winner = "home" if hp > op else ("opp" if op > hp else "tie")
         if status == "final" and winner in ("home", "opp"):
@@ -314,7 +336,7 @@ def build(week_id, profile, opp_server=None):
         for idx, rm in enumerate(roster_members):
             pid = str(rm.get("player_id") or "").strip()
             raw_name = str(rm.get("player") or "")
-            canon_name = alias_name(raw_name, f"[{home}] {profile['home_name']}")
+            canon_name = alias_name(raw_name, f"[{home}] {home_name}")
             canon_name = meta_over.get("reviewed_aliases", {}).get(home, {}).get(canon_name, canon_name)
             nk = name_key(canon_name)
 
@@ -348,7 +370,7 @@ def build(week_id, profile, opp_server=None):
                     "key": new_k,
                     "player": canon_name or raw_name or f"Member {pid or idx + 1}",
                     "tag": home,
-                    "alliance": profile["home_name"],
+                    "alliance": home_name,
                     "weekly_points": 0,
                     "weekly_rank": None,
                     "days": {},
@@ -487,7 +509,7 @@ def build(week_id, profile, opp_server=None):
     wk_opp = sum(p["weekly_points"] for p in opp_members)
     summary = {
         "id": week_id,
-        "home": {"tag": home, "name": profile["home_name"], "server": profile["home_server"]},
+        "home": {"tag": home, "name": home_name, "server": home_server},
         "opponent": {"tag": opp, "name": opp_name, "server": opp_server},
         "status": "final" if (has_weekly_board and remaining == 0) else "in_progress",
         "live_tabs": sorted(live),

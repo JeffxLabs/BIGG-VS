@@ -126,6 +126,52 @@ class RosterBuildTests(unittest.TestCase):
         self.assertTrue(by_pid["103"]["not_on_weekly"])
         self.assertEqual(by_pid["103"]["check"]["status"], "left")
 
+    def test_midweek_home_tag_rename_preserves_members_and_opponent(self):
+        week_id = "2026-12-12"
+        mon_rows = [
+            {"rank": 1, "player_id": "301", "player": "TonyLoco", "alliance": "[Bigg] Бароны", "alliance_tag": "Bigg", "alliance_name": "Бароны", "points": 29_900_606},
+            {"rank": 2, "player_id": "401", "player": "Rival", "alliance": "[RGK] Ragnarek", "alliance_tag": "RGK", "alliance_name": "Ragnarek", "points": 12_000_000},
+        ]
+        thu_rows = [
+            {"rank": 1, "player_id": "301", "player": "TonyLoco", "alliance": "[BiGG] StormVanguar", "alliance_tag": "BiGG", "alliance_name": "StormVanguar", "points": 27_520_346},
+            {"rank": 2, "player_id": "401", "player": "Rival", "alliance": "[RGK] Ragnarek", "alliance_tag": "RGK", "alliance_name": "Ragnarek", "points": 15_000_000},
+        ]
+        week_rows = [
+            {"rank": 1, "player_id": "301", "player": "TonyLoco", "alliance": "[BiGG] StormVanguar", "alliance_tag": "BiGG", "alliance_name": "StormVanguar", "points": 57_420_952},
+            {"rank": 2, "player_id": "401", "player": "Rival", "alliance": "[RGK] Ragnarek", "alliance_tag": "RGK", "alliance_name": "Ragnarek", "points": 27_000_000},
+        ]
+        duel_summary = {
+            "bridge_own": {"tag": "BiGG", "name": "StormVanguar", "serverId": "117"},
+            "bridge_opponent": {"tag": "RGK", "name": "Ragnarek", "serverId": "116"},
+        }
+        bigg_profile = {
+            "home_tag": "Bigg",
+            "home_name": "Бароны",
+            "home_server": "S117",
+            "tag_variants": ["BiGG", "Bigg", "B1gg"],
+            "weekly_quota": 11_400_000,
+            "near_quota": 11_000_000,
+        }
+        wdir = self._write_week(week_id, mon_rows, week_rows=week_rows)
+        (wdir / "thu.json").write_text(json.dumps(thu_rows), encoding="utf-8")
+        (wdir / "duel_summary.json").write_text(json.dumps(duel_summary), encoding="utf-8")
+
+        with patch.object(build_week, "DATA_DIR", str(self.data_dir)), \
+                patch.object(build_week, "WEEKS_DIR", str(self.weeks_dir)):
+            summary = build_week.build(week_id, bigg_profile)
+
+        bundle = json.loads((wdir / "week_data.js").read_text(encoding="utf-8").splitlines()[1].split(" = ", 1)[1].rstrip(";\n"))
+        self.assertEqual(summary["home"], {"tag": "BiGG", "name": "StormVanguar", "server": "S117"})
+        self.assertEqual(summary["opponent"], {"tag": "RGK", "name": "Ragnarek", "server": "S116"})
+        self.assertEqual(summary["weekly_points"], {"home": 57_420_952, "opp": 27_000_000})
+        self.assertEqual(summary["integrity"]["checksum_issues"], [])
+        self.assertEqual(len(bundle["members"]), 1)
+        self.assertEqual(bundle["members"][0]["player"], "TonyLoco")
+        self.assertEqual(bundle["members"][0]["weekly_points"], 57_420_952)
+        self.assertEqual(bundle["members"][0]["check"], {"diff": 0, "status": "exact"})
+        self.assertEqual(len(bundle["opponents"]), 1)
+        self.assertEqual(bundle["opponents"][0]["tag"], "RGK")
+
 
 if __name__ == "__main__":
     unittest.main()

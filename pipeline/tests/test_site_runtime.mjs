@@ -426,7 +426,7 @@ logsH.context.window.VS_LOGS_MONTHS = {
 logsH.requestedScripts[1].onload();
 await logsRender;
 assert.ok(logsH.node('#view').innerHTML.includes('Foe1'));
-assert.ok(logsH.node('#view').innerHTML.includes('18,420'));
+assert.ok(logsH.node('#view').innerHTML.includes('18.4K'));
 assert.ok(logsH.node('#view').innerHTML.includes('Rook'));
 logsH.T.state.cat = 'combats';
 await logsH.T.render();

@@ -1,12 +1,13 @@
 {
   "id": "bigg",
-  "home_tag": "Bigg",
-  "home_name": "Бароны",
+  "home_tag": "BiGG",
+  "home_name": "StormVanguar",
   "home_server": "S117",
   "account": "Apparatchik",
   "device": "127.0.0.1:5555",
   "apparatchik": true,
   "tag_variants": [
+    "BiGG",
     "Bigg",
     "B1gg",
     "Bigq",
