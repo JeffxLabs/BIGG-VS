@@ -42,23 +42,23 @@
       "name": "StormVanguar",
       "server": "S116"
     },
-    "status": "in_progress",
+    "status": "final",
     "score": {
-      "home": 9,
+      "home": 13,
       "opp": 0
     },
     "decided": "home",
     "weekly_points": {
-      "home": 1568712,
-      "opp": 4009558064
+      "home": 0,
+      "opp": 4469999937
     },
     "members": 100,
-    "captured_at_server": "2026-12-12T07:00:23-02:00",
+    "captured_at_server": "2026-12-12T23:40:55-02:00",
     "capture_window_server": [
       "2026-12-08T07:00:14-02:00",
-      "2026-12-12T07:00:23-02:00"
+      "2026-12-12T23:40:55-02:00"
     ],
     "captured_at_approximate": false,
-    "data_version": "4434074aff"
+    "data_version": "12271dd0d1"
   }
 ]

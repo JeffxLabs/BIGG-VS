@@ -97,20 +97,20 @@
   {
     "id": "2026-12-12",
     "week_id": "2026-12-12",
-    "captured_at_server": "2026-12-12T07:00:23-02:00",
-    "captured_at_ms": 1797066024200,
+    "captured_at_server": "2026-12-12T23:40:55-02:00",
+    "captured_at_ms": 1797126054091,
     "season_id": 10008,
     "season_index": 1,
     "stage": 1,
-    "data_version": "d8ed5317ed",
-    "total_overall": 33841980,
-    "purge": 5354000,
-    "capture": 801100,
-    "kills": 7295280,
-    "infection": 20391600,
+    "data_version": "5990c85231",
+    "total_overall": 43896180,
+    "purge": 5716900,
+    "capture": 1251900,
+    "kills": 14691780,
+    "infection": 22235600,
     "active_overall": 100,
     "roster_count": 100,
-    "available_spoils": 157,
-    "distributed_spoils_total": 18
+    "available_spoils": 147,
+    "distributed_spoils_total": 63
   }
 ]
