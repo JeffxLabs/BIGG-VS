@@ -6,10 +6,10 @@
   "server_id": "117",
   "week": "2026-12-19",
   "date_server": "2026-12-19",
-  "updated_at_server": "2026-12-19T22:59:17-02:00",
+  "updated_at_server": "2026-12-19T23:00:25-02:00",
   "source": "query_public_info+memberDic",
   "member_count": 98,
-  "total_battle_power": 5455152459,
+  "total_battle_power": 5451111995,
   "members": [
     {
       "player_id": "128135684213",
@@ -222,27 +222,6 @@
       ]
     },
     {
-      "player_id": "126310162549",
-      "player": "дддимитриии",
-      "rank": 103,
-      "rank_label": "R3",
-      "position": 0,
-      "battle_power": 84602053,
-      "power": 84602053,
-      "level": 28,
-      "castle_level": 28,
-      "active_value": 1900,
-      "join_time_ms": 1785070294768,
-      "join_at_server": "2026-07-26T10:51:34-02:00",
-      "logout_time_ms": 1797719372761,
-      "logout_at_server": "2026-12-19T20:29:32-02:00",
-      "server_id": "117",
-      "first_seen_day": "sat",
-      "seen_days": [
-        "sat"
-      ]
-    },
-    {
       "player_id": "127788490869",
       "player": "Fury73",
       "rank": 103,
@@ -299,6 +278,27 @@
       "join_at_server": "2026-07-28T07:40:01-02:00",
       "logout_time_ms": 1797724834049,
       "logout_at_server": "2026-12-19T22:00:34-02:00",
+      "server_id": "117",
+      "first_seen_day": "sat",
+      "seen_days": [
+        "sat"
+      ]
+    },
+    {
+      "player_id": "126310162549",
+      "player": "дддимитриии",
+      "rank": 103,
+      "rank_label": "R3",
+      "position": 0,
+      "battle_power": 81325603,
+      "power": 81325603,
+      "level": 28,
+      "castle_level": 28,
+      "active_value": 1900,
+      "join_time_ms": 1785070294768,
+      "join_at_server": "2026-07-26T10:51:34-02:00",
+      "logout_time_ms": 1797719372761,
+      "logout_at_server": "2026-12-19T20:29:32-02:00",
       "server_id": "117",
       "first_seen_day": "sat",
       "seen_days": [
@@ -1025,8 +1025,8 @@
       "rank": 103,
       "rank_label": "R3",
       "position": 0,
-      "battle_power": 56209515,
-      "power": 56209515,
+      "battle_power": 55442715,
+      "power": 55442715,
       "level": 28,
       "castle_level": 28,
       "active_value": 1280,
@@ -1214,8 +1214,8 @@
       "rank": 103,
       "rank_label": "R3",
       "position": 0,
-      "battle_power": 51458578,
-      "power": 51458578,
+      "battle_power": 51461364,
+      "power": 51461364,
       "level": 24,
       "castle_level": 24,
       "active_value": 1630,

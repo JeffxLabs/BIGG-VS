@@ -40,14 +40,14 @@
       "capture_mode": "bridge",
       "rows": 193,
       "unresolved": {},
-      "captured_at": "2026-12-19T22:59:17-02:00"
+      "captured_at": "2026-12-19T23:00:25-02:00"
     },
     "week": {
       "tab": "week",
       "capture_mode": "bridge",
       "rows": 195,
       "unresolved": {},
-      "captured_at": "2026-12-19T22:59:17-02:00"
+      "captured_at": "2026-12-19T23:00:25-02:00"
     }
   },
   "week": "2026-12-19",
@@ -58,7 +58,7 @@
   "roster": {
     "count": 98,
     "source": "query_public_info+memberDic",
-    "captured_at": "2026-12-19T22:59:17-02:00",
+    "captured_at": "2026-12-19T23:00:25-02:00",
     "snapshot_day": "sat",
     "with_join_time": 98
   },
@@ -66,13 +66,13 @@
     "status": "captured",
     "snapshot_id": "2026-12-19",
     "prev_snapshot_id": "2026-12-12",
-    "data_version": "52e46093e7",
+    "data_version": "f052d7f718",
     "active_overall": 98,
     "roster_count": 98,
-    "total_overall": 76091215,
+    "total_overall": 76094315,
     "available_spoils": 740,
     "distributed_spoils_total": 100,
     "spoils_logs_count": 23,
-    "captured_at": "2026-12-19T22:59:17-02:00"
+    "captured_at": "2026-12-19T23:00:25-02:00"
   }
 }

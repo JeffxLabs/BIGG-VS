@@ -12,10 +12,10 @@
   },
   "status": "final",
   "live_tabs": [],
-  "captured_at_server": "2026-12-19T22:59:17-02:00",
+  "captured_at_server": "2026-12-19T23:00:25-02:00",
   "capture_window_server": [
     "2026-12-19T07:00:19-02:00",
-    "2026-12-19T22:59:17-02:00"
+    "2026-12-19T23:00:25-02:00"
   ],
   "captured_at_approximate": false,
   "snapshots": {
@@ -45,12 +45,12 @@
       "approximate": false
     },
     "sat": {
-      "at": "2026-12-19T22:59:17-02:00",
+      "at": "2026-12-19T23:00:25-02:00",
       "source": "capture log",
       "approximate": false
     },
     "week": {
-      "at": "2026-12-19T22:59:17-02:00",
+      "at": "2026-12-19T23:00:25-02:00",
       "source": "capture log",
       "approximate": false
     }
@@ -65,7 +65,7 @@
   "total_wins": 13,
   "wins_to_clinch": 7,
   "weekly_points": {
-    "home": 4220582260,
+    "home": 4220616728,
     "opp": 5340702602
   },
   "official_points": null,
@@ -82,7 +82,7 @@
   "roster": {
     "members": 98,
     "source": "query_public_info+memberDic",
-    "captured_at_server": "2026-12-19T22:59:17-02:00",
+    "captured_at_server": "2026-12-19T23:00:25-02:00",
     "snapshot_days": [
       "sat"
     ]

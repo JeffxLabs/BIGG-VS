@@ -5,9 +5,9 @@
     "prev_snapshot_id": "2026-12-12",
     "week_id": "2026-12-19",
     "account": "bigg",
-    "captured_at_ms": 1797728356336,
-    "captured_at_server": "2026-12-19T22:59:17-02:00",
-    "captured_at_utc": "2026-12-20T00:59:17+00:00",
+    "captured_at_ms": 1797728424202,
+    "captured_at_server": "2026-12-19T23:00:25-02:00",
+    "captured_at_utc": "2026-12-20T01:00:25+00:00",
     "roster_source": "query_public_info+memberDic",
     "season": {
       "season_id": 10008,
@@ -41,15 +41,15 @@
     },
     "totals": {
       "overall": {
-        "total": 76091215,
+        "total": 76094315,
         "purge": 8914700,
         "capture": 4017100,
-        "kills": 27490615,
+        "kills": 27493715,
         "infection": 35668800,
         "active_count": 98,
         "top10_share": 43.69,
         "median_active": 364223.0,
-        "avg_active": 776440.97,
+        "avg_active": 776472.6,
         "union_spoils": {
           "purge": 0,
           "capture": 0,
@@ -58,15 +58,15 @@
         }
       },
       "weekly": {
-        "total": 31174738,
+        "total": 31177838,
         "purge": 2881300,
         "capture": 2441500,
-        "kills": 12727438,
+        "kills": 12730538,
         "infection": 13124500,
         "active_count": 97,
-        "top10_share": 40.72,
+        "top10_share": 40.73,
         "median_active": 151670.0,
-        "avg_active": 321389.05,
+        "avg_active": 321421.01,
         "union_spoils": {
           "purge": 0,
           "capture": 0,
@@ -75,15 +75,15 @@
         }
       },
       "daily": {
-        "total": 17025138,
+        "total": 17028238,
         "purge": 386700,
         "capture": 1402000,
-        "kills": 12727438,
+        "kills": 12730538,
         "infection": 2509000,
         "active_count": 95,
-        "top10_share": 58.1,
+        "top10_share": 58.11,
         "median_active": 45040.0,
-        "avg_active": 179211.98,
+        "avg_active": 179244.61,
         "union_spoils": {
           "purge": 0,
           "capture": 0,
@@ -473,7 +473,7 @@
       "role_rank": 4,
       "role_label": "R4",
       "castle_level": 28,
-      "battle_power": 77877790,
+      "battle_power": 77930140,
       "kill_count": 3097649,
       "join_time_ms": 1785431969383,
       "in_roster": true,
@@ -566,14 +566,14 @@
       "role_rank": 3,
       "role_label": "R3",
       "castle_level": 28,
-      "battle_power": 84602053,
-      "kill_count": 2961340,
+      "battle_power": 81325603,
+      "kill_count": 2962139,
       "join_time_ms": 1785070294768,
       "in_roster": true,
       "distributed_spoils": 10,
       "windows": {
         "overall": {
-          "total": 2852733,
+          "total": 2855833,
           "rank": 6,
           "active_categories": 4,
           "categories": {
@@ -586,7 +586,7 @@
               "rank": 40
             },
             "kills": {
-              "score": 2316533,
+              "score": 2319633,
               "rank": 2
             },
             "infection": {
@@ -596,7 +596,7 @@
           }
         },
         "weekly": {
-          "total": 1502063,
+          "total": 1505163,
           "rank": 3,
           "active_categories": 3,
           "categories": {
@@ -609,7 +609,7 @@
               "rank": 0
             },
             "kills": {
-              "score": 1222663,
+              "score": 1225763,
               "rank": 2
             },
             "infection": {
@@ -619,7 +619,7 @@
           }
         },
         "daily": {
-          "total": 1285263,
+          "total": 1288363,
           "rank": 3,
           "active_categories": 3,
           "categories": {
@@ -632,7 +632,7 @@
               "rank": 0
             },
             "kills": {
-              "score": 1222663,
+              "score": 1225763,
               "rank": 2
             },
             "infection": {
@@ -643,10 +643,10 @@
         }
       },
       "deltas": {
-        "total": 1550963,
+        "total": 1554063,
         "purge": 76700,
         "capture": 3900,
-        "kills": 1222663,
+        "kills": 1225763,
         "infection": 247700,
         "rank_change": 0,
         "is_new": false
@@ -7634,7 +7634,7 @@
       "role_rank": 3,
       "role_label": "R3",
       "castle_level": 24,
-      "battle_power": 51458578,
+      "battle_power": 51461364,
       "kill_count": 33179,
       "join_time_ms": 1785068895279,
       "in_roster": true,
@@ -8285,7 +8285,7 @@
       "role_rank": 3,
       "role_label": "R3",
       "castle_level": 28,
-      "battle_power": 56209515,
+      "battle_power": 55442715,
       "kill_count": 242145,
       "join_time_ms": 1796534646516,
       "in_roster": true,
@@ -10452,7 +10452,7 @@
           "rank": 2,
           "player_id": "126310162549",
           "player": "дддимитриии",
-          "score": 2316533,
+          "score": 2319633,
           "distributed_spoils": 10,
           "in_roster": true
         },
@@ -12918,7 +12918,7 @@
           "rank": 2,
           "player_id": "126310162549",
           "player": "дддимитриии",
-          "score": 1222663,
+          "score": 1225763,
           "distributed_spoils": 10,
           "in_roster": true
         },
@@ -15112,7 +15112,7 @@
           "rank": 2,
           "player_id": "126310162549",
           "player": "дддимитриии",
-          "score": 1222663,
+          "score": 1225763,
           "distributed_spoils": 10,
           "in_roster": true
         },
