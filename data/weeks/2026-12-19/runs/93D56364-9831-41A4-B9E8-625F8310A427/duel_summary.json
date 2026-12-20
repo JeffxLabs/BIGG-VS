@@ -1,0 +1,151 @@
+{
+  "bridge_own": {
+    "name": "StormVanguar",
+    "serverId": "117",
+    "tag": "BiGG",
+    "todayScore": 491085794,
+    "unionId": "31818",
+    "unionScore": 0
+  },
+  "bridge_opponent": {
+    "name": "DoZoRNie",
+    "serverId": "126",
+    "tag": "DDZ",
+    "todayScore": 600354853,
+    "unionId": "35689",
+    "unionScore": 9
+  },
+  "bridge_daily_stages": [
+    {
+      "activityId": 580010101,
+      "day": 1,
+      "loserScore": 780076346,
+      "mvpPlayer": "134Sergei134",
+      "mvpPlayerId": "139880816766",
+      "mvpScore": 35477540,
+      "mvpUnionId": "35689",
+      "opponentScore": 795719633,
+      "ownScore": 780076346,
+      "winner": "opponent",
+      "winnerScore": 795719633,
+      "winnerTag": "DDZ",
+      "winnerUnionId": "35689"
+    },
+    {
+      "activityId": 580010201,
+      "day": 2,
+      "loserScore": 494183105,
+      "mvpPlayer": "『SʜɛʀɛӄɦǟN』",
+      "mvpPlayerId": "190578737278",
+      "mvpScore": 15410811,
+      "mvpUnionId": "35689",
+      "opponentScore": 648057877,
+      "ownScore": 494183105,
+      "winner": "opponent",
+      "winnerScore": 648057877,
+      "winnerTag": "DDZ",
+      "winnerUnionId": "35689"
+    },
+    {
+      "activityId": 580010301,
+      "day": 3,
+      "loserScore": 537299463,
+      "mvpPlayer": "Red-pepper",
+      "mvpPlayerId": "138542243966",
+      "mvpScore": 26410042,
+      "mvpUnionId": "35689",
+      "opponentScore": 675592251,
+      "ownScore": 537299463,
+      "winner": "opponent",
+      "winnerScore": 675592251,
+      "winnerTag": "DDZ",
+      "winnerUnionId": "35689"
+    },
+    {
+      "activityId": 580010401,
+      "day": 4,
+      "loserScore": 1458594591,
+      "mvpPlayer": "Red-pepper",
+      "mvpPlayerId": "138542243966",
+      "mvpScore": 48989294,
+      "mvpUnionId": "35689",
+      "opponentScore": 1929509451,
+      "ownScore": 1458594591,
+      "winner": "opponent",
+      "winnerScore": 1929509451,
+      "winnerTag": "DDZ",
+      "winnerUnionId": "35689"
+    },
+    {
+      "activityId": 580010501,
+      "day": 5,
+      "loserScore": 570075589,
+      "mvpPlayer": "Badhead",
+      "mvpPlayerId": "127975268469",
+      "mvpScore": 22959386,
+      "mvpUnionId": "31818",
+      "opponentScore": 690744803,
+      "ownScore": 570075589,
+      "winner": "opponent",
+      "winnerScore": 690744803,
+      "winnerTag": "DDZ",
+      "winnerUnionId": "35689"
+    }
+  ],
+  "daily_stages": [
+    {
+      "day": "mon",
+      "stage_num": 1,
+      "wins_awarded": 1,
+      "home_points": 780076346,
+      "opp_points": 795719633,
+      "winner": "opp",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "tue",
+      "stage_num": 2,
+      "wins_awarded": 2,
+      "home_points": 494183105,
+      "opp_points": 648057877,
+      "winner": "opp",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "wed",
+      "stage_num": 3,
+      "wins_awarded": 2,
+      "home_points": 537299463,
+      "opp_points": 675592251,
+      "winner": "opp",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "thu",
+      "stage_num": 4,
+      "wins_awarded": 2,
+      "home_points": 1458594591,
+      "opp_points": 1929509451,
+      "winner": "opp",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "fri",
+      "stage_num": 5,
+      "wins_awarded": 2,
+      "home_points": 570075589,
+      "opp_points": 690744803,
+      "winner": "opp",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "sat",
+      "stage_num": 6,
+      "wins_awarded": 4,
+      "home_points": 491085794,
+      "opp_points": 600354853,
+      "winner": "opp",
+      "source": "bridge_today_score"
+    }
+  ]
+}

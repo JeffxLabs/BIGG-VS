@@ -1,29 +1,26 @@
 {
   "accepted": true,
   "account": "bigg",
-  "archive_commit": "6c4aa9551234c41e0bfe606716b939c1ccaab25c",
-  "archive_path": "runs/2026-12-19/3442C0EE-7FFF-43B7-A9DC-788DCDFCB525/bigg",
+  "archive_commit": "9260e3505a3917a80a6d1ecb4c5e7f2cc4d84282",
+  "archive_path": "runs/2026-12-19/93D56364-9831-41A4-B9E8-625F8310A427/bigg",
   "capture": {
     "account": "bigg",
     "capture_mode": "bridge",
-    "captured_tabs": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri"
-    ],
     "ocr_backend": "bridge-direct",
-    "partial_week": true,
-    "sealed_at": "2026-12-19T09:00:20.084102+00:00",
-    "site_source_commit": "b5495eb324e98d611ace5ecea3e4877a8093ee1b",
-    "verified_tabs": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri"
-    ],
+    "sealed_at": "2026-12-20T00:59:17.548716+00:00",
+    "site_source_commit": "d25cfb53eb6b795ff24eceec0a397a8d3af7f7e6",
+    "warnings": {
+      "checksum_issues": [
+        {
+          "diff": -10084687,
+          "player": "Sn\u041ewQueen",
+          "status": "mismatch",
+          "sum_days": 52963113,
+          "tag": "BiGG",
+          "weekly": 42878426
+        }
+      ]
+    },
     "week": "2026-12-19",
     "worker_sha256": "50a7acf623ec63ba2d15f867d8635c46a1233b570ef402ee2913011c89197ec7",
     "worker_version": 1
@@ -32,7 +29,7 @@
   "capture_mode": "bridge",
   "chunks": [],
   "evidence_file": "bridge-evidence.json",
-  "job_id": "3442C0EE-7FFF-43B7-A9DC-788DCDFCB525",
+  "job_id": "93D56364-9831-41A4-B9E8-625F8310A427",
   "purpose": "capture",
   "repository": "git@github.com:JeffxLabs/BIGG-VS.git",
   "requested_accounts": [

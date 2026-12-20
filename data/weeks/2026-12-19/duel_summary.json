@@ -3,7 +3,7 @@
     "name": "StormVanguar",
     "serverId": "117",
     "tag": "BiGG",
-    "todayScore": 220959417,
+    "todayScore": 491085794,
     "unionId": "31818",
     "unionScore": 0
   },
@@ -11,7 +11,7 @@
     "name": "DoZoRNie",
     "serverId": "126",
     "tag": "DDZ",
-    "todayScore": 293158670,
+    "todayScore": 600354853,
     "unionId": "35689",
     "unionScore": 9
   },
@@ -137,6 +137,15 @@
       "opp_points": 690744803,
       "winner": "opp",
       "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "sat",
+      "stage_num": 6,
+      "wins_awarded": 4,
+      "home_points": 491085794,
+      "opp_points": 600354853,
+      "winner": "opp",
+      "source": "bridge_today_score"
     }
   ]
 }

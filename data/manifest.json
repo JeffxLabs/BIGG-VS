@@ -73,23 +73,23 @@
       "name": "DoZoRNie",
       "server": "S126"
     },
-    "status": "in_progress",
+    "status": "final",
     "score": {
       "home": 0,
-      "opp": 9
+      "opp": 13
     },
     "decided": "opp",
     "weekly_points": {
-      "home": 3735143008,
-      "opp": 4739497065
+      "home": 4220582260,
+      "opp": 5340702602
     },
     "members": 98,
-    "captured_at_server": "2026-12-19T07:00:19-02:00",
+    "captured_at_server": "2026-12-19T22:59:17-02:00",
     "capture_window_server": [
       "2026-12-19T07:00:19-02:00",
-      "2026-12-19T07:00:19-02:00"
+      "2026-12-19T22:59:17-02:00"
     ],
     "captured_at_approximate": false,
-    "data_version": "519875854a"
+    "data_version": "f095e2b602"
   }
 ]
