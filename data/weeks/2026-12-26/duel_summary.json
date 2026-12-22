@@ -1,0 +1,46 @@
+{
+  "bridge_own": {
+    "name": "StormVanguar",
+    "serverId": "117",
+    "tag": "BiGG",
+    "todayScore": 251533364,
+    "unionId": "31818",
+    "unionScore": 1
+  },
+  "bridge_opponent": {
+    "name": "НЕУДЕРЖИМЫЕ",
+    "serverId": "123",
+    "tag": "TANK",
+    "todayScore": 286237130,
+    "unionId": "34547",
+    "unionScore": 0
+  },
+  "bridge_daily_stages": [
+    {
+      "activityId": 580010101,
+      "day": 1,
+      "loserScore": 639015376,
+      "mvpPlayer": "Русморячек",
+      "mvpPlayerId": "126233575541",
+      "mvpScore": 34551662,
+      "mvpUnionId": "31818",
+      "opponentScore": 639015376,
+      "ownScore": 728419400,
+      "winner": "own",
+      "winnerScore": 728419400,
+      "winnerTag": "BiGG",
+      "winnerUnionId": "31818"
+    }
+  ],
+  "daily_stages": [
+    {
+      "day": "mon",
+      "stage_num": 1,
+      "wins_awarded": 1,
+      "home_points": 728419400,
+      "opp_points": 639015376,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    }
+  ]
+}

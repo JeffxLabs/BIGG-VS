@@ -91,5 +91,36 @@ window.VS_MANIFEST = [
     ],
     "captured_at_approximate": false,
     "data_version": "f3f10da558"
+  },
+  {
+    "id": "2026-12-26",
+    "home": {
+      "tag": "BiGG",
+      "name": "StormVanguar",
+      "server": "S117"
+    },
+    "opponent": {
+      "tag": "TANK",
+      "name": "НЕУДЕРЖИМЫЕ",
+      "server": "S123"
+    },
+    "status": "in_progress",
+    "score": {
+      "home": 1,
+      "opp": 0
+    },
+    "decided": null,
+    "weekly_points": {
+      "home": 728419400,
+      "opp": 639015376
+    },
+    "members": 100,
+    "captured_at_server": "2026-12-22T07:00:18-02:00",
+    "capture_window_server": [
+      "2026-12-22T07:00:18-02:00",
+      "2026-12-22T07:00:18-02:00"
+    ],
+    "captured_at_approximate": false,
+    "data_version": "c8eaafcd3a"
   }
 ];
