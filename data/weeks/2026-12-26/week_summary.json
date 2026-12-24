@@ -12,10 +12,10 @@
   },
   "status": "in_progress",
   "live_tabs": [],
-  "captured_at_server": "2026-12-22T07:00:18-02:00",
+  "captured_at_server": "2026-12-24T07:00:13-02:00",
   "capture_window_server": [
     "2026-12-22T07:00:18-02:00",
-    "2026-12-22T07:00:18-02:00"
+    "2026-12-24T07:00:13-02:00"
   ],
   "captured_at_approximate": false,
   "snapshots": {
@@ -23,38 +23,49 @@
       "at": "2026-12-22T07:00:18-02:00",
       "source": "capture log",
       "approximate": false
+    },
+    "tue": {
+      "at": "2026-12-24T07:00:13-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "wed": {
+      "at": "2026-12-24T07:00:13-02:00",
+      "source": "capture log",
+      "approximate": false
     }
   },
   "score": {
-    "home": 1,
+    "home": 5,
     "opp": 0
   },
-  "wins_remaining": 12,
+  "wins_remaining": 8,
   "decided": null,
   "leading_live": {},
   "total_wins": 13,
   "wins_to_clinch": 7,
   "weekly_points": {
-    "home": 728419400,
-    "opp": 639015376
+    "home": 1807935988,
+    "opp": 1622330115
   },
   "official_points": null,
   "quota": 11400000,
   "home_quota": {
-    "met": 19,
-    "near": 0,
-    "below": 81,
-    "members": 100,
-    "left": 0,
-    "zero_points": 10,
+    "met": 68,
+    "near": 3,
+    "below": 28,
+    "members": 99,
+    "left": 1,
+    "zero_points": 6,
     "new_members": 2
   },
   "roster": {
-    "members": 100,
+    "members": 99,
     "source": "query_public_info+memberDic",
-    "captured_at_server": "2026-12-22T07:00:18-02:00",
+    "captured_at_server": "2026-12-24T07:00:13-02:00",
     "snapshot_days": [
-      "tue"
+      "tue",
+      "thu"
     ]
   },
   "stages": [
@@ -87,35 +98,51 @@
       "day": "tue",
       "stage": 2,
       "wins": 2,
-      "status": "pending",
-      "home_points": 0,
-      "opp_points": 0,
-      "home_players": 0,
-      "opp_players": 0,
-      "winner": null,
-      "margin": 0,
-      "home_share": null,
-      "home_top10_share": null,
-      "home_median": 0,
-      "mvp_home": null,
-      "mvp_opp": null
+      "status": "final",
+      "home_points": 517688599,
+      "opp_points": 485640987,
+      "home_players": 91,
+      "opp_players": 85,
+      "winner": "home",
+      "margin": 32047612,
+      "home_share": 51.6,
+      "home_top10_share": 22.6,
+      "home_median": 5150899,
+      "mvp_home": {
+        "player": "Sweatybollocks",
+        "points": 15972407,
+        "rank": 1
+      },
+      "mvp_opp": {
+        "player": "TeJIuK",
+        "points": 15478354,
+        "rank": 2
+      }
     },
     {
       "day": "wed",
       "stage": 3,
       "wins": 2,
-      "status": "pending",
-      "home_points": 0,
-      "opp_points": 0,
-      "home_players": 0,
-      "opp_players": 0,
-      "winner": null,
-      "margin": 0,
-      "home_share": null,
-      "home_top10_share": null,
-      "home_median": 0,
-      "mvp_home": null,
-      "mvp_opp": null
+      "status": "final",
+      "home_points": 574810974,
+      "opp_points": 497673752,
+      "home_players": 91,
+      "opp_players": 84,
+      "winner": "home",
+      "margin": 77137222,
+      "home_share": 53.6,
+      "home_top10_share": 30.4,
+      "home_median": 4428591,
+      "mvp_home": {
+        "player": "Kostayn7695",
+        "points": 22996132,
+        "rank": 1
+      },
+      "mvp_opp": {
+        "player": "Русик124rus",
+        "points": 14681728,
+        "rank": 7
+      }
     },
     {
       "day": "thu",
@@ -181,7 +208,7 @@
         "live": false
       },
       "tue": {
-        "rows": 0,
+        "rows": 176,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -190,7 +217,7 @@
         "live": false
       },
       "wed": {
-        "rows": 0,
+        "rows": 175,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -226,7 +253,7 @@
         "live": false
       },
       "week": {
-        "rows": 174,
+        "rows": 180,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -236,7 +263,8 @@
       }
     },
     "checksum": {
-      "exact": 184
+      "exact": 185,
+      "left": 1
     },
     "checksum_issues": []
   },

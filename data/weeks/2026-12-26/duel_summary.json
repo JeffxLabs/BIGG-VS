@@ -3,15 +3,15 @@
     "name": "StormVanguar",
     "serverId": "117",
     "tag": "BiGG",
-    "todayScore": 251533364,
+    "todayScore": 620922351,
     "unionId": "31818",
-    "unionScore": 1
+    "unionScore": 5
   },
   "bridge_opponent": {
     "name": "НЕУДЕРЖИМЫЕ",
     "serverId": "123",
     "tag": "TANK",
-    "todayScore": 286237130,
+    "todayScore": 558005868,
     "unionId": "34547",
     "unionScore": 0
   },
@@ -30,6 +30,36 @@
       "winnerScore": 728419400,
       "winnerTag": "BiGG",
       "winnerUnionId": "31818"
+    },
+    {
+      "activityId": 580010201,
+      "day": 2,
+      "loserScore": 485640987,
+      "mvpPlayer": "Sweatybollocks",
+      "mvpPlayerId": "127255314549",
+      "mvpScore": 15972407,
+      "mvpUnionId": "31818",
+      "opponentScore": 485640987,
+      "ownScore": 517688599,
+      "winner": "own",
+      "winnerScore": 517688599,
+      "winnerTag": "BiGG",
+      "winnerUnionId": "31818"
+    },
+    {
+      "activityId": 580010301,
+      "day": 3,
+      "loserScore": 497673752,
+      "mvpPlayer": "Kostayn7695",
+      "mvpPlayerId": "127037415541",
+      "mvpScore": 22996132,
+      "mvpUnionId": "31818",
+      "opponentScore": 497673752,
+      "ownScore": 574810974,
+      "winner": "own",
+      "winnerScore": 574810974,
+      "winnerTag": "BiGG",
+      "winnerUnionId": "31818"
     }
   ],
   "daily_stages": [
@@ -39,6 +69,24 @@
       "wins_awarded": 1,
       "home_points": 728419400,
       "opp_points": 639015376,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "tue",
+      "stage_num": 2,
+      "wins_awarded": 2,
+      "home_points": 517688599,
+      "opp_points": 485640987,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "wed",
+      "stage_num": 3,
+      "wins_awarded": 2,
+      "home_points": 574810974,
+      "opp_points": 497673752,
       "winner": "home",
       "source": "bridge_daily_battle_info"
     }
