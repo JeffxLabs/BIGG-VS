@@ -1,24 +1,26 @@
 {
   "accepted": true,
   "account": "bigg",
-  "archive_commit": "aa05bb86b72239681c8eda3fcbd00e19b7d9db6f",
-  "archive_path": "runs/2026-12-26/E9FA5BA9-7D75-4727-8D61-DD9C80C44D56/bigg",
+  "archive_commit": "a270ecf7bdb194f6e6fd7537140ae525f8621845",
+  "archive_path": "runs/2026-12-26/C59B54F5-66F6-41B4-AA82-CAD2C597C780/bigg",
   "capture": {
     "account": "bigg",
     "capture_mode": "bridge",
-    "captured_tabs": [
-      "tue",
-      "wed"
-    ],
     "ocr_backend": "bridge-direct",
-    "partial_week": true,
-    "sealed_at": "2026-12-24T09:00:13.285095+00:00",
-    "site_source_commit": "79bafa6cdb59a309425b03ab6019efb6318c6cab",
-    "verified_tabs": [
-      "mon",
-      "tue",
-      "wed"
-    ],
+    "sealed_at": "2026-12-27T01:21:09.305447+00:00",
+    "site_source_commit": "7dc63e456938fc08c4b84f850b64a07efcee0515",
+    "warnings": {
+      "checksum_issues": [
+        {
+          "diff": -49135596,
+          "player": "TonyLoco",
+          "status": "mismatch",
+          "sum_days": 54072191,
+          "tag": "BiGG",
+          "weekly": 4936595
+        }
+      ]
+    },
     "week": "2026-12-26",
     "worker_sha256": "50a7acf623ec63ba2d15f867d8635c46a1233b570ef402ee2913011c89197ec7",
     "worker_version": 1
@@ -27,12 +29,11 @@
   "capture_mode": "bridge",
   "chunks": [],
   "evidence_file": "bridge-evidence.json",
-  "job_id": "E9FA5BA9-7D75-4727-8D61-DD9C80C44D56",
+  "job_id": "C59B54F5-66F6-41B4-AA82-CAD2C597C780",
   "purpose": "capture",
   "repository": "git@github.com:JeffxLabs/BIGG-VS.git",
   "requested_accounts": [
-    "bigg",
-    "p1mp"
+    "bigg"
   ],
   "schema_version": 1,
   "week": "2026-12-26"

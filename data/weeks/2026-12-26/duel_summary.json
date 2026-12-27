@@ -3,15 +3,15 @@
     "name": "StormVanguar",
     "serverId": "117",
     "tag": "BiGG",
-    "todayScore": 620922351,
+    "todayScore": 463573981,
     "unionId": "31818",
-    "unionScore": 5
+    "unionScore": 9
   },
   "bridge_opponent": {
     "name": "НЕУДЕРЖИМЫЕ",
     "serverId": "123",
     "tag": "TANK",
-    "todayScore": 558005868,
+    "todayScore": 475562257,
     "unionId": "34547",
     "unionScore": 0
   },
@@ -60,6 +60,36 @@
       "winnerScore": 574810974,
       "winnerTag": "BiGG",
       "winnerUnionId": "31818"
+    },
+    {
+      "activityId": 580010401,
+      "day": 4,
+      "loserScore": 1111759033,
+      "mvpPlayer": "Fury73",
+      "mvpPlayerId": "127788490869",
+      "mvpScore": 44445048,
+      "mvpUnionId": "31818",
+      "opponentScore": 1111759033,
+      "ownScore": 1298747193,
+      "winner": "own",
+      "winnerScore": 1298747193,
+      "winnerTag": "BiGG",
+      "winnerUnionId": "31818"
+    },
+    {
+      "activityId": 580010501,
+      "day": 5,
+      "loserScore": 450022320,
+      "mvpPlayer": "Badhead",
+      "mvpPlayerId": "127975268469",
+      "mvpScore": 21219461,
+      "mvpUnionId": "31818",
+      "opponentScore": 450022320,
+      "ownScore": 509810294,
+      "winner": "own",
+      "winnerScore": 509810294,
+      "winnerTag": "BiGG",
+      "winnerUnionId": "31818"
     }
   ],
   "daily_stages": [
@@ -89,6 +119,45 @@
       "opp_points": 497673752,
       "winner": "home",
       "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "thu",
+      "stage_num": 4,
+      "wins_awarded": 2,
+      "home_points": 1298747193,
+      "opp_points": 1111759033,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "fri",
+      "stage_num": 5,
+      "wins_awarded": 2,
+      "home_points": 509810294,
+      "opp_points": 450022320,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "sat",
+      "stage_num": 6,
+      "wins_awarded": 4,
+      "home_points": 463573981,
+      "opp_points": 475562257,
+      "winner": "opp",
+      "source": "bridge_today_score"
     }
-  ]
+  ],
+  "bridge_league": {
+    "edition": 0,
+    "groupId": 0,
+    "leagueRank": 0,
+    "playerScore": 0,
+    "rankIndex": 4,
+    "rankItems": [],
+    "records": [],
+    "round": 0,
+    "settlementTime": 0,
+    "status": 0
+  }
 }
