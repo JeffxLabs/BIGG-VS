@@ -4,14 +4,14 @@
   "alliance_id": "31818",
   "alliance_tag": "Bigg",
   "alliance_name": "Бароны",
-  "updated_at_utc": "2026-12-29T11:21:31Z",
+  "updated_at_utc": "2026-12-29T13:09:11Z",
   "months": [
     {
       "month": "2026-12",
-      "data_version": "808f2f4516",
-      "oplogs": 640,
+      "data_version": "080c896349",
+      "oplogs": 663,
       "combats": 70,
-      "war": 371,
+      "war": 394,
       "members": 102,
       "tech": 24,
       "job": 106,
@@ -20,7 +20,7 @@
     },
     {
       "month": "2026-11",
-      "data_version": "fe7ab2e990",
+      "data_version": "5b91da76ab",
       "oplogs": 74,
       "combats": 1,
       "war": 0,
@@ -32,7 +32,7 @@
     },
     {
       "month": "2026-10",
-      "data_version": "f26aaa0f37",
+      "data_version": "0795124367",
       "oplogs": 175,
       "combats": 0,
       "war": 0,
@@ -44,7 +44,7 @@
     },
     {
       "month": "2026-09",
-      "data_version": "7ae343221c",
+      "data_version": "d931560ade",
       "oplogs": 61,
       "combats": 0,
       "war": 0,
@@ -56,7 +56,7 @@
     },
     {
       "month": "2026-08",
-      "data_version": "0554b3828c",
+      "data_version": "dacb11d7fa",
       "oplogs": 82,
       "combats": 0,
       "war": 0,
@@ -68,7 +68,7 @@
     },
     {
       "month": "2026-07",
-      "data_version": "0478200de6",
+      "data_version": "b9c7a1e642",
       "oplogs": 3,
       "combats": 0,
       "war": 0,
