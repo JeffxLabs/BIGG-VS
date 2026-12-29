@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "alliance_tag": "BiGG",
-  "alliance_name": "StormVanguar",
+  "alliance_name": "StormVanguard",
   "alliance_id": "31818",
   "server_id": "117",
   "latest": "data/roster/latest.json",
   "latest_csv": "data/roster/latest.csv",
-  "updated_at_server": "2026-12-26T23:21:09-02:00",
+  "updated_at_server": "2026-12-29T07:00:16-02:00",
   "member_count": 100,
-  "total_battle_power": 5705971099,
+  "total_battle_power": 6175084449,
   "history": [
     "2026-12-05",
     "2026-12-08",
@@ -19,6 +19,7 @@
     "2026-12-19",
     "2026-12-22",
     "2026-12-24",
-    "2026-12-26"
+    "2026-12-26",
+    "2026-12-29"
   ]
 }

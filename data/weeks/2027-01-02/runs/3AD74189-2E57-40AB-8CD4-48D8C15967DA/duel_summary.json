@@ -1,0 +1,58 @@
+{
+  "bridge_own": {
+    "name": "StormVanguard",
+    "serverId": "117",
+    "tag": "BiGG",
+    "todayScore": 235242753,
+    "unionId": "31818",
+    "unionScore": 1
+  },
+  "bridge_opponent": {
+    "name": "LEG10N",
+    "serverId": "116",
+    "tag": "L10N",
+    "todayScore": 191956256,
+    "unionId": "32343",
+    "unionScore": 0
+  },
+  "bridge_daily_stages": [
+    {
+      "activityId": 580010101,
+      "day": 1,
+      "loserScore": 453497585,
+      "mvpPlayer": "xx1x",
+      "mvpPlayerId": "128104267893",
+      "mvpScore": 31557802,
+      "mvpUnionId": "31818",
+      "opponentScore": 453497585,
+      "ownScore": 649180586,
+      "winner": "own",
+      "winnerScore": 649180586,
+      "winnerTag": "BiGG",
+      "winnerUnionId": "31818"
+    }
+  ],
+  "bridge_league": {
+    "edition": 0,
+    "groupId": 0,
+    "leagueRank": 0,
+    "playerScore": 0,
+    "rankIndex": 3,
+    "rankItems": [],
+    "records": [],
+    "round": 0,
+    "settlementTime": 0,
+    "status": 0
+  },
+  "daily_stages": [
+    {
+      "day": "mon",
+      "stage_num": 1,
+      "wins_awarded": 1,
+      "home_points": 649180586,
+      "opp_points": 453497585,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    }
+  ]
+}
