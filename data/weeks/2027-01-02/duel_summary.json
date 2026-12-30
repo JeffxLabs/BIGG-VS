@@ -3,15 +3,15 @@
     "name": "StormVanguard",
     "serverId": "117",
     "tag": "BiGG",
-    "todayScore": 235242753,
+    "todayScore": 232862385,
     "unionId": "31818",
-    "unionScore": 1
+    "unionScore": 3
   },
   "bridge_opponent": {
     "name": "LEG10N",
     "serverId": "116",
     "tag": "L10N",
-    "todayScore": 191956256,
+    "todayScore": 124314326,
     "unionId": "32343",
     "unionScore": 0
   },
@@ -28,6 +28,21 @@
       "ownScore": 649180586,
       "winner": "own",
       "winnerScore": 649180586,
+      "winnerTag": "BiGG",
+      "winnerUnionId": "31818"
+    },
+    {
+      "activityId": 580010201,
+      "day": 2,
+      "loserScore": 336073449,
+      "mvpPlayer": "xxNOMADxx",
+      "mvpPlayerId": "128020316276",
+      "mvpScore": 12261831,
+      "mvpUnionId": "32343",
+      "opponentScore": 336073449,
+      "ownScore": 448449576,
+      "winner": "own",
+      "winnerScore": 448449576,
       "winnerTag": "BiGG",
       "winnerUnionId": "31818"
     }
@@ -51,6 +66,15 @@
       "wins_awarded": 1,
       "home_points": 649180586,
       "opp_points": 453497585,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "tue",
+      "stage_num": 2,
+      "wins_awarded": 2,
+      "home_points": 448449576,
+      "opp_points": 336073449,
       "winner": "home",
       "source": "bridge_daily_battle_info"
     }

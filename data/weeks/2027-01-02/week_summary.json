@@ -12,10 +12,10 @@
   },
   "status": "in_progress",
   "live_tabs": [],
-  "captured_at_server": "2026-12-29T07:00:16-02:00",
+  "captured_at_server": "2026-12-30T07:00:15-02:00",
   "capture_window_server": [
     "2026-12-29T07:00:16-02:00",
-    "2026-12-29T07:00:16-02:00"
+    "2026-12-30T07:00:15-02:00"
   ],
   "captured_at_approximate": false,
   "snapshots": {
@@ -23,38 +23,44 @@
       "at": "2026-12-29T07:00:16-02:00",
       "source": "capture log",
       "approximate": false
+    },
+    "tue": {
+      "at": "2026-12-30T07:00:15-02:00",
+      "source": "capture log",
+      "approximate": false
     }
   },
   "score": {
-    "home": 1,
+    "home": 3,
     "opp": 0
   },
-  "wins_remaining": 12,
+  "wins_remaining": 10,
   "decided": null,
   "leading_live": {},
   "total_wins": 13,
   "wins_to_clinch": 7,
   "weekly_points": {
-    "home": 649180586,
-    "opp": 453497585
+    "home": 1097630162,
+    "opp": 789571034
   },
   "official_points": null,
   "quota": 11400000,
   "home_quota": {
-    "met": 14,
-    "near": 1,
-    "below": 85,
+    "met": 45,
+    "near": 2,
+    "below": 53,
     "members": 100,
     "left": 0,
-    "zero_points": 12,
+    "zero_points": 7,
     "new_members": 0
   },
   "roster": {
     "members": 100,
     "source": "query_public_info+memberDic",
-    "captured_at_server": "2026-12-29T07:00:16-02:00",
+    "captured_at_server": "2026-12-30T07:00:15-02:00",
     "snapshot_days": [
-      "tue"
+      "tue",
+      "wed"
     ]
   },
   "stages": [
@@ -87,18 +93,26 @@
       "day": "tue",
       "stage": 2,
       "wins": 2,
-      "status": "pending",
-      "home_points": 0,
-      "opp_points": 0,
-      "home_players": 0,
-      "opp_players": 0,
-      "winner": null,
-      "margin": 0,
-      "home_share": null,
-      "home_top10_share": null,
-      "home_median": 0,
-      "mvp_home": null,
-      "mvp_opp": null
+      "status": "final",
+      "home_points": 448449576,
+      "opp_points": 336073449,
+      "home_players": 91,
+      "opp_players": 61,
+      "winner": "home",
+      "margin": 112376127,
+      "home_share": 57.16,
+      "home_top10_share": 20.6,
+      "home_median": 4486468,
+      "mvp_home": {
+        "player": "BiggBro",
+        "points": 10350411,
+        "rank": 3
+      },
+      "mvp_opp": {
+        "player": "xxNOMADxx",
+        "points": 12261831,
+        "rank": 1
+      }
     },
     {
       "day": "wed",
@@ -181,7 +195,7 @@
         "live": false
       },
       "tue": {
-        "rows": 0,
+        "rows": 152,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -226,7 +240,7 @@
         "live": false
       },
       "week": {
-        "rows": 146,
+        "rows": 155,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -236,7 +250,7 @@
       }
     },
     "checksum": {
-      "exact": 158
+      "exact": 162
     },
     "checksum_issues": []
   },

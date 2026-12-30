@@ -1,0 +1,37 @@
+{
+  "accepted": true,
+  "account": "bigg",
+  "archive_commit": "90e891f0fee71be4d14b4425b2ff10c449b84ad3",
+  "archive_path": "runs/2027-01-02/5214ED73-6BC9-4A98-9467-6D511E402691/bigg",
+  "capture": {
+    "account": "bigg",
+    "capture_mode": "bridge",
+    "captured_tabs": [
+      "tue"
+    ],
+    "ocr_backend": "bridge-direct",
+    "partial_week": true,
+    "sealed_at": "2026-12-30T09:00:15.828068+00:00",
+    "site_source_commit": "9111b357a37d6aee196b210ec589b3c351e82f26",
+    "verified_tabs": [
+      "mon",
+      "tue"
+    ],
+    "week": "2027-01-02",
+    "worker_sha256": "57d376f3f7f294f69938fcd275b9e532f281695b4f489c4e6a95ee2fa23ece18",
+    "worker_version": 1
+  },
+  "capture_events": 0,
+  "capture_mode": "bridge",
+  "chunks": [],
+  "evidence_file": "bridge-evidence.json",
+  "job_id": "5214ED73-6BC9-4A98-9467-6D511E402691",
+  "purpose": "capture",
+  "repository": "git@github.com:JeffxLabs/BIGG-VS.git",
+  "requested_accounts": [
+    "bigg",
+    "p1mp"
+  ],
+  "schema_version": 1,
+  "week": "2027-01-02"
+}
