@@ -131,27 +131,27 @@ window.VS_MANIFEST = [
       "server": "S117"
     },
     "opponent": {
-      "tag": "L10N",
-      "name": "LEG10N",
+      "tag": "REX",
+      "name": "RogueExodus",
       "server": "S116"
     },
     "status": "in_progress",
     "score": {
-      "home": 3,
+      "home": 5,
       "opp": 0
     },
     "decided": null,
     "weekly_points": {
-      "home": 1097630162,
-      "opp": 789571034
+      "home": 1640697021,
+      "opp": 1070847233
     },
     "members": 100,
-    "captured_at_server": "2026-12-30T07:00:15-02:00",
+    "captured_at_server": "2026-12-31T07:00:17-02:00",
     "capture_window_server": [
       "2026-12-29T07:00:16-02:00",
-      "2026-12-30T07:00:15-02:00"
+      "2026-12-31T07:00:17-02:00"
     ],
     "captured_at_approximate": false,
-    "data_version": "e4f23f6d99"
+    "data_version": "c9492176a0"
   }
 ];
