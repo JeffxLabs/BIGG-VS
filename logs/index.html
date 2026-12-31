@@ -135,7 +135,9 @@ tr.combat-row:hover td{background:color-mix(in srgb,var(--home) 8%,var(--surface
 .pd-bar-good{background:#22c55e}.pd-bar-warn{background:#f59e0b}.pd-bar-bad{background:#ef4444}
 .pd-th-btn{background:none;border:0;color:inherit;font:inherit;font-weight:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:4px}
 .pd-th-btn:hover{color:var(--text)}
-.pd-hist{display:flex;flex-wrap:wrap;gap:4px}
+.pd-hist{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start;align-content:flex-start}
+.pd-hist .pill{flex:0 0 auto;height:auto;line-height:1.4;padding:2px 9px}
+.pd-week-box{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:9px;background:var(--surface);border:1px solid var(--line);min-width:0}
 .pill-warn{background:color-mix(in srgb,#f59e0b 16%,transparent);color:#f59e0b;border:1px solid color-mix(in srgb,#f59e0b 40%,transparent)}
 .pd-table-view th:first-child,.pd-table-view td:first-child{position:sticky;left:0;z-index:1;background:var(--surface)}
 .pd-table-view th:first-child{z-index:3;background:var(--surface-2)}
@@ -763,11 +765,13 @@ function renderPandoraSection(){
       const oppLabel=ev.result?.enemy_tag?`[${ev.result.enemy_tag}]${ev.result.enemy_name?' '+ev.result.enemy_name:''}`:(ev.result?.enemy_name||'');
       const scoreTxt=ev.result?.own_score!=null?`<span class="small num dim">${n(ev.result.own_score,true)} – ${n(ev.result.enemy_score||0,true)}${oppLabel?` vs ${esc(oppLabel)}`:''}</span>`:(oppLabel?`<span class="small dim">vs ${esc(oppLabel)}</span>`:'');
       const ns=(ev.no_shows_main||[]);
-      const nsHtml=ns.length?ns.map(p=>pill(`${p.name} (${n(p.power,true)})`,'pill-opp pill-xs')).join(' '):'<span class="small" style="color:var(--met-ink)">All expected main showed up</span>';
-      const attHtml=(ev.attended||[]).map(p=>pill(`${p.name}${p.score?` · ${n(p.score,true)}`:''}`,'pill-good pill-xs')).join(' ')||'<span class="dim small">None recorded</span>';
-      const expMainHtml=(ev.expected_main||[]).map(p=>pill(`${p.name} (${n(p.power,true)})`,'pill-xs')).join(' ')||'<span class="dim small">None</span>';
-      const expSubHtml=(ev.expected_sub||[]).map(p=>pill(`${p.name} (${n(p.power,true)})`,'pill-xs')).join(' ')||'<span class="dim small">None</span>';
-      return `<details class="pd-week-card"><summary class="pd-week-sum"><strong class="num">${esc(ev.week)}</strong>${pill('Team '+ev.team,ev.team==='A'?'pill-home pill-xs':'pill-xs')}${res}${scoreTxt}<span class="pd-week-metrics num"><span>Exp Main: <strong>${n((ev.expected_main||[]).length)}</strong> (${n(ev.expected_main_power,true)})</span><span>Attended: <strong>${n((ev.attended||[]).length)}</strong> (${n(ev.attended_power,true)})</span><span>No-Shows: <strong style="color:${ns.length?'var(--opp-ink)':'var(--met-ink)'}">${n(ns.length)}</strong></span></span></summary><div class="pd-week-grid"><div class="log-side"><div class="log-side-head" style="color:var(--opp-ink)">Main No-Shows (${ns.length})</div><div class="pd-hist">${nsHtml}</div></div><div class="log-side"><div class="log-side-head" style="color:var(--met-ink)">Showed Up (${(ev.attended||[]).length})</div><div class="pd-hist">${attHtml}</div></div><div class="log-side"><div class="log-side-head">Expected Main (${(ev.expected_main||[]).length})</div><div class="pd-hist">${expMainHtml}</div></div><div class="log-side"><div class="log-side-head">Expected Sub (${(ev.expected_sub||[]).length})</div><div class="pd-hist">${expSubHtml}</div></div></div></details>`;
+      const nsHtml=ns.length?ns.map(p=>pill(`${p.name}${p.power?` (${n(p.power,true)})`:''}`,'pill-opp pill-xs')).join(''):'<span class="small" style="color:var(--met-ink)">All expected main showed up</span>';
+      const attHtml=(ev.attended||[]).map(p=>pill(`${p.name}${p.score?` · ${n(p.score,true)}`:''}`,'pill-good pill-xs')).join('')||'<span class="dim small">None recorded</span>';
+      const expMainHtml=(ev.expected_main||[]).map(p=>pill(`${p.name}${p.power?` (${n(p.power,true)})`:''}`,'pill-xs')).join('')||'<span class="dim small">None</span>';
+      const expSubHtml=(ev.expected_sub||[]).map(p=>pill(`${p.name}${p.power?` (${n(p.power,true)})`:''}`,'pill-xs')).join('')||'<span class="dim small">None</span>';
+      const expPwr=ev.expected_main_power?` (${n(ev.expected_main_power,true)})`:'';
+      const attPwr=ev.attended_power?` (${n(ev.attended_power,true)})`:'';
+      return `<details class="pd-week-card"><summary class="pd-week-sum"><strong class="num">${esc(ev.week)}</strong>${pill('Team '+ev.team,ev.team==='A'?'pill-home pill-xs':'pill-xs')}${res}${scoreTxt}<span class="pd-week-metrics num"><span>Exp Main: <strong>${n((ev.expected_main||[]).length)}</strong>${expPwr}</span><span>Attended: <strong>${n((ev.attended||[]).length)}</strong>${attPwr}</span><span>No-Shows: <strong style="color:${ns.length?'var(--opp-ink)':'var(--met-ink)'}">${n(ns.length)}</strong></span></span></summary><div class="pd-week-grid"><div class="pd-week-box"><div class="log-side-head" style="color:var(--opp-ink)">Main No-Shows (${ns.length})</div><div class="pd-hist">${nsHtml}</div></div><div class="pd-week-box"><div class="log-side-head" style="color:var(--met-ink)">Showed Up (${(ev.attended||[]).length})</div><div class="pd-hist">${attHtml}</div></div><div class="pd-week-box"><div class="log-side-head">Expected Main (${(ev.expected_main||[]).length})</div><div class="pd-hist">${expMainHtml}</div></div><div class="pd-week-box"><div class="log-side-head">Expected Sub (${(ev.expected_sub||[]).length})</div><div class="pd-hist">${expSubHtml}</div></div></div></details>`;
     }).join('');
     bodyHtml=rows||`<div class="empty">${esc(t('no_results'))}</div>`;
   }
