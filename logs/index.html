@@ -125,6 +125,54 @@ tr.combat-row:hover td{background:color-mix(in srgb,var(--home) 8%,var(--surface
 .br-open-btn{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:3px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--home) 50%,transparent);background:color-mix(in srgb,var(--home) 10%,transparent);color:var(--home-ink);font-size:12px;font-weight:600;cursor:pointer}
 .br-open-btn:hover{background:color-mix(in srgb,var(--home) 20%,transparent)}
 .br-open-btn img{width:14px;height:14px;object-fit:contain}
+.pd-chip-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 10px}
+.pd-chip{min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.pd-chip:hover{border-color:var(--line-3);color:var(--text)}
+.pd-chip[aria-pressed="true"]{background:color-mix(in srgb,var(--home) 18%,var(--surface-2));border-color:var(--home);color:var(--home-ink)}
+.pd-chip-bad[aria-pressed="true"]{background:color-mix(in srgb,var(--opp) 18%,var(--surface-2));border-color:var(--opp);color:var(--opp-ink)}
+.pd-bar{height:6px;width:64px;border-radius:999px;background:var(--surface-3);overflow:hidden;margin:3px 0 0 auto;border:1px solid var(--line-2)}
+.pd-bar-fill{height:100%;border-radius:999px}
+.pd-bar-good{background:#22c55e}.pd-bar-warn{background:#f59e0b}.pd-bar-bad{background:#ef4444}
+.pd-th-btn{background:none;border:0;color:inherit;font:inherit;font-weight:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:4px}
+.pd-th-btn:hover{color:var(--text)}
+.pd-hist{display:flex;flex-wrap:wrap;gap:4px}
+.pill-warn{background:color-mix(in srgb,#f59e0b 16%,transparent);color:#f59e0b;border:1px solid color-mix(in srgb,#f59e0b 40%,transparent)}
+.pd-table-view th:first-child,.pd-table-view td:first-child{position:sticky;left:0;z-index:1;background:var(--surface)}
+.pd-table-view th:first-child{z-index:3;background:var(--surface-2)}
+.pd-table-view tbody tr:hover td:first-child{background:var(--surface-2)}
+.pd-cards{display:none;gap:10px}
+.pd-card{background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px;padding:12px 13px;display:grid;gap:9px;min-width:0}
+.pd-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pd-card-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14.5px;min-width:0;overflow-wrap:anywhere}
+.pd-card-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
+.pd-stat{display:grid;gap:2px;min-width:0}
+.pd-stat-k{font-size:10.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.03em}
+.pd-stat-v{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.pd-card-row{display:grid;gap:4px}
+.pd-card-row-lbl{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.03em}
+.pd-week-card{border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;background:var(--surface-2);margin-top:8px}
+.pd-week-sum{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;border:0;padding:0;color:var(--text);width:100%;cursor:pointer;list-style:none}
+.pd-week-sum::-webkit-details-marker{display:none}
+.pd-week-sum::before{content:'▸';color:var(--text-3);font-size:12px;transition:transform .15s}
+.pd-week-card[open]>.pd-week-sum::before{transform:rotate(90deg)}
+.pd-week-metrics{display:flex;flex-wrap:wrap;gap:6px 12px;margin-left:auto;font-size:12.5px}
+.pd-week-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);white-space:normal}
+@media(max-width:739px){
+  .pd-table-view{display:none}
+  .pd-cards{display:grid}
+  .pd-chip{min-height:36px;padding:4px 12px;font-size:12.5px}
+  .pd-bar{margin:3px 0 0 0;width:100%}
+  .pd-week-metrics{margin-left:0;width:100%;padding-top:4px;border-top:1px solid var(--line)}
+  .pd-week-grid{grid-template-columns:1fr}
+}
+@media(max-width:599px){
+  #pdSortSelect{width:100%;height:38px;margin-left:0!important}
+}
+@media(max-width:420px){
+  .tile{padding:11px 12px}
+  .tile strong{font-size:clamp(16px,4.8vw,22px)}
+  .pd-card-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 /* In-game Battle Report Modal */
 dialog.br-dialog{width:min(860px,calc(100% - 20px));max-height:92vh;padding:0;overflow:hidden;border-radius:16px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);display:none;flex-direction:column}
@@ -256,7 +304,7 @@ const STORAGE_PREFIX='bigg';
 function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function persist(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 let lang=initial.get('lang')||stored(STORAGE_PREFIX+'.lang')||'en';if(!window.I18N?.[lang])lang='en';
-let state={cat:initial.get('cat')||'all',month:initial.get('month')||'',outcome:initial.get('outcome')||'all',pvpOnly:initial.get('pvp')==='1',query:initial.get('q')||'',pdView:initial.get('pdv')||'weeks',pdTeam:initial.get('pdt')||'all'};
+let state={cat:initial.get('cat')||'all',month:initial.get('month')||'',outcome:initial.get('outcome')||'all',pvpOnly:initial.get('pvp')==='1',query:initial.get('q')||'',pdView:initial.get('pdv')||'weeks',pdTeam:initial.get('pdt')||'all',pdFilter:initial.get('pdf')||'all',pdSort:initial.get('pds')||'noshow'};
 let renderToken=0,logsIndexPromise=null,logsIndexData=null,activeLogsMonth=null,logsPandoraPromise=null,activePandora=null;const logMonthPromises=new Map();
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -287,7 +335,7 @@ function chrome(){
   const pt=$('#pageTitle');if(pt)pt.textContent=label||t('logs');
   const rl=$('#repoLink');if(rl)rl.href='https://github.com/'+SITE.repo;
 }
-function sync(){const u=new URL(location.href);Object.entries({cat:state.cat!=='all'?state.cat:'',month:state.month,outcome:state.outcome!=='all'?state.outcome:'',pvp:state.pvpOnly?'1':'',q:state.query,pdv:state.cat==='pandora'?state.pdView:'',pdt:state.cat==='pandora'&&state.pdTeam!=='all'?state.pdTeam:'',lang,theme:document.documentElement.dataset.theme}).forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));try{history.replaceState(null,'',u)}catch(e){}}
+function sync(){const u=new URL(location.href);Object.entries({cat:state.cat!=='all'?state.cat:'',month:state.month,outcome:state.outcome!=='all'?state.outcome:'',pvp:state.pvpOnly?'1':'',q:state.query,pdv:state.cat==='pandora'?state.pdView:'',pdt:state.cat==='pandora'&&state.pdTeam!=='all'?state.pdTeam:'',pdf:state.cat==='pandora'&&state.pdView==='noshows'&&state.pdFilter!=='all'?state.pdFilter:'',pds:state.cat==='pandora'&&state.pdView==='noshows'&&state.pdSort!=='noshow'?state.pdSort:'',lang,theme:document.documentElement.dataset.theme}).forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));try{history.replaceState(null,'',u)}catch(e){}}
 
 function loadBanner(){
   const hub=(SITE.avatar_hub||'https://jeffxlabs.github.io/ZR-117/').replace(/\/?$/,'/');
@@ -601,16 +649,63 @@ function loadLogsPandora(version){
   });
   return logsPandoraPromise;
 }
-function renderPandoraSection(){
+function pandoraEnrichPlayer(p){
+  const attW=p.attended_weeks||[],nsW=p.no_show_weeks||[];
+  const attA=p.attended_a!=null?p.attended_a:attW.filter(w=>w.team==='A').length;
+  const attB=p.attended_b!=null?p.attended_b:attW.filter(w=>w.team==='B').length;
+  const ns=Number(p.no_shows||0),exp=Number(p.expected_main||0),attM=Number(p.attended_main||0),sub=Number(p.sub_attended||0);
+  const pctVal=p.attendance_pct!=null?Number(p.attendance_pct):(exp>0?Math.round(1000*attM/exp)/10:null);
+  const tier=ns>=2?{label:'Repeat NS',cls:'pill-opp pill-xs'}:ns===1?{label:'Watch',cls:'pill-warn pill-xs'}:exp>0?{label:'Reliable',cls:'pill-good pill-xs'}:sub>0?{label:'Sub Fill-in',cls:'pill-home pill-xs'}:{label:'New',cls:'pill-xs'};
+  const timeline=[
+    ...attW.map(w=>({week:w.week||'',team:w.team||'',kind:'att',result:w.result||null,score:w.score||0,own_score:w.own_score,enemy_score:w.enemy_score,enemy_tag:w.enemy_tag})),
+    ...nsW.map(w=>({week:w.week||'',team:w.team||'',kind:'ns',result:null}))
+  ].sort((a,b)=>(b.week||'').localeCompare(a.week||'')||(a.team||'').localeCompare(b.team||''));
+  return {...p,attA,attB,totalAtt:attA+attB,ns,exp,attM,sub,pctVal,tier,timeline};
+}
+function filteredPandoraEvents(){
   const pd=activePandora||{events:[],players:[]};
-  const allEv=pd.events||[],allPl=pd.players||[];
   const q=state.query.trim().toLocaleLowerCase();
-  const teamEv=allEv.filter(ev=>{
+  return (pd.events||[]).filter(ev=>{
     if(state.pdTeam!=='all'&&ev.team!==state.pdTeam)return false;
     if(!q)return true;
     const hay=[ev.week,ev.team,ev.result?.enemy_tag,ev.result?.enemy_name,...(ev.no_shows_main||[]).map(p=>p.name),...(ev.attended||[]).map(p=>p.name)].join(' ').toLocaleLowerCase();
     return hay.includes(q);
   });
+}
+function filteredPandoraPlayers(ignoreFilter=false){
+  const pd=activePandora||{events:[],players:[]};
+  const q=state.query.trim().toLocaleLowerCase();
+  const list=(pd.players||[]).map(pandoraEnrichPlayer).filter(p=>{
+    if(state.pdTeam!=='all'){
+      const hasTeam=(p.no_show_weeks||[]).some(w=>w.team===state.pdTeam)||(p.attended_weeks||[]).some(w=>w.team===state.pdTeam);
+      if(!hasTeam)return false;
+    }
+    if(!ignoreFilter){
+      if(state.pdFilter==='noshow'&&p.ns<=0)return false;
+      if(state.pdFilter==='repeat'&&p.ns<2)return false;
+      if(state.pdFilter==='reliable'&&!(p.exp>0&&p.ns===0))return false;
+      if(state.pdFilter==='sub'&&p.sub<=0)return false;
+    }
+    if(!q)return true;
+    return [p.name,p.uid,p.tier.label,...(p.no_show_weeks||[]).map(w=>w.week+' '+w.team),...(p.attended_weeks||[]).map(w=>w.week+' '+w.team+' '+(w.result||'')+' '+(w.enemy_tag||''))].join(' ').toLocaleLowerCase().includes(q);
+  });
+  const s=state.pdSort||'noshow';
+  list.sort((a,b)=>{
+    if(s==='pct_asc')return (a.pctVal??999)-(b.pctVal??999)||b.ns-a.ns||(b.power||0)-(a.power||0);
+    if(s==='pct_desc')return (b.pctVal??-1)-(a.pctVal??-1)||b.attM-a.attM||(b.power||0)-(a.power||0);
+    if(s==='team_a')return b.attA-a.attA||b.totalAtt-a.totalAtt||(b.power||0)-(a.power||0);
+    if(s==='team_b')return b.attB-a.attB||b.totalAtt-a.totalAtt||(b.power||0)-(a.power||0);
+    if(s==='attended')return b.totalAtt-a.totalAtt||a.ns-b.ns||(b.power||0)-(a.power||0);
+    if(s==='power')return (b.power||0)-(a.power||0)||a.ns-b.ns;
+    if(s==='name')return String(a.name||'').localeCompare(String(b.name||''));
+    return b.ns-a.ns||b.exp-a.exp||(b.power||0)-(a.power||0);
+  });
+  return list;
+}
+function renderPandoraSection(){
+  const pd=activePandora||{events:[],players:[]};
+  const allEv=pd.events||[];
+  const teamEv=filteredPandoraEvents();
   const settled=teamEv.filter(ev=>ev.status==='settled'&&!ev.result?.is_bye);
   const totalExp=sum(settled.map(ev=>(ev.expected_main||[]).length));
   const totalNs=sum(settled.map(ev=>(ev.no_shows_main||[]).length));
@@ -619,32 +714,49 @@ function renderPandoraSection(){
   const wlTxt=[wl('A'),wl('B')].filter(Boolean).join(' · ')||'—';
   const latestA=allEv.find(ev=>ev.team==='A'),latestB=allEv.find(ev=>ev.team==='B');
   const latestPwr=[latestA?`A ${n(latestA.expected_total_power,true)}`:'',latestB?`B ${n(latestB.expected_total_power,true)}`:''].filter(Boolean).join(' · ')||'—';
-  const tilesHtml=`<div class="tiles">${tile('Battles Tracked',n(teamEv.length),`${n(allEv.filter(e=>e.team==='A').length)} A · ${n(allEv.filter(e=>e.team==='B').length)} B`)}${tile('Results (W-L)',esc(wlTxt),'Settled battles')}${tile('Avg Main Attendance',totalExp?pct(avgPct):'—',totalExp?`${n(totalExp-totalNs)} / ${n(totalExp)} showed · ${n(totalNs)} NS`:'')}${tile('Latest Team Power',esc(latestPwr),'Main + Sub combined')}</div>`;
+  const tilesHtml=`<div class="tiles" id="pdTiles">${tile('Battles Tracked',n(teamEv.length),`${n(allEv.filter(e=>e.team==='A').length)} A · ${n(allEv.filter(e=>e.team==='B').length)} B`)}${tile('Results (W-L)',esc(wlTxt),'Settled battles')}${tile('Avg Main Attendance',totalExp?pct(avgPct):'—',totalExp?`${n(totalExp-totalNs)} / ${n(totalExp)} showed · ${n(totalNs)} NS`:'')}${tile('Latest Team Power',esc(latestPwr),'Main + Sub combined')}</div>`;
   const subTabs=`<div class="segmented" role="tablist" aria-label="Pandora view" style="margin-bottom:10px"><button type="button" data-pd-view="weeks" aria-pressed="${state.pdView==='weeks'}">Week by Week</button><button type="button" data-pd-view="noshows" aria-pressed="${state.pdView==='noshows'}">No-Show Tracker</button></div>`;
   let bodyHtml='';
   if(!allEv.length){
     bodyHtml=`<div class="empty">No Pandora signup or attendance events synced yet. Enable Pandora upload in Log Relay settings inside zroute-plus.</div>`;
   }else if(state.pdView==='noshows'){
-    const players=allPl.filter(p=>{
-      if(state.pdTeam!=='all'){
-        const hasTeam=(p.no_show_weeks||[]).some(w=>w.team===state.pdTeam)||(p.attended_weeks||[]).some(w=>w.team===state.pdTeam);
-        if(!hasTeam)return false;
-      }
-      if(!q)return true;
-      return [p.name,p.uid,...(p.no_show_weeks||[]).map(w=>w.week+' '+w.team),...(p.attended_weeks||[]).map(w=>w.week+' '+w.team+' '+(w.result||''))].join(' ').toLocaleLowerCase().includes(q);
-    });
+    const basePl=filteredPandoraPlayers(true);
+    const players=filteredPandoraPlayers(false);
+    const cAll=basePl.length,cNs=basePl.filter(p=>p.ns>0).length,cRep=basePl.filter(p=>p.ns>=2).length,cRel=basePl.filter(p=>p.exp>0&&p.ns===0).length,cSub=basePl.filter(p=>p.sub>0).length;
+    const chip=(id,lbl,cnt,bad=false)=>`<button type="button" class="pd-chip${bad?' pd-chip-bad':''}" data-pd-filter="${id}" aria-pressed="${state.pdFilter===id}">${esc(lbl)} <span class="num dim">${n(cnt)}</span></button>`;
+    const sortSel=`<select id="pdSortSelect" class="select" aria-label="Sort players" style="margin-left:auto;height:30px;font-size:12px"><option value="noshow" ${state.pdSort==='noshow'?'selected':''}>Sort: Most No-Shows</option><option value="pct_asc" ${state.pdSort==='pct_asc'?'selected':''}>Sort: Lowest Attend %</option><option value="pct_desc" ${state.pdSort==='pct_desc'?'selected':''}>Sort: Highest Attend %</option><option value="team_a" ${state.pdSort==='team_a'?'selected':''}>Sort: Team A Count</option><option value="team_b" ${state.pdSort==='team_b'?'selected':''}>Sort: Team B Count</option><option value="attended" ${state.pdSort==='attended'?'selected':''}>Sort: Total Attended</option><option value="power" ${state.pdSort==='power'?'selected':''}>Sort: Power</option><option value="name" ${state.pdSort==='name'?'selected':''}>Sort: Name</option></select>`;
+    const filterBar=`<div class="pd-chip-bar">${chip('all','All',cAll)}${chip('noshow','No-Shows',cNs,true)}${chip('repeat','Repeat 2+',cRep,true)}${chip('reliable','100% Reliable',cRel)}${chip('sub','Sub Fill-ins',cSub)}${sortSel}</div>`;
+    const thSort=(lbl,key)=>{const active=state.pdSort===key;return `<button type="button" class="pd-th-btn" data-pd-sort="${key}">${esc(lbl)}${active?' ▼':''}</button>`};
     const rows=players.map(p=>{
-      const attA=p.attended_a!=null?p.attended_a:(p.attended_weeks||[]).filter(w=>w.team==='A').length;
-      const attB=p.attended_b!=null?p.attended_b:(p.attended_weeks||[]).filter(w=>w.team==='B').length;
-      const missed=(p.no_show_weeks||[]).map(w=>pill(`${w.week} ${w.team}`,'pill-opp pill-xs')).join(' ')||'<span class="dim small">None</span>';
-      const attHistory=(p.attended_weeks||[]).slice(0,6).map(w=>{
-        const r=w.result==='win'?' W':w.result==='loss'?' L':w.result==='bye'?' BYE':'';
-        const cls=w.result==='win'?'pill-good pill-xs':w.result==='loss'?'pill-opp pill-xs':'pill-xs';
-        return pill(`${w.week} ${w.team}${r}`,cls);
-      }).join(' ')||'<span class="dim small">—</span>';
-      return `<tr><td><strong>${esc(p.name)}</strong></td><td class="r num">${n(p.power,true)}</td><td class="r num">${n(attA)}</td><td class="r num">${n(attB)}</td><td class="r num">${n(p.expected_main)}</td><td class="r num">${n(p.attended_main)}</td><td class="r num">${p.no_shows>0?pill(String(p.no_shows),'pill-opp pill-xs'):pill('0','pill-good pill-xs')}</td><td class="r num">${p.attendance_pct!=null?pct(p.attendance_pct):'—'}</td><td class="r num">${n(p.sub_attended)}</td><td style="white-space:normal;min-width:160px">${attHistory}</td><td style="white-space:normal;min-width:160px">${missed}</td></tr>`;
+      const barCls=p.pctVal==null?'':p.pctVal>=85?'pd-bar-good':p.pctVal>=60?'pd-bar-warn':'pd-bar-bad';
+      const pctCell=p.pctVal!=null?`<div>${pct(p.pctVal)}</div><div class="pd-bar"><div class="pd-bar-fill ${barCls}" style="width:${Math.max(0,Math.min(100,p.pctVal))}%"></div></div>`:'—';
+      const histHtml=p.timeline.slice(0,8).map(w=>{
+        const shortW=String(w.week||'').replace(/^\d{4}-/,'');
+        if(w.kind==='ns'){
+          return `<span class="pill pill-opp pill-xs" title="${esc(w.week)} · Team ${esc(w.team)} · No-Show">${esc(shortW)} ${esc(w.team)}✗</span>`;
+        }
+        const r=w.result==='win'?'W':w.result==='loss'?'L':w.result==='bye'?'B':'';
+        const cls=w.result==='win'?'pill-good pill-xs':w.result==='loss'?'pill-warn pill-xs':'pill-xs';
+        const tip=`${w.week} · Team ${w.team} · Attended${w.result?' ('+w.result.toUpperCase()+')':''}${w.own_score!=null?` · ${n(w.own_score,true)}-${n(w.enemy_score||0,true)}`:''}${w.enemy_tag?` vs [${w.enemy_tag}]`:''}${w.score?` · Score ${n(w.score,true)}`:''}`;
+        return `<span class="pill ${cls}" title="${esc(tip)}">${esc(shortW)} ${esc(w.team)}✓${r}</span>`;
+      }).join('')||'<span class="dim small">—</span>';
+      const missed=(p.no_show_weeks||[]).map(w=>pill(`${String(w.week||'').replace(/^\d{4}-/,'')} ${w.team}`,'pill-opp pill-xs')).join(' ')||'<span class="dim small">None</span>';
+      return `<tr><td><div><strong>${esc(p.name)}</strong> ${pill(p.tier.label,p.tier.cls)}</div></td><td class="r num">${n(p.power,true)}</td><td class="r num">${p.attA>0?pill(String(p.attA),'pill-home pill-xs'):'<span class="dim">0</span>'}</td><td class="r num">${p.attB>0?pill(String(p.attB),'pill-xs'):'<span class="dim">0</span>'}</td><td class="r num">${n(p.attM)} / ${n(p.exp)}</td><td class="r num">${p.ns>0?pill(String(p.ns),'pill-opp pill-xs'):pill('0','pill-good pill-xs')}</td><td class="r num">${pctCell}</td><td class="r num">${p.sub>0?n(p.sub):'<span class="dim">0</span>'}</td><td style="white-space:normal;min-width:190px"><div class="pd-hist">${histHtml}</div></td><td style="white-space:normal;min-width:130px">${missed}</td></tr>`;
     }).join('');
-    bodyHtml=wrapTable([{html:'Player'},{html:'Power',cls:'r'},{html:'Team A',cls:'r'},{html:'Team B',cls:'r'},{html:'Expected',cls:'r'},{html:'Showed Up',cls:'r'},{html:'No-Shows',cls:'r'},{html:'Attend %',cls:'r'},{html:'Sub Fill-ins',cls:'r'},{html:'Attended / Results'},{html:'Missed Weeks'}],rows,{label:'Pandora No-Show Tracker',style:'max-height:70vh'});
+    const cards=players.map(p=>{
+      const barCls=p.pctVal==null?'':p.pctVal>=85?'pd-bar-good':p.pctVal>=60?'pd-bar-warn':'pd-bar-bad';
+      const pctHtml=p.pctVal!=null?`${pct(p.pctVal)}<div class="pd-bar"><div class="pd-bar-fill ${barCls}" style="width:${Math.max(0,Math.min(100,p.pctVal))}%"></div></div>`:'—';
+      const histHtml=p.timeline.slice(0,8).map(w=>{
+        const shortW=String(w.week||'').replace(/^\d{4}-/,'');
+        if(w.kind==='ns')return `<span class="pill pill-opp pill-xs" title="${esc(w.week)} · Team ${esc(w.team)} · No-Show">${esc(shortW)} ${esc(w.team)}✗</span>`;
+        const r=w.result==='win'?'W':w.result==='loss'?'L':w.result==='bye'?'B':'';
+        const cls=w.result==='win'?'pill-good pill-xs':w.result==='loss'?'pill-warn pill-xs':'pill-xs';
+        return `<span class="pill ${cls}">${esc(shortW)} ${esc(w.team)}✓${r}</span>`;
+      }).join('')||'<span class="dim small">—</span>';
+      const missed=(p.no_show_weeks||[]).map(w=>pill(`${String(w.week||'').replace(/^\d{4}-/,'')} ${w.team}`,'pill-opp pill-xs')).join(' ');
+      return `<article class="pd-card"><div class="pd-card-head"><div class="pd-card-name"><strong>${esc(p.name)}</strong>${pill(p.tier.label,p.tier.cls)}</div><div class="log-meta"><span class="small num dim">${n(p.power,true)}</span>${p.ns>0?pill(`${p.ns} NS`,'pill-opp pill-xs'):pill('0 NS','pill-good pill-xs')}</div></div><div class="pd-card-stats"><div class="pd-stat"><span class="pd-stat-k">Team A</span><span class="pd-stat-v">${n(p.attA)}</span></div><div class="pd-stat"><span class="pd-stat-k">Team B</span><span class="pd-stat-v">${n(p.attB)}</span></div><div class="pd-stat"><span class="pd-stat-k">Main</span><span class="pd-stat-v">${n(p.attM)}/${n(p.exp)}${p.sub>0?` <span class="dim small">+${n(p.sub)}s</span>`:''}</span></div><div class="pd-stat"><span class="pd-stat-k">Attend %</span><span class="pd-stat-v">${pctHtml}</span></div></div><div class="pd-card-row"><span class="pd-card-row-lbl">Recent History & Results</span><div class="pd-hist">${histHtml}</div></div>${missed?`<div class="pd-card-row"><span class="pd-card-row-lbl" style="color:var(--opp-ink)">Missed Weeks</span><div class="pd-hist">${missed}</div></div>`:''}</article>`;
+    }).join('')||`<div class="empty">${esc(t('no_results'))}</div>`;
+    bodyHtml=`${filterBar}<p class="count" style="margin:0 0 8px">${n(players.length)} / ${n(cAll)} players</p><div class="pd-table-view">${wrapTable([{html:thSort('Player','name')},{html:thSort('Power','power'),cls:'r'},{html:thSort('Team A','team_a'),cls:'r'},{html:thSort('Team B','team_b'),cls:'r'},{html:'Main (Show/Exp)',cls:'r'},{html:thSort('No-Shows','noshow'),cls:'r'},{html:thSort('Attend %',state.pdSort==='pct_asc'?'pct_desc':'pct_asc'),cls:'r'},{html:'Sub',cls:'r'},{html:'Recent History & Results'},{html:'Missed Weeks'}],rows,{label:'Pandora No-Show Tracker',style:'max-height:70vh'})}</div><div class="pd-cards">${cards}</div>`;
   }else{
     const rows=teamEv.map(ev=>{
       const res=ev.result?.is_bye?pill('BYE','pill-xs'):ev.result?.win===true?pill('WIN','pill-good pill-xs'):ev.result?.win===false?pill('LOSS','pill-opp pill-xs'):pill(String(ev.status||'signup').toUpperCase(),'pill-xs');
@@ -655,7 +767,7 @@ function renderPandoraSection(){
       const attHtml=(ev.attended||[]).map(p=>pill(`${p.name}${p.score?` · ${n(p.score,true)}`:''}`,'pill-good pill-xs')).join(' ')||'<span class="dim small">None recorded</span>';
       const expMainHtml=(ev.expected_main||[]).map(p=>pill(`${p.name} (${n(p.power,true)})`,'pill-xs')).join(' ')||'<span class="dim small">None</span>';
       const expSubHtml=(ev.expected_sub||[]).map(p=>pill(`${p.name} (${n(p.power,true)})`,'pill-xs')).join(' ')||'<span class="dim small">None</span>';
-      return `<details class="log-combat" style="border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;background:var(--surface-2);margin-top:8px"><summary style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:0;padding:0;color:var(--text);width:100%"><strong class="num">${esc(ev.week)}</strong>${pill('Team '+ev.team,ev.team==='A'?'pill-home pill-xs':'pill-xs')}${res}${scoreTxt}<span class="small num" style="margin-left:auto">Exp Main: <strong>${n((ev.expected_main||[]).length)}</strong> (${n(ev.expected_main_power,true)}) · Attended: <strong>${n((ev.attended||[]).length)}</strong> (${n(ev.attended_power,true)}) · No-Shows: <strong style="color:${ns.length?'var(--opp-ink)':'var(--met-ink)'}">${n(ns.length)}</strong></span></summary><div class="log-combat-grid" style="margin-top:10px"><div class="log-side"><div class="log-side-head" style="color:var(--opp-ink)">Main No-Shows (${ns.length})</div><div>${nsHtml}</div></div><div class="log-side"><div class="log-side-head" style="color:var(--met-ink)">Showed Up (${(ev.attended||[]).length})</div><div>${attHtml}</div></div><div class="log-side"><div class="log-side-head">Expected Main (${(ev.expected_main||[]).length})</div><div>${expMainHtml}</div></div><div class="log-side"><div class="log-side-head">Expected Sub (${(ev.expected_sub||[]).length})</div><div>${expSubHtml}</div></div></div></details>`;
+      return `<details class="pd-week-card"><summary class="pd-week-sum"><strong class="num">${esc(ev.week)}</strong>${pill('Team '+ev.team,ev.team==='A'?'pill-home pill-xs':'pill-xs')}${res}${scoreTxt}<span class="pd-week-metrics num"><span>Exp Main: <strong>${n((ev.expected_main||[]).length)}</strong> (${n(ev.expected_main_power,true)})</span><span>Attended: <strong>${n((ev.attended||[]).length)}</strong> (${n(ev.attended_power,true)})</span><span>No-Shows: <strong style="color:${ns.length?'var(--opp-ink)':'var(--met-ink)'}">${n(ns.length)}</strong></span></span></summary><div class="pd-week-grid"><div class="log-side"><div class="log-side-head" style="color:var(--opp-ink)">Main No-Shows (${ns.length})</div><div class="pd-hist">${nsHtml}</div></div><div class="log-side"><div class="log-side-head" style="color:var(--met-ink)">Showed Up (${(ev.attended||[]).length})</div><div class="pd-hist">${attHtml}</div></div><div class="log-side"><div class="log-side-head">Expected Main (${(ev.expected_main||[]).length})</div><div class="pd-hist">${expMainHtml}</div></div><div class="log-side"><div class="log-side-head">Expected Sub (${(ev.expected_sub||[]).length})</div><div class="pd-hist">${expSubHtml}</div></div></div></details>`;
     }).join('');
     bodyHtml=rows||`<div class="empty">${esc(t('no_results'))}</div>`;
   }
@@ -663,8 +775,7 @@ function renderPandoraSection(){
 }
 function filteredLogsRows(){
   if(state.cat==='pandora'){
-    const pd=activePandora||{events:[],players:[]};
-    return {cat:'pandora',rows:state.pdView==='noshows'?(pd.players||[]):(pd.events||[])};
+    return {cat:'pandora',rows:state.pdView==='noshows'?filteredPandoraPlayers(false).map(p=>({uid:p.uid,name:p.name,power:p.power,tier:p.tier.label,attended_a:p.attA,attended_b:p.attB,expected_main:p.exp,attended_main:p.attM,no_shows:p.ns,attendance_pct:p.pctVal,sub_attended:p.sub,no_show_weeks:(p.no_show_weeks||[]).map(w=>`${w.week} ${w.team}`).join('; ')})):filteredPandoraEvents()};
   }
   if(!activeLogsMonth)return {cat:state.cat,rows:[]};
   const q=state.query.trim().toLocaleLowerCase(),out=state.outcome;
@@ -706,7 +817,7 @@ function renderLogsTable(){
   const body=rows.map(op=>`<tr><td class="num small dim">${esc(fmtLogTime(op.ts))}</td><td>${pill(catLabel(op.cat),'pill-xs')}</td><td>${formatOplogEvent(op,combatsById)}</td></tr>`).join('');
   return `<p class="count" style="margin:0 0 8px">${n(rows.length)} / ${n((activeLogsMonth?.oplogs||[]).length)}</p>${wrapTable([esc(t('logs_time')),esc(t('logs_category')),esc(t('logs_event'))],body,{label:t('logs'),style:'max-height:75vh'})}`;
 }
-function logsUpdate(){sync();if(state.cat==='pandora'){render();return}if($('#logsTable'))$('#logsTable').innerHTML=renderLogsTable()}
+function logsUpdate(){sync();if(state.cat==='pandora'){const pdUi=renderPandoraSection();if($('#pdTiles'))$('#pdTiles').outerHTML=pdUi.tilesHtml;if($('#logsTable'))$('#logsTable').innerHTML=pdUi.subHtml;return}if($('#logsTable'))$('#logsTable').innerHTML=renderLogsTable()}
 function csv(rows){if(!rows.length)return '';const keys=[...new Set(rows.flatMap(Object.keys))],cell=v=>'"'+String(typeof v==='object'&&v!==null?JSON.stringify(v):typeof v==='string'&&/^[=+\-@\t\r]/.test(v)?"'"+v:v??'').replace(/"/g,'""')+'"';return '\uFEFF'+[keys.map(cell).join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\r\n')}
 function download(format){const rows=filteredLogsRows().rows;const blob=new Blob([format==='json'?JSON.stringify(rows,null,2):csv(rows)],{type:format==='json'?'application/json;charset=utf-8':'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`${(SITE.home_tag||'alliance').toLowerCase()}-logs-${state.month||'all'}-${state.cat}.${format}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function toast(text){$('#toast').textContent=text;$('#toast').hidden=false;setTimeout(()=>$('#toast').hidden=true,2200)}
@@ -767,6 +878,8 @@ document.addEventListener('click',e=>{
     if(b.dataset.brRound!=null){activeCombatRound=Number(b.dataset.brRound)||0;renderCombatModal();return}
     if(b.dataset.openCombat){openCombatModal(b.dataset.openCombat);return}
     if(b.dataset.pdView){state.pdView=b.dataset.pdView;render();return}
+    if(b.dataset.pdFilter){state.pdFilter=b.dataset.pdFilter;logsUpdate();return}
+    if(b.dataset.pdSort){state.pdSort=b.dataset.pdSort;logsUpdate();return}
     if(b.dataset.logCat){state.cat=b.dataset.logCat;render();return}
     else if(b.dataset.download){download(b.dataset.download);return}
     else if(b.id==='retry'){render();return}
@@ -777,7 +890,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='logsSearch'){state.query=e.target.value;logsUpdate()}});
 document.addEventListener('change',e=>{const id=e.target.id;
   if(id==='logMonthSelect'){state.month=e.target.value;render()}
-  else if(id==='pdTeamFilter'){state.pdTeam=e.target.value;render()}
+  else if(id==='pdTeamFilter'){state.pdTeam=e.target.value;logsUpdate()}
+  else if(id==='pdSortSelect'){state.pdSort=e.target.value;logsUpdate()}
   else if(id==='logOutcomeFilter'){state.outcome=e.target.value;logsUpdate()}
   else if(id==='logPvpFilter'){state.pvpOnly=e.target.checked;logsUpdate()}
 });
