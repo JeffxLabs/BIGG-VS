@@ -12,10 +12,10 @@
   },
   "status": "in_progress",
   "live_tabs": [],
-  "captured_at_server": "2026-12-31T07:00:17-02:00",
+  "captured_at_server": "2027-01-01T07:00:15-02:00",
   "capture_window_server": [
     "2026-12-29T07:00:16-02:00",
-    "2026-12-31T07:00:17-02:00"
+    "2027-01-01T07:00:15-02:00"
   ],
   "captured_at_approximate": false,
   "snapshots": {
@@ -33,27 +33,32 @@
       "at": "2026-12-31T07:00:17-02:00",
       "source": "capture log",
       "approximate": false
+    },
+    "thu": {
+      "at": "2027-01-01T07:00:15-02:00",
+      "source": "capture log",
+      "approximate": false
     }
   },
   "score": {
-    "home": 5,
+    "home": 7,
     "opp": 0
   },
-  "wins_remaining": 8,
-  "decided": null,
+  "wins_remaining": 6,
+  "decided": "home",
   "leading_live": {},
   "total_wins": 13,
   "wins_to_clinch": 7,
   "weekly_points": {
-    "home": 1640697021,
-    "opp": 1070847233
+    "home": 2653472323,
+    "opp": 1742253127
   },
   "official_points": null,
   "quota": 11400000,
   "home_quota": {
-    "met": 65,
-    "near": 0,
-    "below": 35,
+    "met": 75,
+    "near": 1,
+    "below": 24,
     "members": 100,
     "left": 0,
     "zero_points": 7,
@@ -62,11 +67,12 @@
   "roster": {
     "members": 100,
     "source": "query_public_info+memberDic",
-    "captured_at_server": "2026-12-31T07:00:17-02:00",
+    "captured_at_server": "2027-01-01T07:00:15-02:00",
     "snapshot_days": [
       "tue",
       "wed",
-      "thu"
+      "thu",
+      "fri"
     ]
   },
   "stages": [
@@ -141,18 +147,26 @@
       "day": "thu",
       "stage": 4,
       "wins": 2,
-      "status": "pending",
-      "home_points": 0,
-      "opp_points": 0,
-      "home_players": 0,
-      "opp_players": 0,
-      "winner": null,
-      "margin": 0,
-      "home_share": null,
-      "home_top10_share": null,
-      "home_median": 0,
-      "mvp_home": null,
-      "mvp_opp": null
+      "status": "final",
+      "home_points": 1012775302,
+      "opp_points": 663302619,
+      "home_players": 87,
+      "opp_players": 76,
+      "winner": "home",
+      "margin": 349472683,
+      "home_share": 60.43,
+      "home_top10_share": 27.5,
+      "home_median": 10353724,
+      "mvp_home": {
+        "player": "Badhead",
+        "points": 42473136,
+        "rank": 1
+      },
+      "mvp_opp": {
+        "player": "donbassart",
+        "points": 31979480,
+        "rank": 4
+      }
     },
     {
       "day": "fri",
@@ -219,7 +233,7 @@
         "live": false
       },
       "thu": {
-        "rows": 0,
+        "rows": 163,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -246,7 +260,7 @@
         "live": false
       },
       "week": {
-        "rows": 160,
+        "rows": 178,
         "contiguous": true,
         "points_descending": true,
         "missing_points": 0,
@@ -256,7 +270,7 @@
       }
     },
     "checksum": {
-      "exact": 163
+      "exact": 182
     },
     "checksum_issues": []
   },

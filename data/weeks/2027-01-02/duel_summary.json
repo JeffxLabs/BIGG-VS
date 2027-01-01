@@ -3,15 +3,15 @@
     "name": "StormVanguard",
     "serverId": "117",
     "tag": "BiGG",
-    "todayScore": 508972298,
+    "todayScore": 123191905,
     "unionId": "31818",
-    "unionScore": 5
+    "unionScore": 7
   },
   "bridge_opponent": {
     "name": "RogueExodus",
     "serverId": "116",
     "tag": "REX",
-    "todayScore": 350310294,
+    "todayScore": 77959238,
     "unionId": "32343",
     "unionScore": 0
   },
@@ -60,6 +60,21 @@
       "winnerScore": 543066859,
       "winnerTag": "BiGG",
       "winnerUnionId": "31818"
+    },
+    {
+      "activityId": 580010401,
+      "day": 4,
+      "loserScore": 663302619,
+      "mvpPlayer": "Badhead",
+      "mvpPlayerId": "127975268469",
+      "mvpScore": 42473136,
+      "mvpUnionId": "31818",
+      "opponentScore": 663302619,
+      "ownScore": 1012775302,
+      "winner": "own",
+      "winnerScore": 1012775302,
+      "winnerTag": "BiGG",
+      "winnerUnionId": "31818"
     }
   ],
   "bridge_league": {
@@ -99,6 +114,15 @@
       "wins_awarded": 2,
       "home_points": 543066859,
       "opp_points": 315565469,
+      "winner": "home",
+      "source": "bridge_daily_battle_info"
+    },
+    {
+      "day": "thu",
+      "stage_num": 4,
+      "wins_awarded": 2,
+      "home_points": 1012775302,
+      "opp_points": 663302619,
       "winner": "home",
       "source": "bridge_daily_battle_info"
     }
