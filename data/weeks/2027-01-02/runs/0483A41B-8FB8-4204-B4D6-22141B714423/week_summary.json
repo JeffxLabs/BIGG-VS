@@ -1,0 +1,310 @@
+{
+  "id": "2027-01-02",
+  "home": {
+    "tag": "BiGG",
+    "name": "StormVanguard",
+    "server": "S117"
+  },
+  "opponent": {
+    "tag": "REX",
+    "name": "RogueExodus",
+    "server": "S116"
+  },
+  "status": "in_progress",
+  "live_tabs": [],
+  "captured_at_server": "2027-01-02T07:00:17-02:00",
+  "capture_window_server": [
+    "2026-12-29T07:00:16-02:00",
+    "2027-01-02T07:00:17-02:00"
+  ],
+  "captured_at_approximate": false,
+  "snapshots": {
+    "mon": {
+      "at": "2026-12-29T07:00:16-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "tue": {
+      "at": "2026-12-30T07:00:15-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "wed": {
+      "at": "2026-12-31T07:00:17-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "thu": {
+      "at": "2027-01-01T07:00:15-02:00",
+      "source": "capture log",
+      "approximate": false
+    },
+    "fri": {
+      "at": "2027-01-02T07:00:17-02:00",
+      "source": "capture log",
+      "approximate": false
+    }
+  },
+  "score": {
+    "home": 9,
+    "opp": 0
+  },
+  "wins_remaining": 4,
+  "decided": "home",
+  "leading_live": {},
+  "total_wins": 13,
+  "wins_to_clinch": 7,
+  "weekly_points": {
+    "home": 3151787710,
+    "opp": 2119418686
+  },
+  "official_points": null,
+  "quota": 11400000,
+  "home_quota": {
+    "met": 83,
+    "near": 0,
+    "below": 17,
+    "members": 100,
+    "left": 0,
+    "zero_points": 7,
+    "new_members": 0
+  },
+  "roster": {
+    "members": 100,
+    "source": "query_public_info+memberDic",
+    "captured_at_server": "2027-01-02T07:00:17-02:00",
+    "snapshot_days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+    ]
+  },
+  "stages": [
+    {
+      "day": "mon",
+      "stage": 1,
+      "wins": 1,
+      "status": "final",
+      "home_points": 649180586,
+      "opp_points": 453497585,
+      "home_players": 88,
+      "opp_players": 0,
+      "winner": "home",
+      "margin": 195683001,
+      "home_share": 58.87,
+      "home_top10_share": 31.4,
+      "home_median": 5333834,
+      "mvp_home": {
+        "player": "xx1x",
+        "points": 31557802,
+        "rank": 1
+      },
+      "mvp_opp": null
+    },
+    {
+      "day": "tue",
+      "stage": 2,
+      "wins": 2,
+      "status": "final",
+      "home_points": 448449576,
+      "opp_points": 336073449,
+      "home_players": 91,
+      "opp_players": 0,
+      "winner": "home",
+      "margin": 112376127,
+      "home_share": 57.16,
+      "home_top10_share": 20.6,
+      "home_median": 4486468,
+      "mvp_home": {
+        "player": "BiggBro",
+        "points": 10350411,
+        "rank": 3
+      },
+      "mvp_opp": null
+    },
+    {
+      "day": "wed",
+      "stage": 3,
+      "wins": 2,
+      "status": "final",
+      "home_points": 543066859,
+      "opp_points": 315565469,
+      "home_players": 89,
+      "opp_players": 63,
+      "winner": "home",
+      "margin": 227501390,
+      "home_share": 63.25,
+      "home_top10_share": 26.1,
+      "home_median": 4710283,
+      "mvp_home": {
+        "player": "Kostayn7695",
+        "points": 19000789,
+        "rank": 1
+      },
+      "mvp_opp": {
+        "player": "Anytohka",
+        "points": 10816664,
+        "rank": 12
+      }
+    },
+    {
+      "day": "thu",
+      "stage": 4,
+      "wins": 2,
+      "status": "final",
+      "home_points": 1012775302,
+      "opp_points": 663302619,
+      "home_players": 87,
+      "opp_players": 76,
+      "winner": "home",
+      "margin": 349472683,
+      "home_share": 60.43,
+      "home_top10_share": 27.5,
+      "home_median": 10353724,
+      "mvp_home": {
+        "player": "Badhead",
+        "points": 42473136,
+        "rank": 1
+      },
+      "mvp_opp": {
+        "player": "donbassart",
+        "points": 31979480,
+        "rank": 4
+      }
+    },
+    {
+      "day": "fri",
+      "stage": 5,
+      "wins": 2,
+      "status": "final",
+      "home_points": 498315387,
+      "opp_points": 377165559,
+      "home_players": 90,
+      "opp_players": 86,
+      "winner": "home",
+      "margin": 121149828,
+      "home_share": 56.92,
+      "home_top10_share": 25.0,
+      "home_median": 4672038,
+      "mvp_home": {
+        "player": "Badhead",
+        "points": 21996227,
+        "rank": 1
+      },
+      "mvp_opp": {
+        "player": "IBRABUS",
+        "points": 13764919,
+        "rank": 2
+      }
+    },
+    {
+      "day": "sat",
+      "stage": 6,
+      "wins": 4,
+      "status": "pending",
+      "home_points": 0,
+      "opp_points": 0,
+      "home_players": 0,
+      "opp_players": 0,
+      "winner": null,
+      "margin": 0,
+      "home_share": null,
+      "home_top10_share": null,
+      "home_median": 0,
+      "mvp_home": null,
+      "mvp_opp": null
+    }
+  ],
+  "integrity": {
+    "tabs": {
+      "mon": {
+        "rows": 146,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "tue": {
+        "rows": 152,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "wed": {
+        "rows": 152,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "thu": {
+        "rows": 163,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "fri": {
+        "rows": 176,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "sat": {
+        "rows": 0,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      },
+      "week": {
+        "rows": 189,
+        "contiguous": true,
+        "points_descending": true,
+        "missing_points": 0,
+        "missing_names": 0,
+        "unresolved": {},
+        "live": false
+      }
+    },
+    "checksum": {
+      "exact": 191,
+      "mismatch": 2
+    },
+    "checksum_issues": [
+      {
+        "player": "МассажПростаты",
+        "tag": "REX",
+        "weekly": 12071616,
+        "sum_days": 0,
+        "diff": 12071616,
+        "status": "mismatch"
+      },
+      {
+        "player": "КоммандерКУСЬ",
+        "tag": "REX",
+        "weekly": 10862992,
+        "sum_days": 22934608,
+        "diff": -12071616,
+        "status": "mismatch"
+      }
+    ]
+  },
+  "notes": []
+}
